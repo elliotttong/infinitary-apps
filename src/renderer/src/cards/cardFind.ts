@@ -126,9 +126,12 @@ function shown(element: Element): boolean {
   return false;
 }
 
-export function* regionsOf(entry: HTMLElement): Generator<HTMLElement> {
-  for (const region of entry.querySelectorAll<HTMLElement>(REGIONS)) {
-    if (region.parentElement?.closest(REGIONS)) continue;
+/** What reading aloud reads: the card's own title, body and facts, never its thread, a record or the crew log. */
+export const READ_REGIONS = "[data-card-title],[data-card-body],[data-card-facts]";
+
+export function* regionsOf(entry: HTMLElement, selector = REGIONS): Generator<HTMLElement> {
+  for (const region of entry.querySelectorAll<HTMLElement>(selector)) {
+    if (region.parentElement?.closest(selector)) continue;
     if (region.closest("[data-card-head]")) continue;
     yield region;
   }

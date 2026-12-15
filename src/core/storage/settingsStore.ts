@@ -82,7 +82,8 @@ import {
   panelArrangementSchema,
   panelProjectsSchema,
   personalPanelsSchema,
-  readSpeedSchema,
+  READ_SPEED_MAX,
+  READ_SPEED_MIN,
   splitSize,
   themeSchema,
 } from "@shared/preferences";
@@ -189,7 +190,8 @@ const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientV
 /** The `read-aloud` row: the card reader's switch, speed and voice (docs/read-aloud.md). */
 const readAloudRowSchema = z.strictObject({
   on: z.boolean(),
-  speed: readSpeedSchema,
+  // Any number is kept; reading clamps it into the range, so one outside it never drops the switch and voice.
+  speed: z.number(),
   voice: z.string().max(300).optional(),
 });
 
@@ -680,7 +682,7 @@ export class SettingsStore {
       ...(reading.success
         ? {
             readAloud: reading.data.on,
-            readSpeed: reading.data.speed,
+            readSpeed: Math.min(READ_SPEED_MAX, Math.max(READ_SPEED_MIN, reading.data.speed)),
             ...(reading.data.voice ? { readVoice: reading.data.voice } : {}),
           }
         : {}),

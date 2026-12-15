@@ -15,7 +15,7 @@ import {
 } from "./scenarios/readAloudCards";
 import { settingRow } from "./settings";
 import { showCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Reading a card aloud from the top bar (docs/read-aloud.md; the captain's
@@ -110,6 +110,12 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await button(page).click();
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
     await expect.poll(() => spoken(page)).toEqual([READ_FIRST.title]);
+    // The sentence being said is lit in the card, its first word the current one.
+    await expect
+      .poll(() =>
+        page.evaluate(() => [...(CSS.highlights.get("inf-read-current") ?? [])].map(String)),
+      )
+      .toEqual([READ_FIRST.title.split(" ")[0]]);
     for (const [at, sentence] of READ_FIRST.sentences.entries()) {
       await endSentence(page);
       await expect.poll(() => spoken(page)).toHaveLength(at + 2);
@@ -138,6 +144,15 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await endSentence(page);
     await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.sentences[0]);
     expect((await spokenRates(page)).at(-1)).toBe(DEFAULT_READ_SPEED + 0.25);
+
+    // Its key turns it off at once: the voice is not asked for another sentence and the marks go.
+    const before = (await spoken(page)).length;
+    await pressWindowKey(launched.app, "r", ["meta", "alt"]);
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
+    await expect.poll(() => page.evaluate(() => CSS.highlights.get("inf-read")?.size ?? 0)).toBe(0);
+    expect((await spoken(page)).length).toBe(before);
+    await pressWindowKey(launched.app, "r", ["meta", "alt"]);
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
 
     await launched.close();
     launched = await launchApp({

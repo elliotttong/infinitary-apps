@@ -10,7 +10,7 @@ A Read cards aloud button, an `IconButton` with Lucide's `speech` mark, sits jus
 Settings → Appearance → Sound has the same switch, Read cards aloud, off on a fresh install, with a Voice picker and a Speed slider after the ambient music's rows.
 The button, its key (`reader.toggle`, ⌥⌘R, Ctrl+Alt+R on Linux and Windows) and the switch are one on/off, as the sound button's are (`docs/ambient-music.md`).
 Off, its mark is in the muted foreground; reading, in `--accent`.
-On a computer with no voice the button is marked off with the reason, and its key and the switch refuse with it.
+On a computer with no voice that runs locally the button and Settings' switch are marked off with the reason, and the key refuses with it; the saved switch is left as it was, and the reader starts as soon as a voice appears, without a new press.
 
 `readAloud`, `readSpeed` (0.75 to 2, normal speed 1) and `readVoice` (a voice's `voiceURI`; missing means the best voice this computer has) are part of the window's look (`src/shared/preferences.ts`), which the core keeps in a row of its own, `read-aloud`, so an older build never meets them (`src/core/storage/settingsStore.ts`, `src/shared/contract-changes/read-aloud.md`).
 A Mac controlling another keeps its own, as it keeps the rest of its look (`docs/view.md`), so the voice is the one that computer has.
@@ -20,17 +20,20 @@ A saved voice this computer lacks reads as the best local voice, and the pill na
 ## What it reads
 
 While the switch is on the reader (`src/renderer/src/cards/cardReader.ts`) reads the entry the stage shows, from its first sentence, then waits; each card that comes to the front is read from its start, and the reading of the card it left stops.
-It reads the words Find in this card reads, in the same order (`docs/keyboard.md`, "Finding in the shown card"): the window's own words from `regionsOf` and `runsOf`, and each card page's from `find-read`.
+It reads the words Find in this card reads, in the same order (`docs/keyboard.md`, "Finding in the shown card"): the window's own words from `regionsOf` and `runsOf`, and each card page's from `find-read`; the reader reads the card's title, body and facts (`READ_REGIONS`), and never the thread or the record.
+A page still drawing is asked again until it answers, so a slow card is read whole, not as the words it has drawn so far.
 It splits each block of words into sentences with `Intl.Segmenter` in the app's language (`src/renderer/src/cards/readerText.ts`); a block change, which Find marks with a character no words hold, always ends a sentence.
-A picture's description and a drawing's label are not read, since they are not words on the page.
+A picture's `alt` text and a drawing's `aria-label` are read, as a sentence of their own, and the picture is outlined while it is said; the window's own words hold no pictures.
 It speaks each sentence with the window's `speechSynthesis`, read at each use, at the saved speed and voice.
 
 The sentence being said is lit in `--accent-dim` and its current word in `--accent`, drawn over the words with the CSS Custom Highlight API and never written into them.
 A card's page draws them through `find-mark` with the highlight name `inf-read`, which draws `inf-read` and `inf-read-current` and leaves Find's `inf-find` marks as they are; the window draws the same names on its own words (`src/renderer/src/cards/cardReader.css`).
 The page answers with the word's box, and the window scrolls the card only when the word is out of sight.
-A scroll by the person stops the card following the voice; Back, Next or a click on a sentence brings it back.
-A closed folded section that holds the reading opens, as it does for Find.
+A scroll by the person, in the card's body or the page, stops the card following the voice; Back, Next or a click on a sentence brings it back.
+When the card at the front goes, is replaced or is drawn again, the reader stops or starts over on the new one.
+A closed folded section opens when the reading reaches words inside it, and not before, as it does for Find; a click on a card page's sentence ignores a click that ends a selection.
 While reading, a click on a sentence of the shown card reads from there: a card's page sends the clicked offset in `read-click` (`FRAME_FIND_SCRIPT`), never its words.
+It is sent only while the reader reads that page.
 
 A change of speed or voice takes effect at once: the reader says the current sentence again.
 
@@ -43,15 +46,16 @@ The open pill and list are `-webkit-app-region: no-drag`, since the top bar drag
 ## Keys
 
 Seven window commands run in the shell page (`docs/keyboard.md`): `reader.toggle`, `reader.voice` (opens the pill on the voice list), `reader.pause`, `reader.next`, `reader.previous`, `reader.faster` and `reader.slower`; only the first has a key.
-Pause, Next and Back refuse with a reason while nothing reads; Faster and Slower refuse at the ends of the range.
+Voice, Pause, Next and Back refuse with a reason while Settings is open, where the pill is not drawn; Pause, Next and Back also refuse while nothing reads; Faster and Slower refuse at the ends of the range.
 
 ## One sound at a time
 
 The ambient music hushes while the reader speaks, by the check that hushes it for a card's sound clip (`shouldHush` in `src/renderer/src/ambient/ambient.ts`).
 A card's clip, a demo recording with sound and voice input pause the reader, which carries on once they stop.
 While nobody is at the computer (`src/renderer/src/ambient/presence.ts`) the reader starts no new card, and reads the front card once someone is back; where the computer cannot tell, it reads as it does when someone is there.
+The presence and any other sound are checked again just before a sentence is spoken, and a pause for either holds until it ends.
 
 ## Limits
 
-- Find and the reader share one read of each card page, so a Find over the same page while reading can end the reader's marks; the speech goes on.
+- Find and the reader each keep their own read of a card page and their own marks (`inf-find` and `inf-read`), so neither ends the other's.
 - Whether a voice sounds natural is the computer's; the reader only chooses among its local ones.

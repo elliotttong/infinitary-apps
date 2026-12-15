@@ -215,8 +215,9 @@ function refusedOnAView(tab: () => string): (s: RefusalState) => string | null {
     isView(s.thisMac) ? m.refuseTabIsOnComputer({ tab: tab(), computer: s.thisMac.name }) : null;
 }
 
-/** Pause, Next and Back act on a reading: refused while the reader has nothing to say. */
-function notReading(): string | null {
+/** Pause, Next and Back act on a reading in the pill: refused in Settings and while the reader has nothing to say. */
+function notReading(s: RefusalState): string | null {
+  if (s.view !== "home") return m.refuseSettingsIsOpen();
   const { phase } = useReader.getState();
   return phase === "reading" || phase === "paused" ? null : m.refuseNothingIsReading();
 }
@@ -593,7 +594,8 @@ const REFUSALS: Readonly<
   // The reader is this window's own, wherever the first mate lives; it cannot start on a computer with no voice.
   "reader.toggle": (s) =>
     s.readAloud !== true && !useReader.getState().available ? m.refuseNoVoiceToRead() : null,
-  "reader.voice": () => null,
+  // The pill is drawn on the home view only, so a key there would act on nothing.
+  "reader.voice": (s) => (s.view !== "home" ? m.refuseSettingsIsOpen() : null),
   "reader.pause": notReading,
   "reader.next": notReading,
   "reader.previous": notReading,

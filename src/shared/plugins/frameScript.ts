@@ -604,7 +604,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       });
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
-      readFind(data.seq);
+      readFind(data.seq, data.name === "inf-read" ? "inf-read" : undefined);
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
@@ -1003,4 +1003,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-FxqV5nlV7S9VwvcB6rZcIyC8Pt8kYo2a3ISVa/1MleA=";
+export const FRAME_BRIDGE_SHA256 = "sha256-jHsrKnKQpoeeydgY4/dncdQTsXjgOGvHfQIiJeXM9Fg=";

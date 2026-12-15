@@ -732,7 +732,14 @@ export type HostMessage =
       picture?: number;
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "find-read";
+      document: string;
+      seq: number;
+      /** Reads for the reading aloud, which keeps its own read beside Find's and also hands out a picture's alt text and a drawing's label. */
+      name?: "inf-read";
+    }
   /**
    * Where the matches are in the words of the `find-read` of the same number,
    * as `[start, end]` offsets, and which one is current (-1 for none here):
