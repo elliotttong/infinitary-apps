@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { standInVoice } from "./readerVoice";
 import { answerStack, bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
@@ -19,58 +20,6 @@ const TITLE = "Add a keyboard command to the catalog";
 const BODY =
   "<p>Every feature works from the keyboard. A new command joins the catalog with one key.</p>" +
   "<details><summary>Evidence</summary><p>The keyboard journey presses it by keys.</p></details>";
-
-type Spoken = { text: string; rate: number; end: () => void; boundary: (at: number) => void };
-
-/** A speech service with one local English voice; every utterance waits for the test to end it. */
-function standInVoice() {
-  const spoken: Spoken[] = [];
-  class Utterance {
-    voice: unknown = null;
-    rate = 1;
-    onboundary: ((event: { name: string; charIndex: number }) => void) | null = null;
-    onend: (() => void) | null = null;
-    onerror: ((event: { error: string }) => void) | null = null;
-    constructor(readonly text: string) {}
-  }
-  const voice = {
-    name: "Stand-in",
-    voiceURI: "stand-in",
-    lang: "en-US",
-    localService: true,
-    default: true,
-  };
-  const service = {
-    getVoices: () => [voice],
-    cancel: () => {},
-    speak: (utterance: Utterance) =>
-      spoken.push({
-        text: utterance.text,
-        rate: utterance.rate,
-        end: () => utterance.onend?.(),
-        boundary: (charIndex) => utterance.onboundary?.({ name: "word", charIndex }),
-      }),
-    addEventListener: () => {},
-  };
-  const was = {
-    service: Object.getOwnPropertyDescriptor(window, "speechSynthesis"),
-    utterance: Object.getOwnPropertyDescriptor(window, "SpeechSynthesisUtterance"),
-  };
-  Object.defineProperty(window, "speechSynthesis", { value: service, configurable: true });
-  Object.defineProperty(window, "SpeechSynthesisUtterance", {
-    value: Utterance,
-    configurable: true,
-  });
-  const restore = () => {
-    for (const [name, descriptor] of [
-      ["speechSynthesis", was.service],
-      ["SpeechSynthesisUtterance", was.utterance],
-    ] as const)
-      if (descriptor) Object.defineProperty(window, name, descriptor);
-      else Reflect.deleteProperty(window, name);
-  };
-  return { spoken, restore };
-}
 
 const lit = (name: string) =>
   inCardBody(

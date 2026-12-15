@@ -530,6 +530,8 @@ function SoundRows() {
               checked={readAloud}
               aria-label={m.settingsSoundReadAloud()}
               onChange={setReadAloud}
+              off={!reader.available && !readAloud}
+              note={m.shellReadAloudNoVoice()}
             />
           }
         />

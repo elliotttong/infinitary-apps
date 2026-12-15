@@ -98,6 +98,21 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().readVoice).toBeUndefined();
   });
 
+  // The limits ledger's promise for READ_SPEED_MIN and READ_SPEED_MAX: a saved
+  // speed outside the range reads as the nearest end and keeps the switch and voice.
+  it("reads a saved card reading speed outside its range as the nearest end", () => {
+    const db = openInMemoryDatabase();
+    const write = db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)");
+    write.run("read-aloud", JSON.stringify({ on: true, speed: 9, voice: "Samantha" }));
+    expect(new SettingsStore(db).getAppearance()).toMatchObject({
+      readAloud: true,
+      readSpeed: 2,
+      readVoice: "Samantha",
+    });
+    write.run("read-aloud", JSON.stringify({ on: true, speed: 0.1 }));
+    expect(new SettingsStore(db).getAppearance().readSpeed).toBe(0.75);
+  });
+
   // INF-5541's approved plan: a person's own styles live in their own row,
   // so an older build never meets them, a save that leaves them out keeps
   // them, and removing the last one removes the row.

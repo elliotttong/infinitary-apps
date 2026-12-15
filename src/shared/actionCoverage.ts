@@ -586,6 +586,18 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
       "not-a-setting",
       "The one list as the look carries it; the first mate's computer saves it only through inf:settings:own-list:set (own-theme)",
     ],
+    readAloud: [
+      "window",
+      "Reading the card at the front aloud is the person's own switch for this window, which speaks with the voices of the computer it runs on",
+    ],
+    readSpeed: [
+      "window",
+      "How fast this window's voice reads, picked in the reader's pill or Settings; it speaks only on the computer the person is at",
+    ],
+    readVoice: [
+      "window",
+      "The voice this computer's window reads with; the voices differ on each computer, so the first mate cannot name one",
+    ],
     usageWrappedOpened: [
       "window",
       "The day Wrapped last opened, which the window writes when the person opens it; it only quiets the top bar's December door",
