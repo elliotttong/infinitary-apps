@@ -1,0 +1,188 @@
+import { expect, type Page, test } from "@playwright/test";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { DEFAULT_READ_SPEED } from "../../src/shared/preferences";
+import { pointsAlong, windowDragAt } from "./dragRegions";
+import { launchApp } from "./launch";
+import { atRest } from "./layout";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { promptInput } from "./prompt";
+import { readSavedData } from "./savedData";
+import {
+  READ_FIRST,
+  READ_PROMPT_MARKER,
+  READ_SECOND,
+  readAloudCards,
+} from "./scenarios/readAloudCards";
+import { settingRow } from "./settings";
+import { showCard } from "./stack";
+import { pressKey } from "./windowKeys";
+
+/**
+ * Reading a card aloud from the top bar (docs/read-aloud.md; the captain's
+ * "great, lets get this built" on the native card reader spec). The voice is a
+ * stand-in speech service that records each sentence and ends it when the
+ * journey says, so the journey reads what the person reaches: the button, its
+ * pill, the Settings rows and the sentences handed to the voice, never how
+ * the speech sounds.
+ */
+
+const control = (page: Page) => page.locator("[data-reader-control]");
+const button = (page: Page) => page.locator("[data-reader-control] > button");
+
+/** Replaces the window's speech service with one local voice that waits for the journey to end each sentence. */
+async function standInVoice(page: Page) {
+  await page.evaluate(() => {
+    const spoken: { text: string; rate: number }[] = [];
+    const ends: (() => void)[] = [];
+    class Utterance {
+      voice: unknown = null;
+      rate = 1;
+      onend: (() => void) | null = null;
+      onboundary: unknown = null;
+      onerror: unknown = null;
+      constructor(readonly text: string) {}
+    }
+    const voices = ["Stand-in one", "Stand-in two"].map((name, at) => ({
+      name,
+      voiceURI: `stand-in-${at}`,
+      lang: "en-US",
+      localService: true,
+      default: at === 0,
+    }));
+    const service = {
+      getVoices: () => voices,
+      cancel: () => {},
+      addEventListener: () => {},
+      speak: (utterance: Utterance) => {
+        spoken.push({ text: utterance.text, rate: utterance.rate });
+        ends.push(() => utterance.onend?.());
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: service, configurable: true });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: Utterance,
+      configurable: true,
+    });
+    Object.assign(window, {
+      standIn: { spoken, endOne: () => ends.pop()?.() },
+    });
+  });
+}
+
+type StandIn = { spoken: { text: string; rate: number }[]; endOne: () => void };
+const spoken = (page: Page) =>
+  page.evaluate(() =>
+    (window as unknown as { standIn: StandIn }).standIn.spoken.map((s) => s.text),
+  );
+const spokenRates = (page: Page) =>
+  page.evaluate(() =>
+    (window as unknown as { standIn: StandIn }).standIn.spoken.map((s) => s.rate),
+  );
+const endSentence = (page: Page) =>
+  page.evaluate(() => (window as unknown as { standIn: StandIn }).standIn.endOne());
+
+function savedRead(userDataDir: string) {
+  return readSavedData(userDataDir, (db) => {
+    const row = db.prepare("SELECT value FROM settings WHERE key = ?").get("read-aloud") as
+      | { value: string }
+      | undefined;
+    return row ? JSON.parse(row.value) : undefined;
+  });
+}
+
+test("the top bar button reads the card at the front, keeps the voice and speed, and a Settings switch turns it off", async () => {
+  test.setTimeout(90_000);
+  let launched = await launchApp({ withMockProvider: true, scenarios: [readAloudCards] });
+  const { userDataDir, homeDir } = launched;
+  try {
+    const { page } = launched;
+    const input = promptInput(page);
+    await input.click();
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${READ_PROMPT_MARKER}`);
+    await input.press("Enter");
+    await showCard(page, READ_FIRST.title);
+    await standInVoice(page);
+
+    // Off until the person turns it on: nothing is read, the button offers to start.
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
+    expect(await spoken(page)).toEqual([]);
+
+    await button(page).click();
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
+    await expect.poll(() => spoken(page)).toEqual([READ_FIRST.title]);
+    for (const [at, sentence] of READ_FIRST.sentences.entries()) {
+      await endSentence(page);
+      await expect.poll(() => spoken(page)).toHaveLength(at + 2);
+      expect((await spoken(page)).at(-1)).toBe(sentence);
+    }
+
+    // The pill: speed and voice are the person's choice, kept for the next card and the next launch.
+    await button(page).hover();
+    const voiceName = control(page).locator("[data-reader-voice-name]");
+    await expect(control(page).locator("[data-open]")).toHaveCount(1);
+    await voiceName.click();
+    await page.locator("[data-reader-voice-option='stand-in-1']").click();
+    const speed = control(page).getByRole("slider", { name: m.shellReadAloudSpeed() });
+    await pressKey(speed, "ArrowRight");
+    await expect
+      .poll(() => savedRead(userDataDir))
+      .toMatchObject({
+        on: true,
+        voice: "stand-in-1",
+        speed: DEFAULT_READ_SPEED + 0.25,
+      });
+
+    // The next card is read from its title, at the speed just chosen.
+    await showCard(page, READ_SECOND.title);
+    await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.title);
+    await endSentence(page);
+    await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.sentences[0]);
+    expect((await spokenRates(page)).at(-1)).toBe(DEFAULT_READ_SPEED + 0.25);
+
+    await launched.close();
+    launched = await launchApp({
+      withMockProvider: true,
+      scenarios: [readAloudCards],
+      userDataDir,
+      homeDir,
+    });
+    const again = launched.page;
+    await standInVoice(again);
+    await again.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
+    await again.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+    const row = settingRow(again, "read-aloud").getByRole("switch");
+    await expect(row).toHaveAttribute("aria-checked", "true");
+    await expect(settingRow(again, "read-speed").getByRole("slider")).toHaveValue(
+      String(DEFAULT_READ_SPEED + 0.25),
+    );
+    await row.click();
+    await pressKey(
+      again.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }),
+      "Escape",
+    );
+    await expect(button(again)).toHaveAccessibleName(m.shellReadAloudStart());
+    await expect.poll(() => savedRead(userDataDir)).toMatchObject({ on: false });
+  } finally {
+    await launched.close();
+  }
+});
+
+// The top bar drags the window, and the open pill must not take the strip over.
+test("the open pill leaves the top bar's drag strip to the window", async () => {
+  const { page, close } = await launchApp({ withMockProvider: true });
+  try {
+    await page.mouse.move(12, 100);
+    await button(page).hover();
+    const name = control(page).locator("[data-reader-voice-name]");
+    await expect(control(page).locator("[data-open]")).toHaveCount(1);
+    await atRest(name);
+    const start = await button(page).boundingBox();
+    const pill = await name.boundingBox();
+    if (!start || !pill) throw new Error("The reader pill is not drawn");
+    const centre = { x: start.x + start.width / 2, y: start.y + start.height / 2 };
+    const way = pointsAlong(centre, { x: pill.x + 1, y: centre.y }, 11);
+    expect(await windowDragAt(page, way)).toEqual(way.map(() => false));
+  } finally {
+    await close();
+  }
+});

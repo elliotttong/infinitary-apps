@@ -79,7 +79,39 @@ export const FRAME_FIND_SCRIPT = `
   function clearFind() {
     if (globalThis.CSS && CSS.highlights) { CSS.highlights.delete("inf-find"); CSS.highlights.delete("inf-find-current"); }
   }
+  // Reading a card aloud (cardReader.ts) draws under its own highlight names, so
+  // it never clears or redraws Find's marks, and Find never clears the reading's.
+  var READ_HIGHLIGHT = "inf-read";
+  function markRead(data) {
+    var all = globalThis.CSS && CSS.highlights ? CSS.highlights : null;
+    var spans = Array.isArray(data.spans) ? data.spans : [];
+    if (!spans.length || data.seq !== finding.seq) {
+      if (all && !spans.length) { all.delete(READ_HIGHLIGHT); all.delete(READ_HIGHLIGHT + "-current"); }
+      post({ type: "found", seq: data.seq, mark: data.mark });
+      return;
+    }
+    var ranges = findRanges(spans);
+    var current = Number.isSafeInteger(data.current) && data.current >= 0 ? ranges[data.current] || null : null;
+    if (all) {
+      var every = new Highlight();
+      ranges.forEach(function (range) { if (range) every.add(range); });
+      all.set(READ_HIGHLIGHT, every);
+      var lit = new Highlight();
+      if (current) lit.add(current);
+      lit.priority = 1;
+      all.set(READ_HIGHLIGHT + "-current", lit);
+    }
+    if (!current) { post({ type: "found", seq: data.seq, mark: data.mark }); return; }
+    var opened = false, ancestor = current.startContainer.parentElement;
+    while (ancestor) { if (ancestor.tagName === "DETAILS" && !ancestor.open) { ancestor.open = true; opened = true; } ancestor = ancestor.parentElement; }
+    if (opened) resize();
+    requestAnimationFrame(function () {
+      var rect = current.getBoundingClientRect();
+      post({ type: "found", seq: data.seq, mark: data.mark, top: Math.max(0, rect.top + window.scrollY), height: Math.max(0, rect.height) });
+    });
+  }
   function markFind(data) {
+    if (data.name === READ_HIGHLIGHT) { markRead(data); return; }
     if (!Array.isArray(data.spans) || !data.spans.length) { clearFind(); finding = { seq: 0, nodes: [], starts: [], current: null }; post({ type: "found", seq: data.seq, mark: data.mark }); return; }
     if (data.seq !== finding.seq) { post({ type: "found", seq: data.seq, mark: data.mark }); return; }
     // The matches of one read are resolved and drawn once, in one pass; a
@@ -115,7 +147,16 @@ export const FRAME_FIND_SCRIPT = `
       post({ type: "found", seq: data.seq, mark: data.mark, top: Math.max(0, rect.top + window.scrollY), height: Math.max(0, rect.height) });
     });
   }
+  // A click on the page's words tells the window where it landed in the words of
+  // the last read, as an offset, so reading aloud can start from that sentence.
+  document.addEventListener("click", function (event) {
+    if (!finding.nodes.length || !event.target || !event.target.closest || event.target.closest("a,button,summary,input,select,textarea,label")) return;
+    var caret = document.caretRangeFromPoint ? document.caretRangeFromPoint(event.clientX, event.clientY) : null;
+    var at = caret ? finding.nodes.indexOf(caret.startContainer) : -1;
+    if (at < 0) return;
+    post({ type: "read-click", seq: finding.seq, offset: finding.starts[at] + caret.startOffset });
+  });
   var findStyle = document.createElement("style");
-  findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}";
+  findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}::highlight(inf-read){background:var(--accent-dim)}::highlight(inf-read-current){background:var(--accent);color:var(--bg-0)}";
   document.head.appendChild(findStyle);
 `;

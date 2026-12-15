@@ -446,6 +446,14 @@ An authored script can post its own `find-text` or `found`: the window takes eac
 The window never acts on a box beyond scrolling the card's one scroller.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
 
+## Reading a card aloud
+
+Reading the shown card aloud (`docs/read-aloud.md`) uses the same two messages and adds one.
+`find-mark` may carry the highlight name `inf-read`, the only name the bridge takes: the bridge then draws `inf-read` and `inf-read-current` and leaves Find's marks as they are, again from offsets only.
+While the card is read, a click on the page's words posts `read-click` with the number of the last read and the click's offset into its words; the window starts the reading at the sentence holding that offset only for the read it holds.
+A page's own script can post its own `read-click`, which at most restarts the reading at another sentence of that card; it learns nothing it did not already show, and its words never leave the computer.
+The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
+
 ## Selecting words by keys
 
 Moving a cursor and selecting words by keys (`docs/keyboard.md`, "Selecting words by keys") are started and driven only by the window's `visual`, `cursor-key`, `cursor-scroll`, `cursor-question` and `move` messages, which the bridge takes only from its parent for the current document id, so a card's own script cannot start or move the cursor or selection by posting to itself.

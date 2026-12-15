@@ -126,7 +126,7 @@ function shown(element: Element): boolean {
   return false;
 }
 
-function* regionsOf(entry: HTMLElement): Generator<HTMLElement> {
+export function* regionsOf(entry: HTMLElement): Generator<HTMLElement> {
   for (const region of entry.querySelectorAll<HTMLElement>(REGIONS)) {
     if (region.parentElement?.closest(REGIONS)) continue;
     if (region.closest("[data-card-head]")) continue;
@@ -134,8 +134,11 @@ function* regionsOf(entry: HTMLElement): Generator<HTMLElement> {
   }
 }
 
-/** The window's own words in one region, and the frames it holds, each in turn. */
-function* runsOf(
+/**
+ * The window's own words in one region, and the frames it holds, each in
+ * turn; reading the card aloud (cardReader.ts) reads the same words.
+ */
+export function* runsOf(
   region: HTMLElement,
 ): Generator<{ text: string; nodes: Text[]; starts: number[] } | HTMLIFrameElement> {
   const walk = document.createTreeWalker(region, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -183,7 +186,7 @@ function* runsOf(
  * `findMatches` gives them in order, so each one's search starts where the
  * last one's ended.
  */
-function rangesOf(run: { nodes: Text[]; starts: number[] }, spans: FindSpan[]): Range[] {
+export function rangesOf(run: { nodes: Text[]; starts: number[] }, spans: FindSpan[]): Range[] {
   const ranges: Range[] = [];
   const end = (i: number) => (run.starts[i] ?? 0) + (run.nodes[i]?.data.length ?? 0);
   let i = 0;
