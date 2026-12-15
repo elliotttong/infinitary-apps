@@ -67,6 +67,37 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().ambientStyle).toBe("a-newer-style");
   });
 
+  // The native card reader spec (the captain's "great, lets get this built"):
+  // the switch, speed and voice live in the `read-aloud` row, a save that
+  // leaves a field out keeps it, and a blank voice means the best one again.
+  it("keeps the card reader's switch, speed and voice in their own row", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = () =>
+      (
+        db.prepare("SELECT value FROM settings WHERE key = ?").get("read-aloud") as
+          | { value: string }
+          | undefined
+      )?.value;
+    expect(new SettingsStore(db).getAppearance().readAloud).toBeUndefined();
+    settings.setAppearance({
+      theme: "dark",
+      readAloud: true,
+      readSpeed: 1.5,
+      readVoice: "Samantha",
+    });
+    expect(JSON.parse(readRow() ?? "null")).toEqual({ on: true, speed: 1.5, voice: "Samantha" });
+    settings.setAppearance({ theme: "light" });
+    expect(new SettingsStore(db).getAppearance()).toMatchObject({
+      readAloud: true,
+      readSpeed: 1.5,
+      readVoice: "Samantha",
+    });
+    settings.setAppearance({ theme: "light", readVoice: "" });
+    expect(JSON.parse(readRow() ?? "null")).toEqual({ on: true, speed: 1.5 });
+    expect(new SettingsStore(db).getAppearance().readVoice).toBeUndefined();
+  });
+
   // INF-5541's approved plan: a person's own styles live in their own row,
   // so an older build never meets them, a save that leaves them out keeps
   // them, and removing the last one removes the row.

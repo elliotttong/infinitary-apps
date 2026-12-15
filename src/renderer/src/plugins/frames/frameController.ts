@@ -505,6 +505,7 @@ export class FrameController {
     offerId: string;
     resolve: (box: FrameRevealed | undefined) => void;
   };
+  private readClicks = new Set<(seq: number, offset: number) => void>();
   private findSeq = 0;
   private findMarks = 0;
   private finding?: {
@@ -803,6 +804,10 @@ export class FrameController {
         );
         return;
       }
+      case "read-click": {
+        for (const listener of this.readClicks) listener(message.seq, message.offset);
+        return;
+      }
       case "find-text": {
         if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
         return;
@@ -1046,6 +1051,18 @@ export class FrameController {
   }
 
   /**
+   * Hears a click on the page's words while the card is read aloud
+   * (docs/read-aloud.md): the number of the last read and where in its words
+   * the click landed.
+   */
+  onReadClick(listener: (seq: number, offset: number) => void): () => void {
+    this.readClicks.add(listener);
+    return () => {
+      this.readClicks.delete(listener);
+    };
+  }
+
+  /**
    * The words the document shows, in reading order, for finding in the
    * shown card (docs/keyboard.md, "Finding in the shown card"); undefined
    * when the document is not born or does not answer. Each read starts a new
@@ -1077,6 +1094,7 @@ export class FrameController {
     seq: number,
     spans: [number, number][],
     current: number,
+    name?: "inf-read",
   ): Promise<{ top: number; height: number } | undefined> {
     if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
     if (spans.length > 0 && this.finding?.seq !== seq) return Promise.resolve(undefined);
@@ -1100,6 +1118,7 @@ export class FrameController {
         mark: markId,
         spans,
         current,
+        ...(name ? { name } : {}),
       });
     });
   }

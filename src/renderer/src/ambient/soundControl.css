@@ -1,4 +1,5 @@
-[data-ambient-control] {
+[data-ambient-control],
+[data-reader-control] {
   position: relative;
   display: flex;
   -webkit-app-region: no-drag;
@@ -68,6 +69,11 @@
 .ambient-volume-percent {
   min-inline-size: 4ch;
   text-align: end;
+}
+
+/* The reader's sentence count reads "3 of 12" and stays on one line. */
+[data-reader-count] {
+  white-space: nowrap;
 }
 
 .ambient-volume-pill > input {
@@ -265,7 +271,8 @@
   visibility: visible;
 }
 
-[data-ambient-control][data-off] .ambient-style-on {
+[data-ambient-control][data-off] .ambient-style-on,
+[data-reader-control][data-off] .ambient-style-on {
   color: var(--fg-3);
 }
 

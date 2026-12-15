@@ -72,6 +72,7 @@ import {
   DEFAULT_APPEARANCE,
   DEFAULT_LAYOUT,
   DEFAULT_PERSONAL_PANELS,
+  DEFAULT_READ_SPEED,
   foldAmbientPause,
   joinSize,
   type Layout,
@@ -81,6 +82,7 @@ import {
   panelArrangementSchema,
   panelProjectsSchema,
   personalPanelsSchema,
+  readSpeedSchema,
   splitSize,
   themeSchema,
 } from "@shared/preferences";
@@ -183,6 +185,13 @@ const fontsRowSchema = z.strictObject({ fonts: fontChoicesSchema });
 
 /** The `ambient-music` row: the ambient music's switch and volume (docs/ambient-music.md). */
 const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientVolumeSchema });
+
+/** The `read-aloud` row: the card reader's switch, speed and voice (docs/read-aloud.md). */
+const readAloudRowSchema = z.strictObject({
+  on: z.boolean(),
+  speed: readSpeedSchema,
+  voice: z.string().max(300).optional(),
+});
 
 /** The `ambient-style` row: which style the ambient music plays (docs/ambient-music.md). */
 const ambientStyleRowSchema = z.strictObject({ style: ambientStyleSchema });
@@ -643,6 +652,7 @@ export class SettingsStore {
     const ambient = ambientMusicRowSchema.safeParse(this.get("ambient-music"));
     const style = ambientStyleRowSchema.safeParse(this.get("ambient-style"));
     const own = ambientOwnRowSchema.safeParse(this.get("ambient-own-styles"));
+    const reading = readAloudRowSchema.safeParse(this.get("read-aloud"));
     const color = colorThemeRowSchema.safeParse(this.get("color-theme"));
     const ownThemes = ownColorThemesRowSchema.safeParse(this.get("own-color-themes"));
     const size = joinSize(appearance.size, this.get("smaller-size"));
@@ -667,6 +677,13 @@ export class SettingsStore {
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
         : {}),
       ...(style.success ? { ambientStyle: style.data.style } : {}),
+      ...(reading.success
+        ? {
+            readAloud: reading.data.on,
+            readSpeed: reading.data.speed,
+            ...(reading.data.voice ? { readVoice: reading.data.voice } : {}),
+          }
+        : {}),
       ...(wrapped.success ? { usageWrapped: wrapped.data.choices } : {}),
       ...(opened.success ? { usageWrappedOpened: opened.data.on } : {}),
       ...(own.success && own.data.styles.length > 0 ? { ambientOwnStyles: own.data.styles } : {}),
@@ -730,6 +747,9 @@ export class SettingsStore {
       ambientVolume,
       ambientStyle,
       ambientOwnStyles: _ownStyles,
+      readAloud,
+      readSpeed,
+      readVoice,
       colorTheme,
       ownColorThemes: _ownThemes,
       crewGrouping,
@@ -757,6 +777,15 @@ export class SettingsStore {
         volume: ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
       });
     if (ambientStyle !== undefined) this.set("ambient-style", { style: ambientStyle });
+    if (readAloud !== undefined || readSpeed !== undefined || readVoice !== undefined) {
+      const kept = readAloudRowSchema.safeParse(this.get("read-aloud")).data;
+      const voice = readVoice ?? kept?.voice;
+      this.set("read-aloud", {
+        on: readAloud ?? kept?.on ?? false,
+        speed: readSpeed ?? kept?.speed ?? DEFAULT_READ_SPEED,
+        ...(voice ? { voice } : {}),
+      });
+    }
     if (usageWrapped !== undefined) this.set("usage-wrapped", { choices: usageWrapped });
     if (usageWrappedOpened !== undefined)
       this.set("usage-wrapped-opened", { on: usageWrappedOpened });

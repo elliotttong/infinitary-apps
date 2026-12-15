@@ -10,7 +10,9 @@ import {
   type ShellCommandId,
   type WindowCommandId,
 } from "@shared/keyboard";
+import { DEFAULT_READ_SPEED, READ_SPEED_MAX, READ_SPEED_MIN } from "@shared/preferences";
 import { HOME } from "../../../shared/deviceNames";
+import { useReader } from "../cards/cardReader";
 import { cardTaskOf } from "../cards/cardTask";
 import {
   hasCrewmateTab,
@@ -82,6 +84,8 @@ export type RefusalState = Pick<
       | "cardAnswers"
       | "newPass"
       | "firstMates"
+      | "readAloud"
+      | "readSpeed"
     >
   >;
 
@@ -207,6 +211,14 @@ function refusedOnAView(tab: () => string): (s: RefusalState) => string | null {
   return (s) =>
     isView(s.thisMac) ? m.refuseTabIsOnComputer({ tab: tab(), computer: s.thisMac.name }) : null;
 }
+
+/** Pause, Next and Back act on a reading: refused while the reader has nothing to say. */
+function notReading(): string | null {
+  const { phase } = useReader.getState();
+  return phase === "reading" || phase === "paused" ? null : m.refuseNothingIsReading();
+}
+
+const readSpeedAt = (s: RefusalState) => s.readSpeed ?? DEFAULT_READ_SPEED;
 
 /** What a first mate on an older version cannot answer from here. */
 function refusedUntilUpdate(s: RefusalState): string | null {
@@ -570,6 +582,15 @@ const REFUSALS: Readonly<
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
   "ambient.style": () => null,
+  // The reader is this window's own, wherever the first mate lives; it cannot start on a computer with no voice.
+  "reader.toggle": (s) =>
+    s.readAloud !== true && !useReader.getState().available ? m.refuseNoVoiceToRead() : null,
+  "reader.voice": () => null,
+  "reader.pause": notReading,
+  "reader.next": notReading,
+  "reader.previous": notReading,
+  "reader.faster": (s) => (readSpeedAt(s) >= READ_SPEED_MAX ? m.refuseReadingIsFastest() : null),
+  "reader.slower": (s) => (readSpeedAt(s) <= READ_SPEED_MIN ? m.refuseReadingIsSlowest() : null),
   "crew-grouping.toggle": () => null,
   "usage.unit": refusedUntilUpdate,
   // Wrapped reads the first mate's record, which an older first mate cannot answer.

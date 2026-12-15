@@ -99173,6 +99173,18 @@
             "minimum": 0,
             "maximum": 100
           },
+          "readAloud": {
+            "type": "boolean"
+          },
+          "readSpeed": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 2
+          },
+          "readVoice": {
+            "type": "string",
+            "maxLength": 300
+          },
           "ambientStyle": {
             "type": "string",
             "minLength": 1,
@@ -112032,6 +112044,18 @@
                 "minimum": 0,
                 "maximum": 100
               },
+              "readAloud": {
+                "type": "boolean"
+              },
+              "readSpeed": {
+                "type": "number",
+                "minimum": 0.75,
+                "maximum": 2
+              },
+              "readVoice": {
+                "type": "string",
+                "maxLength": 300
+              },
               "ambientStyle": {
                 "type": "string",
                 "minLength": 1,
@@ -114028,6 +114052,18 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 100
+          },
+          "readAloud": {
+            "type": "boolean"
+          },
+          "readSpeed": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 2
+          },
+          "readVoice": {
+            "type": "string",
+            "maxLength": 300
           },
           "ambientStyle": {
             "type": "string",
@@ -116677,6 +116713,18 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 100
+              },
+              "readAloud": {
+                "type": "boolean"
+              },
+              "readSpeed": {
+                "type": "number",
+                "minimum": 0.75,
+                "maximum": 2
+              },
+              "readVoice": {
+                "type": "string",
+                "maxLength": 300
               },
               "ambientStyle": {
                 "type": "string",
@@ -173148,6 +173196,18 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 100
+              },
+              "readAloud": {
+                "type": "boolean"
+              },
+              "readSpeed": {
+                "type": "number",
+                "minimum": 0.75,
+                "maximum": 2
+              },
+              "readVoice": {
+                "type": "string",
+                "maxLength": 300
               },
               "ambientStyle": {
                 "type": "string",

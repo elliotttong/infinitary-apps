@@ -449,6 +449,19 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     top: z.number().finite().nonnegative().max(1_000_000).optional(),
     height: z.number().finite().nonnegative().max(1_000_000).optional(),
   }),
+  /**
+   * A click on the page's words while the card is read aloud (docs/read-aloud.md):
+   * where it landed, as an offset into the words of the `find-read` of that
+   * number, so the reading can start from that sentence. The page sends only
+   * the offset, as `find-mark` receives only offsets.
+   */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("read-click"),
+    document: z.string(),
+    seq: correlationId,
+    offset: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
+  }),
   z.object({
     fm: fmMarker,
     type: z.literal("ready"),
@@ -735,6 +748,12 @@ export type HostMessage =
       mark: number;
       spans: [number, number][];
       current: number;
+      /**
+       * Draws under the reading's own highlight names, `inf-read` and
+       * `inf-read-current`, leaving Find's marks as they are (reading a card
+       * aloud, docs/read-aloud.md); absent draws Find's.
+       */
+      name?: "inf-read";
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

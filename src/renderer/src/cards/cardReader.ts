@@ -1,0 +1,478 @@
+import { currentLanguage } from "@shared/i18n/current";
+import { create } from "zustand";
+import { usePresence } from "../ambient/presence";
+import { useShellStore } from "../app/store";
+import { controllerOf } from "../plugins/frames/frameFocus";
+import { bringIntoView, rangesOf, regionsOf, runsOf, shownStageEntry } from "./cardFind";
+import { useCardSound } from "./playingSound";
+import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
+
+/**
+ * Reading the card at the front aloud (docs/read-aloud.md): the one reader of
+ * the window. While Settings' Read cards aloud switch is on, it reads the
+ * shown entry's words - the words Find in this card reads, in the same order -
+ * a sentence at a time with the computer's own voice, lights the sentence and
+ * the word being said, and starts again from the top of each card that
+ * comes to the front. A card's page hands out its words and is sent back only
+ * offsets, as for Find (`FRAME_FIND_SCRIPT`), under the highlight names
+ * `inf-read` and `inf-read-current`, so Find's marks stay as they are.
+ */
+
+type WindowPart = {
+  kind: "window";
+  run: { nodes: Text[]; starts: number[] };
+};
+type FramePart = {
+  kind: "frame";
+  frame: HTMLIFrameElement;
+  /** The read the frame's marks name; a mark that cleared them needs a new read. */
+  seq: number;
+  text: string;
+  cleared: boolean;
+};
+type Part = WindowPart | FramePart;
+type Unit = { part: Part; text: string; start: number; end: number };
+
+export type Voice = { id: string; name: string; lang: string };
+
+export type ReaderState = {
+  /** idle: switched off; waiting: on, with nothing left to say; reading; paused. */
+  phase: "idle" | "waiting" | "reading" | "paused";
+  /** The sentence being said, from 0, and how many the card has. */
+  index: number;
+  count: number;
+  /** This computer's voices in the app's language, clearest first; the voice that speaks is `voice`. */
+  voices: Voice[];
+  voice: string;
+  /** Whether this computer can speak at all; false after the voices had time to arrive. */
+  available: boolean;
+};
+
+export const useReader = create<ReaderState>(() => ({
+  phase: "idle",
+  index: 0,
+  count: 0,
+  voices: [],
+  voice: "",
+  available: true,
+}));
+
+// i18n-exempt: the names of voices the system ships, matched against the system's own list and never shown.
+const ODD_VOICES = new Set([
+  "Albert",
+  "Bad News",
+  "Bahh",
+  "Bells",
+  "Boing",
+  "Bubbles",
+  "Cellos",
+  "Fred",
+  "Good News",
+  "Jester",
+  "Junior",
+  "Kathy",
+  "Organ",
+  "Ralph",
+  "Superstar",
+  "Trinoids",
+  "Whisper",
+  "Wobble",
+  "Zarvox",
+]);
+
+/** How long the voices may take to arrive before this computer counts as having none. */
+const VOICES_GRACE_MS = 2000;
+/** How long a card's page may take to be drawn before it is read as it stands, tried again each beat. */
+const RETRY_MS = 300;
+const RETRIES = 4;
+
+/** The speech service, read at use so a stand-in installed after the window starts is the one used. */
+function synth(): SpeechSynthesis | null {
+  return typeof window !== "undefined" && "speechSynthesis" in window
+    ? window.speechSynthesis
+    : null;
+}
+
+function grade(voice: SpeechSynthesisVoice): number {
+  const named = `${voice.name} ${voice.voiceURI}`;
+  return /premium/i.test(named) ? 2 : /enhanced/i.test(named) ? 1 : 0;
+}
+
+/** Local voices only, so no word leaves the computer, in the app's language; Premium and Enhanced first. */
+export function localVoices(language = currentLanguage()): SpeechSynthesisVoice[] {
+  const base = language.toLowerCase().split("-")[0] ?? "";
+  return (synth()?.getVoices() ?? [])
+    .filter(
+      (voice) =>
+        voice.localService &&
+        voice.lang.toLowerCase().startsWith(base) &&
+        !ODD_VOICES.has(voice.name),
+    )
+    .sort((a, b) => grade(b) - grade(a) || a.name.localeCompare(b.name));
+}
+
+/** The voice that speaks: the saved one while this computer has it, else the clearest. */
+function chosenVoice(): SpeechSynthesisVoice | null {
+  const voices = localVoices();
+  const saved = useShellStore.getState().readVoice;
+  return voices.find((voice) => voice.voiceURI === saved) ?? voices[0] ?? null;
+}
+
+let units: Unit[] = [];
+let entryId: string | null = null;
+let generation = 0;
+/** Whether the window scrolls to the word being said; a scroll by the person stops it until a step. */
+let following = true;
+/** Why the reading is paused on its own, so only that reason resumes it. */
+let pausedFor: "other-sound" | null = null;
+let litPart: Part | null = null;
+let voicesSettled = false;
+
+function refreshVoices(): void {
+  const voices = localVoices().map((voice) => ({
+    id: voice.voiceURI,
+    name: voice.name,
+    lang: voice.lang,
+  }));
+  const available = synth() !== null && (voices.length > 0 || !voicesSettled);
+  const voice = chosenVoice()?.voiceURI ?? "";
+  const was = useReader.getState();
+  if (
+    available !== was.available ||
+    voice !== was.voice ||
+    voices.length !== was.voices.length ||
+    voices.some((each, i) => each.id !== was.voices[i]?.id)
+  )
+    useReader.setState({ voices, voice, available });
+}
+
+function clearLit(): void {
+  const part = litPart;
+  litPart = null;
+  if (!part) return;
+  if (part.kind === "window") {
+    CSS.highlights?.delete("inf-read");
+    CSS.highlights?.delete("inf-read-current");
+    return;
+  }
+  if (!part.frame.isConnected) return;
+  part.cleared = true;
+  void controllerOf(part.frame)?.findMark(0, [], -1, "inf-read");
+}
+
+/** Lights the sentence and, inside it, the word being said; brings the word into sight while following. */
+function light(unit: Unit, word: ReadSpan | null): void {
+  const { part } = unit;
+  if (litPart && litPart !== part) clearLit();
+  litPart = part;
+  const sentence: ReadSpan = { start: unit.start, end: unit.end };
+  if (part.kind === "window") {
+    const [whole] = rangesOf(part.run, [sentence]);
+    const [lit] = word ? rangesOf(part.run, [word]) : [];
+    if (!CSS.highlights || !whole) return;
+    const every = new Highlight();
+    every.add(whole);
+    CSS.highlights.set("inf-read", every);
+    const current = new Highlight();
+    if (lit) current.add(lit);
+    current.priority = 1;
+    CSS.highlights.set("inf-read-current", current);
+    const range = lit ?? whole;
+    const element = range.startContainer.parentElement;
+    for (let at = element; at; at = at.parentElement)
+      if (at instanceof HTMLDetailsElement && !at.open) at.open = true;
+    if (following && element) {
+      const rect = range.getBoundingClientRect();
+      bringIntoView(element, rect.top, rect.bottom);
+    }
+    return;
+  }
+  const controller = controllerOf(part.frame);
+  if (!controller) return;
+  const send = (seq: number) => {
+    const spans: [number, number][] = [[sentence.start, sentence.end]];
+    if (word) spans.push([word.start, word.end]);
+    return controller.findMark(seq, spans, word ? 1 : -1, "inf-read").then((box) => {
+      if (!box || !following || litPart !== part) return;
+      const rect = part.frame.getBoundingClientRect();
+      const scale = part.frame.offsetWidth ? rect.width / part.frame.offsetWidth : 1;
+      const top = rect.top + box.top * scale;
+      bringIntoView(part.frame, top, top + box.height * scale);
+    });
+  };
+  if (!part.cleared) {
+    void send(part.seq);
+    return;
+  }
+  // The frame's marks were cleared when the reading left it, which ends the read they named.
+  const mine = generation;
+  void controller.findRead().then((read) => {
+    if (!read || mine !== generation || litPart !== part) return;
+    part.seq = read.seq;
+    part.cleared = false;
+    return send(read.seq);
+  });
+}
+
+function speak(at: number): void {
+  const mine = ++generation;
+  const unit = units[at];
+  const speech = synth();
+  if (!unit || !speech) return;
+  useReader.setState({ phase: "reading", index: at, count: units.length });
+  const language = currentLanguage();
+  const sentence = unit.text;
+  const first = wordAt(sentence, 0, language);
+  light(unit, first ? { start: unit.start + first.start, end: unit.start + first.end } : null);
+  const utterance = new SpeechSynthesisUtterance(sentence);
+  const voice = chosenVoice();
+  if (voice) utterance.voice = voice;
+  utterance.rate = useShellStore.getState().readSpeed;
+  utterance.onboundary = (event) => {
+    if (mine !== generation || (event.name && event.name !== "word")) return;
+    const word = wordAt(sentence, event.charIndex, language);
+    if (word) light(unit, { start: unit.start + word.start, end: unit.start + word.end });
+  };
+  utterance.onend = () => {
+    if (mine !== generation) return;
+    if (at + 1 < units.length) speak(at + 1);
+    else finish();
+  };
+  utterance.onerror = (event) => {
+    if (mine !== generation || event.error === "interrupted" || event.error === "canceled") return;
+    pause(null);
+  };
+  speech.cancel();
+  // A speak straight after a cancel can be dropped; a moment's gap is not.
+  setTimeout(() => {
+    if (mine === generation) speech.speak(utterance);
+  }, 60);
+}
+
+/** The card is read to its end: the reader stays on and waits for the next card. */
+function finish(): void {
+  generation += 1;
+  clearLit();
+  useReader.setState({ phase: "waiting", index: 0 });
+}
+
+function pause(reason: "other-sound" | null): void {
+  if (useReader.getState().phase !== "reading") return;
+  generation += 1;
+  synth()?.cancel();
+  pausedFor = reason;
+  useReader.setState({ phase: "paused" });
+}
+
+/** Stops reading at once and forgets the card, as the switch going off does. */
+function stop(): void {
+  generation += 1;
+  synth()?.cancel();
+  clearLit();
+  units = [];
+  hearNoClicks();
+  entryId = null;
+  pausedFor = null;
+  useReader.setState({ phase: "idle", index: 0, count: 0 });
+}
+
+function hearNoClicks(): void {
+  for (const stopHearing of unhear) stopHearing();
+  unhear = [];
+}
+
+/** Every sentence of the shown entry, in reading order, with the parts that hold them. */
+async function collect(entry: HTMLElement): Promise<Unit[]> {
+  const language = currentLanguage();
+  const found: Unit[] = [];
+  const add = (part: Part, text: string) => {
+    for (const span of sentencesOf(text, language))
+      found.push({ part, text: text.slice(span.start, span.end), ...span });
+  };
+  for (const region of regionsOf(entry)) {
+    for (const run of runsOf(region)) {
+      if (run instanceof HTMLIFrameElement) {
+        const read = await controllerOf(run)?.findRead();
+        if (!read) continue;
+        add(
+          { kind: "frame", frame: run, seq: read.seq, text: read.text, cleared: false },
+          read.text,
+        );
+        continue;
+      }
+      add({ kind: "window", run }, run.text);
+    }
+  }
+  return found;
+}
+
+/** Starts the reading of the entry the stage shows, from its first sentence. */
+async function begin(entry: HTMLElement, id: string): Promise<void> {
+  const mine = ++generation;
+  synth()?.cancel();
+  clearLit();
+  hearNoClicks();
+  entryId = id;
+  following = true;
+  pausedFor = null;
+  units = [];
+  useReader.setState({ phase: "waiting", index: 0, count: 0 });
+  for (let tried = 0; ; tried++) {
+    // The card's page may not be drawn yet: ask again as it is.
+    await new Promise((resolve) => setTimeout(resolve, tried === 0 ? 120 : RETRY_MS));
+    if (mine !== generation || !entry.isConnected) return;
+    hearNoClicks();
+    const read = await collect(entry);
+    if (mine !== generation) return;
+    if (read.length > 0 || tried >= RETRIES) {
+      units = read;
+      break;
+    }
+  }
+  if (units.length === 0) return;
+  useReader.setState({ count: units.length });
+  speak(0);
+}
+
+/** What keeps the reader from speaking while it is on: another sound, or nobody at the computer. */
+function otherSound(): boolean {
+  const sound = useCardSound.getState();
+  return useShellStore.getState().recording || sound.playing || sound.demo;
+}
+
+function follow(): void {
+  const { readAloud } = useShellStore.getState();
+  if (!readAloud) {
+    if (useReader.getState().phase !== "idle") stop();
+    return;
+  }
+  if (useReader.getState().phase === "idle") useReader.setState({ phase: "waiting" });
+  refreshVoices();
+  const away = usePresence.getState().away;
+  const entry = shownStageEntry();
+  const id = entry?.getAttribute("data-stage-entry-id") ?? null;
+  const { phase } = useReader.getState();
+  if (otherSound()) {
+    pause("other-sound");
+    return;
+  }
+  if (phase === "paused" && pausedFor === "other-sound") {
+    pausedFor = null;
+    if (!away) speak(useReader.getState().index);
+    return;
+  }
+  // Nobody is here: no new card starts, and the front card is read once someone is back.
+  if (away || !entry || !id || id === entryId || !synth()) return;
+  void begin(entry, id);
+}
+
+/** Pause, or carry on from the sentence it stopped at. */
+export function toggleReaderPause(): boolean {
+  const { phase, index } = useReader.getState();
+  if (phase === "reading") pause(null);
+  else if (phase === "paused") speak(index);
+  else return false;
+  return true;
+}
+
+/** One sentence on or back; the card follows the voice again. */
+export function stepReader(by: 1 | -1): boolean {
+  const { phase, index } = useReader.getState();
+  if (phase !== "reading" && phase !== "paused") return false;
+  const to = Math.max(0, Math.min(units.length - 1, index + by));
+  following = true;
+  if (phase === "reading") speak(to);
+  else {
+    useReader.setState({ index: to });
+    const unit = units[to];
+    if (unit) light(unit, null);
+  }
+  return true;
+}
+
+/** Reads the current sentence again with the speed or voice just chosen. */
+function sayAgain(): void {
+  if (useReader.getState().phase === "reading") speak(useReader.getState().index);
+}
+
+/** Starts reading at the sentence holding `offset` of a part, as a click on its words asks. */
+function readFrom(part: Part, offset: number): void {
+  const { phase } = useReader.getState();
+  if (phase !== "reading" && phase !== "paused") return;
+  const at = units.findIndex((unit) => unit.part === part && unit.end > offset);
+  if (at < 0) return;
+  following = true;
+  speak(at);
+}
+
+/** A click on one of the window's own words, as an offset into its part. */
+function readFromWindowClick(event: MouseEvent): void {
+  if (event.target instanceof Element && event.target.closest(CLICKABLE)) return;
+  const caret = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+  if (!caret) return;
+  for (const unit of units) {
+    const part = unit.part;
+    if (part.kind !== "window") continue;
+    const at = part.run.nodes.indexOf(caret.startContainer as Text);
+    if (at < 0) continue;
+    readFrom(part, (part.run.starts[at] ?? 0) + caret.startOffset);
+    return;
+  }
+}
+
+/** What a click acts on in its own right, never a place to start reading. */
+const CLICKABLE = "a,button,summary,input,select,textarea,label,[role=button]";
+
+let unhear: (() => void)[] = [];
+
+let started = false;
+
+/** Follows the switch, the speed and voice, the card at the front, other sounds and presence; call once the saved look is read. */
+export function followCardReader(): void {
+  if (started) return;
+  started = true;
+  const speech = synth();
+  speech?.addEventListener?.("voiceschanged", () => {
+    refreshVoices();
+    follow();
+  });
+  setTimeout(() => {
+    voicesSettled = true;
+    refreshVoices();
+  }, VOICES_GRACE_MS);
+  let queued = false;
+  const soon = () => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      follow();
+    });
+  };
+  // The stage marks its shown entry and its card; a new card at the front moves either.
+  new MutationObserver(soon).observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["data-stage-entry", "data-stage-entry-id"],
+  });
+  const letGo = () => {
+    following = false;
+  };
+  document.addEventListener("click", readFromWindowClick);
+  window.addEventListener("wheel", letGo, { passive: true });
+  window.addEventListener("touchmove", letGo, { passive: true });
+  useShellStore.subscribe((state, previous) => {
+    if (state.readAloud !== previous.readAloud || state.recording !== previous.recording) soon();
+    if (state.readSpeed !== previous.readSpeed || state.readVoice !== previous.readVoice) {
+      refreshVoices();
+      sayAgain();
+    }
+  });
+  useCardSound.subscribe(soon);
+  usePresence.subscribe((state, previous) => {
+    if (state.away !== previous.away) soon();
+  });
+  refreshVoices();
+  soon();
+}
