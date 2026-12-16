@@ -131,6 +131,8 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     // The music plays until the reader speaks.
     await page.locator("[data-ambient-control] > button").click();
     await expect.poll(() => music(page)).toBe("playing");
+    // The music's open volume pill covers the reader's button while the pointer stays on it.
+    await page.mouse.move(640, 500);
 
     await button(page).click();
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
@@ -254,6 +256,7 @@ test("a card that arrives while nobody is at the computer is not read", {
     await idleTime(app, false);
     await screensSlept(app);
     await expect.poll(() => music(page)).toBe("away");
+    await page.mouse.move(640, 500);
 
     await button(page).click();
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
