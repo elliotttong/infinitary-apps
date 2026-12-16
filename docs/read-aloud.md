@@ -31,7 +31,8 @@ The sentence being said is lit in `--accent-dim` and its current word in `--acce
 A card's page draws them through `find-mark` with the highlight name `inf-read`, which draws `inf-read` and `inf-read-current` and leaves Find's `inf-find` marks as they are; the window draws the same names on its own words (`src/renderer/src/cards/cardReader.css`).
 The page answers with the word's box, and the window scrolls the card only when the word is out of sight.
 A scroll by the person, in the card's body or the page, stops the card following the voice; Back, Next or a click on a sentence brings it back.
-When the card at the front goes or is replaced, the reader stops or starts over on the new one. A new page with the same words, as a theme or font change draws, keeps the place and whether the reader is playing, paused or finished; a revision with other words starts over.
+When the card at the front goes or is replaced, the reader stops or starts over on the new one.
+A new page with the same words, as a theme or font change draws, keeps the place and whether the reader is playing, paused or finished; a revision with other words starts over.
 A closed folded section opens when the reading reaches words inside it, and not before, as it does for Find; a click on a card page's sentence ignores a click that ends a selection.
 While reading, and after the last sentence while the switch is on, a click on a sentence of the shown card reads from there, whichever part of the card is being said: a card's page keeps its read while the reading is elsewhere and sends the clicked offset in `read-click` (`FRAME_FIND_SCRIPT`), never its words.
 The page posts it whenever it holds a read, also after the last sentence and with the switch off; the window decides whether the click starts a reading.
