@@ -1373,6 +1373,20 @@ public enum PhoneMessages {
     public static func `commandProjectFocusOpenWords`() -> String { PhoneWords.format("commandProjectFocusOpenWords", []) }
     public static func `commandProjectsMoveFromFirstmate`() -> String { PhoneWords.format("commandProjectsMoveFromFirstmate", []) }
     public static func `commandProjectsMoveFromFirstmateWords`() -> String { PhoneWords.format("commandProjectsMoveFromFirstmateWords", []) }
+    public static func `commandReaderFaster`() -> String { PhoneWords.format("commandReaderFaster", []) }
+    public static func `commandReaderFasterWords`() -> String { PhoneWords.format("commandReaderFasterWords", []) }
+    public static func `commandReaderNext`() -> String { PhoneWords.format("commandReaderNext", []) }
+    public static func `commandReaderNextWords`() -> String { PhoneWords.format("commandReaderNextWords", []) }
+    public static func `commandReaderPause`() -> String { PhoneWords.format("commandReaderPause", []) }
+    public static func `commandReaderPauseWords`() -> String { PhoneWords.format("commandReaderPauseWords", []) }
+    public static func `commandReaderPrevious`() -> String { PhoneWords.format("commandReaderPrevious", []) }
+    public static func `commandReaderPreviousWords`() -> String { PhoneWords.format("commandReaderPreviousWords", []) }
+    public static func `commandReaderSlower`() -> String { PhoneWords.format("commandReaderSlower", []) }
+    public static func `commandReaderSlowerWords`() -> String { PhoneWords.format("commandReaderSlowerWords", []) }
+    public static func `commandReaderToggle`() -> String { PhoneWords.format("commandReaderToggle", []) }
+    public static func `commandReaderToggleWords`() -> String { PhoneWords.format("commandReaderToggleWords", []) }
+    public static func `commandReaderVoice`() -> String { PhoneWords.format("commandReaderVoice", []) }
+    public static func `commandReaderVoiceWords`() -> String { PhoneWords.format("commandReaderVoiceWords", []) }
     public static func `commandRegionsDown`() -> String { PhoneWords.format("commandRegionsDown", []) }
     public static func `commandRegionsDownWords`() -> String { PhoneWords.format("commandRegionsDownWords", []) }
     public static func `commandRegionsLeft`() -> String { PhoneWords.format("commandRegionsLeft", []) }
@@ -4308,8 +4322,12 @@ public enum PhoneMessages {
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
     public static func `refuseNoUpdateIsSavingWorkNow`() -> String { PhoneWords.format("refuseNoUpdateIsSavingWorkNow", []) }
+    public static func `refuseNoVoiceToRead`() -> String { PhoneWords.format("refuseNoVoiceToRead", []) }
     public static func `refuseNothingIsBeingFound`() -> String { PhoneWords.format("refuseNothingIsBeingFound", []) }
+    public static func `refuseNothingIsReading`() -> String { PhoneWords.format("refuseNothingIsReading", []) }
     public static func `refuseOnlyOneFirstMate`() -> String { PhoneWords.format("refuseOnlyOneFirstMate", []) }
+    public static func `refuseReadingIsFastest`() -> String { PhoneWords.format("refuseReadingIsFastest", []) }
+    public static func `refuseReadingIsSlowest`() -> String { PhoneWords.format("refuseReadingIsSlowest", []) }
     public static func `refuseRunbooksFolderOn`(`computer`: String) -> String { PhoneWords.format("refuseRunbooksFolderOn", [`computer`]) }
     public static func `refuseSecretsIsNotInThisBuild`() -> String { PhoneWords.format("refuseSecretsIsNotInThisBuild", []) }
     public static func `refuseSecretsTab`() -> String { PhoneWords.format("refuseSecretsTab", []) }
@@ -6521,6 +6539,13 @@ public enum PhoneMessages {
     public static func `settingsSoundOwnRemoveNamed`(`name`: String) -> String { PhoneWords.format("settingsSoundOwnRemoveNamed", [`name`]) }
     public static func `settingsSoundPauseWhenAway`() -> String { PhoneWords.format("settingsSoundPauseWhenAway", []) }
     public static func `settingsSoundPauseWhenAwayDescription`() -> String { PhoneWords.format("settingsSoundPauseWhenAwayDescription", []) }
+    public static func `settingsSoundReadAloud`() -> String { PhoneWords.format("settingsSoundReadAloud", []) }
+    public static func `settingsSoundReadAloudDescription`() -> String { PhoneWords.format("settingsSoundReadAloudDescription", []) }
+    public static func `settingsSoundReadSpeed`() -> String { PhoneWords.format("settingsSoundReadSpeed", []) }
+    public static func `settingsSoundReadSpeedDescription`() -> String { PhoneWords.format("settingsSoundReadSpeedDescription", []) }
+    public static func `settingsSoundReadVoice`() -> String { PhoneWords.format("settingsSoundReadVoice", []) }
+    public static func `settingsSoundReadVoiceBest`() -> String { PhoneWords.format("settingsSoundReadVoiceBest", []) }
+    public static func `settingsSoundReadVoiceDescription`() -> String { PhoneWords.format("settingsSoundReadVoiceDescription", []) }
     public static func `settingsSoundStyle`() -> String { PhoneWords.format("settingsSoundStyle", []) }
     public static func `settingsSoundStyleColdSleep`() -> String { PhoneWords.format("settingsSoundStyleColdSleep", []) }
     public static func `settingsSoundStyleColdSleepDescription`() -> String { PhoneWords.format("settingsSoundStyleColdSleepDescription", []) }
@@ -7216,6 +7241,18 @@ public enum PhoneMessages {
     public static func `shellPromptVoice`(`key`: String) -> String { PhoneWords.format("shellPromptVoice", [`key`]) }
     public static func `shellPromptVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShort", [`key`]) }
     public static func `shellPromptVoiceShortest`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShortest", [`key`]) }
+    public static func `shellReadAloudBack`() -> String { PhoneWords.format("shellReadAloudBack", []) }
+    public static func `shellReadAloudCarryOn`() -> String { PhoneWords.format("shellReadAloudCarryOn", []) }
+    public static func `shellReadAloudCount`(`current`: String, `total`: String) -> String { PhoneWords.format("shellReadAloudCount", [`current`, `total`]) }
+    public static func `shellReadAloudNext`() -> String { PhoneWords.format("shellReadAloudNext", []) }
+    public static func `shellReadAloudNoVoice`() -> String { PhoneWords.format("shellReadAloudNoVoice", []) }
+    public static func `shellReadAloudPause`() -> String { PhoneWords.format("shellReadAloudPause", []) }
+    public static func `shellReadAloudSpeed`() -> String { PhoneWords.format("shellReadAloudSpeed", []) }
+    public static func `shellReadAloudSpeedValue`(`speed`: String) -> String { PhoneWords.format("shellReadAloudSpeedValue", [`speed`]) }
+    public static func `shellReadAloudStart`() -> String { PhoneWords.format("shellReadAloudStart", []) }
+    public static func `shellReadAloudStop`() -> String { PhoneWords.format("shellReadAloudStop", []) }
+    public static func `shellReadAloudVoiceNamed`(`name`: String) -> String { PhoneWords.format("shellReadAloudVoiceNamed", [`name`]) }
+    public static func `shellReadAloudVoices`() -> String { PhoneWords.format("shellReadAloudVoices", []) }
     public static func `shellReducedMotionChangeLinux`() -> String { PhoneWords.format("shellReducedMotionChangeLinux", []) }
     public static func `shellReducedMotionChangeMac`() -> String { PhoneWords.format("shellReducedMotionChangeMac", []) }
     public static func `shellReducedMotionCrewSubject`() -> String { PhoneWords.format("shellReducedMotionCrewSubject", []) }
@@ -9144,6 +9181,20 @@ extension PhoneWords {
         "commandProjectFocusOpenWords": [],
         "commandProjectsMoveFromFirstmate": [],
         "commandProjectsMoveFromFirstmateWords": [],
+        "commandReaderFaster": [],
+        "commandReaderFasterWords": [],
+        "commandReaderNext": [],
+        "commandReaderNextWords": [],
+        "commandReaderPause": [],
+        "commandReaderPauseWords": [],
+        "commandReaderPrevious": [],
+        "commandReaderPreviousWords": [],
+        "commandReaderSlower": [],
+        "commandReaderSlowerWords": [],
+        "commandReaderToggle": [],
+        "commandReaderToggleWords": [],
+        "commandReaderVoice": [],
+        "commandReaderVoiceWords": [],
         "commandRegionsDown": [],
         "commandRegionsDownWords": [],
         "commandRegionsLeft": [],
@@ -12079,8 +12130,12 @@ extension PhoneWords {
         "refuseNoReleaseNotesYet": [],
         "refuseNoUpdateIsAvailable": [],
         "refuseNoUpdateIsSavingWorkNow": [],
+        "refuseNoVoiceToRead": [],
         "refuseNothingIsBeingFound": [],
+        "refuseNothingIsReading": [],
         "refuseOnlyOneFirstMate": [],
+        "refuseReadingIsFastest": [],
+        "refuseReadingIsSlowest": [],
         "refuseRunbooksFolderOn": ["computer"],
         "refuseSecretsIsNotInThisBuild": [],
         "refuseSecretsTab": [],
@@ -14292,6 +14347,13 @@ extension PhoneWords {
         "settingsSoundOwnRemoveNamed": ["name"],
         "settingsSoundPauseWhenAway": [],
         "settingsSoundPauseWhenAwayDescription": [],
+        "settingsSoundReadAloud": [],
+        "settingsSoundReadAloudDescription": [],
+        "settingsSoundReadSpeed": [],
+        "settingsSoundReadSpeedDescription": [],
+        "settingsSoundReadVoice": [],
+        "settingsSoundReadVoiceBest": [],
+        "settingsSoundReadVoiceDescription": [],
         "settingsSoundStyle": [],
         "settingsSoundStyleColdSleep": [],
         "settingsSoundStyleColdSleepDescription": [],
@@ -14987,6 +15049,18 @@ extension PhoneWords {
         "shellPromptVoice": ["key"],
         "shellPromptVoiceShort": ["key"],
         "shellPromptVoiceShortest": ["key"],
+        "shellReadAloudBack": [],
+        "shellReadAloudCarryOn": [],
+        "shellReadAloudCount": ["current", "total"],
+        "shellReadAloudNext": [],
+        "shellReadAloudNoVoice": [],
+        "shellReadAloudPause": [],
+        "shellReadAloudSpeed": [],
+        "shellReadAloudSpeedValue": ["speed"],
+        "shellReadAloudStart": [],
+        "shellReadAloudStop": [],
+        "shellReadAloudVoiceNamed": ["name"],
+        "shellReadAloudVoices": [],
         "shellReducedMotionChangeLinux": [],
         "shellReducedMotionChangeMac": [],
         "shellReducedMotionCrewSubject": [],
