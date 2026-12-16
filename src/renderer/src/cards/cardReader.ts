@@ -2,6 +2,7 @@ import { currentLanguage } from "@shared/i18n/current";
 import { create } from "zustand";
 import { usePresence } from "../ambient/presence";
 import { useShellStore } from "../app/store";
+import { useCallStore } from "../call/callController";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import {
   bringIntoView,
@@ -12,7 +13,6 @@ import {
   runsOf,
   shownStageEntry,
 } from "./cardFind";
-import { useCallStore } from "../call/callController";
 import { useCardSound } from "./playingSound";
 import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
