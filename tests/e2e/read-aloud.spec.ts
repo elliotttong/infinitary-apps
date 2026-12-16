@@ -263,6 +263,10 @@ test("a card that arrives while nobody is at the computer is not read", {
     await showCard(page, READ_SECOND.title);
     await new Promise((resolve) => setTimeout(resolve, 3_000));
     expect(await spoken(page)).toEqual([]);
+
+    // Someone is back: the front card is read.
+    await idleTime(app, true);
+    await expect.poll(() => spoken(page)).toEqual([READ_SECOND.title]);
   } finally {
     await close();
   }

@@ -205,7 +205,7 @@ function light(unit: Unit, word: ReadSpan | null): void {
         at.open = true;
     if (following && element) {
       const rect = range.getBoundingClientRect();
-      bringIntoView(element, rect.top, rect.bottom);
+      bringIntoView(element, rect.top, rect.bottom, true);
     }
     return;
   }
@@ -219,7 +219,7 @@ function light(unit: Unit, word: ReadSpan | null): void {
       const rect = part.frame.getBoundingClientRect();
       const scale = part.frame.offsetWidth ? rect.width / part.frame.offsetWidth : 1;
       const top = rect.top + box.top * scale;
-      bringIntoView(part.frame, top, top + box.height * scale);
+      bringIntoView(part.frame, top, top + box.height * scale, true);
     });
   };
   void send(part.seq);

@@ -66,6 +66,7 @@ test("a mark with no name or a name the page does not take draws Find's highligh
     await controller.findMark(read.seq, [[other, other + 7]], 0, "inf-other" as never);
     expect(await lit("inf-other")).toBeNull();
     expect(await lit("inf-find")).toEqual(["catalog"]);
+    expect(await lit("inf-read")).toEqual(["Every feature works from the keyboard.", "Every"]);
   } finally {
     stand.restore();
   }
