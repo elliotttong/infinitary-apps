@@ -2,6 +2,7 @@
 export type Spoken = {
   text: string;
   rate: number;
+  voice: unknown;
   end: () => void;
   boundary: (at: number) => void;
 };
@@ -10,6 +11,7 @@ export function standInVoice() {
   const spoken: Spoken[] = [];
   const voices: unknown[] = [];
   let cancels = 0;
+  const listeners: Array<() => void> = [];
   class Utterance {
     voice: unknown = null;
     rate = 1;
@@ -34,10 +36,13 @@ export function standInVoice() {
       spoken.push({
         text: utterance.text,
         rate: utterance.rate,
+        voice: utterance.voice,
         end: () => utterance.onend?.(),
         boundary: (charIndex) => utterance.onboundary?.({ name: "word", charIndex }),
       }),
-    addEventListener: () => {},
+    addEventListener: (name: string, listener: () => void) => {
+      if (name === "voiceschanged") listeners.push(listener);
+    },
   };
   voices.push(voice);
   const was = {
@@ -65,6 +70,12 @@ export function standInVoice() {
     /** The computer's last local voice goes away. */
     loseVoices: () => {
       voices.length = 0;
+      for (const listener of listeners) listener();
+    },
+    /** A local voice appears again, as an installed voice finishes loading. */
+    gainVoices: () => {
+      if (!voices.includes(voice)) voices.push(voice);
+      for (const listener of listeners) listener();
     },
   };
 }

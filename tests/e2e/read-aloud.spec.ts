@@ -15,7 +15,7 @@ import {
 } from "./scenarios/readAloudCards";
 import { settingRow } from "./settings";
 import { showCard } from "./stack";
-import { pressKey, pressWindowKey } from "./windowKeys";
+import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Reading a card aloud from the top bar (docs/read-aloud.md; the captain's
@@ -28,6 +28,7 @@ import { pressKey, pressWindowKey } from "./windowKeys";
 
 const control = (page: Page) => page.locator("[data-reader-control]");
 const button = (page: Page) => page.locator("[data-reader-control] > button");
+const music = (page: Page) => page.evaluate(() => document.documentElement.dataset.ambientMusic);
 
 /** Replaces the window's speech service with one local voice that waits for the journey to end each sentence. */
 async function standInVoice(page: Page) {
@@ -116,9 +117,24 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
     expect(await spoken(page)).toEqual([]);
 
+    // Pause needs a reading: with nothing read, command search shows it off with its reason.
+    const search = commandSearch(page);
+    await pressWindowKey(launched.app, "k", ["meta"]);
+    await search.field.fill(m.commandReaderPause());
+    const pause = search.row("reader.pause");
+    await expect(pause).toHaveAttribute("aria-disabled", "true");
+    await expect(pause.locator("[data-command-refusal]")).toHaveText(m.refuseNothingIsReading());
+    await pressWindowKey(launched.app, "Escape");
+    await expect(search.dialog).toHaveCount(0);
+
+    // The music plays until the reader speaks.
+    await page.locator("[data-ambient-control] > button").click();
+    await expect.poll(() => music(page)).toBe("playing");
+
     await button(page).click();
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
     await expect.poll(() => spoken(page)).toEqual([READ_FIRST.title]);
+    await expect.poll(() => music(page)).toBe("hushed");
     // The sentence being said is lit in the card, its first word the current one.
     await expect
       .poll(() =>
@@ -162,6 +178,7 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await expect.poll(() => cancelCount(page)).toBeGreaterThan(cancelsBefore);
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
     await expect.poll(() => page.evaluate(() => CSS.highlights.get("inf-read")?.size ?? 0)).toBe(0);
+    await expect.poll(() => music(page)).toBe("playing");
     expect((await spoken(page)).length).toBe(before);
     await pressWindowKey(launched.app, "r", ["meta", "alt"]);
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());

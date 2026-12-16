@@ -310,8 +310,9 @@ describe("why a window command cannot run now", () => {
   });
 
   // Spec piece 3 (docs/read-aloud.md): Pause, Next and Back need a reading to act on, and
-  // none of the seven reader commands runs while Settings hides the pill.
-  it("refuses Pause, Next and Back while nothing reads, and every reader command in Settings", () => {
+  // the four that act on the pill refuse while Settings hides it; the switch and the speed
+  // keys still work there, as the Settings rows do.
+  it("refuses Pause, Next and Back while nothing reads, and the pill's four commands in Settings", () => {
     const reading = (phase: "waiting" | "reading" | "paused") => useReader.setState({ phase });
     try {
       reading("waiting");
@@ -323,6 +324,8 @@ describe("why a window command cannot run now", () => {
       const settings = { ...HOME, view: "settings" as const };
       for (const id of ["reader.voice", "reader.pause", "reader.next", "reader.previous"] as const)
         expect(commandRefusal(id, settings, CLEAR)).toBe(m.refuseSettingsIsOpen());
+      for (const id of ["reader.toggle", "reader.faster", "reader.slower"] as const)
+        expect(commandRefusal(id, settings, CLEAR)).toBeNull();
       expect(commandRefusal("reader.faster", { ...HOME, readSpeed: 2 }, CLEAR)).toBe(
         m.refuseReadingIsFastest(),
       );

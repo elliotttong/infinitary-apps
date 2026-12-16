@@ -3,7 +3,15 @@ import { create } from "zustand";
 import { usePresence } from "../ambient/presence";
 import { useShellStore } from "../app/store";
 import { controllerOf } from "../plugins/frames/frameFocus";
-import { bringIntoView, rangesOf, readRegionsOf, runsOf, shownStageEntry } from "./cardFind";
+import {
+  bringIntoView,
+  isReadableEntry,
+  rangesOf,
+  readRegionsOf,
+  runsOf,
+  shownStageEntry,
+} from "./cardFind";
+import { HOLD_MS } from "./cardMaximize";
 import { useCardSound } from "./playingSound";
 import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
@@ -28,6 +36,7 @@ type FramePart = {
   frame: HTMLIFrameElement;
   /** The read the frame's marks name; the page keeps it until the reader asks for another. */
   seq: number;
+  text: string;
   /** The page's document as read: a revision or a theme swaps it inside the same frame. */
   srcdoc: string;
 };
@@ -134,6 +143,16 @@ let following = true;
 let pausedFor: "other-sound" | null = null;
 /** When the reader last scrolled the card itself, so that scroll is not taken for the person's. */
 let ownScrollAt = 0;
+/**
+ * Until then a scroll is the window's own, not the person's: a card that
+ * comes back to the front has its saved reading place restored, or its anchor
+ * held after a width change, for as long as `HOLD_MS`.
+ */
+let settledAt = 0;
+/** Whether the entry the reader holds had its words to read when it began, so a past card that loads later is read when it arrives. */
+let beganReadable = false;
+/** A frame's page is being read again after its document changed. */
+let rereading = false;
 let litPart: Part | null = null;
 let voicesSettled = false;
 
@@ -222,7 +241,8 @@ function speak(at: number): void {
   // Only a voice that runs on this computer speaks; with none the reader waits for one, silent and not holding the music down.
   const voice = chosenVoice();
   if (!voice) {
-    useReader.setState({ phase: "waiting", index: at, count: units.length });
+    // The card is read again from its start once a voice appears (`follow`).
+    leave();
     return;
   }
   useReader.setState({ phase: "reading", index: at, count: units.length });
@@ -299,6 +319,8 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
     for (const span of sentencesOf(text, language))
       found.push({ part, text: text.slice(span.start, span.end), ...span });
   };
+  // A past card still being fetched is not a card yet; it is waited for like a body still mounting.
+  if (!isReadableEntry(entry) && entry.querySelector("[aria-busy='true']")) waiting = true;
   for (const region of readRegionsOf(entry)) {
     // A scripted body draws no page while its mount is pending, and a body still loading draws a placeholder.
     if (region.querySelector("[data-frame-mount-pending],[aria-busy='true']")) waiting = true;
@@ -309,7 +331,10 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
           waiting = true;
           continue;
         }
-        add({ kind: "frame", frame: run, seq: read.seq, srcdoc: run.srcdoc }, read.text);
+        add(
+          { kind: "frame", frame: run, seq: read.seq, text: read.text, srcdoc: run.srcdoc },
+          read.text,
+        );
         continue;
       }
       add({ kind: "window", run }, run.text);
@@ -320,10 +345,50 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
 
 /** Whether a page the reading holds has gone from the window or been given a new document, as when the card is revised or drawn again. */
 function pageGone(): boolean {
-  return units.some(
-    ({ part }) =>
-      part.kind === "frame" && (!part.frame.isConnected || part.frame.srcdoc !== part.srcdoc),
-  );
+  return units.some(({ part }) => part.kind === "frame" && !part.frame.isConnected);
+}
+
+/** The frames whose document was swapped since their words were read. */
+function pagesSwapped(): FramePart[] {
+  const swapped: FramePart[] = [];
+  for (const { part } of units)
+    if (part.kind === "frame" && part.frame.isConnected && part.frame.srcdoc !== part.srcdoc)
+      if (!swapped.includes(part)) swapped.push(part);
+  return swapped;
+}
+
+/**
+ * A theme or font change rebuilds a page with the same words: its new read
+ * replaces the old and the reading goes on where it was. Words that changed
+ * start the card over.
+ */
+async function reread(entry: HTMLElement, id: string, swapped: FramePart[]): Promise<void> {
+  if (rereading) return;
+  rereading = true;
+  const mine = generation;
+  const until = performance.now() + PAGE_WAIT_MS;
+  try {
+    for (const part of swapped) {
+      let read: { seq: number; text: string } | undefined;
+      while (!read && performance.now() < until) {
+        await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
+        if (mine !== generation) return;
+        read = await controllerOf(part.frame)?.findRead("inf-read");
+      }
+      if (mine !== generation) return;
+      if (!read || read.text !== part.text) {
+        void begin(entry, id);
+        return;
+      }
+      part.seq = read.seq;
+      part.srcdoc = part.frame.srcdoc;
+    }
+    const { phase, index } = useReader.getState();
+    const unit = units[index];
+    if (unit && (phase === "reading" || phase === "paused")) light(unit, null);
+  } finally {
+    rereading = false;
+  }
 }
 
 /** Starts the reading of the entry the stage shows, from its first sentence. */
@@ -351,6 +416,7 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
       break;
     }
   }
+  beganReadable = isReadableEntry(entry);
   if (units.length === 0) return;
   for (const unit of units) {
     const part = unit.part;
@@ -372,6 +438,8 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
     pausedFor = "other-sound";
     return;
   }
+  settledAt = performance.now() + HOLD_MS;
+  following = true;
   speak(0);
 }
 
@@ -411,7 +479,9 @@ function follow(): void {
     if (entryId !== null) leave();
     return;
   }
-  if (id !== entryId || entry !== entryNode || pageGone()) {
+  // A past card that was still loading when the reader looked is read once it has loaded.
+  const arrived = !beganReadable && units.length === 0 && isReadableEntry(entry);
+  if (id !== entryId || entry !== entryNode || pageGone() || arrived) {
     // Nobody is here, or this computer has no voice to use: nothing starts, and the front card is read once there is.
     if (away || !synth() || !chosenVoice()) {
       if (entryId !== null) leave();
@@ -420,6 +490,8 @@ function follow(): void {
     void begin(entry, id);
     return;
   }
+  const swapped = pagesSwapped();
+  if (swapped.length > 0) void reread(entry, id, swapped);
   if (otherSound()) {
     pause("other-sound");
     return;
@@ -529,7 +601,7 @@ export function followCardReader(): void {
   document.addEventListener(
     "scroll",
     (event) => {
-      if (performance.now() - ownScrollAt < OWN_SCROLL_MS) return;
+      if (performance.now() < settledAt || performance.now() - ownScrollAt < OWN_SCROLL_MS) return;
       if (event.target instanceof Element && event.target.closest("[data-stage-entry='shown']"))
         following = false;
     },
@@ -538,7 +610,10 @@ export function followCardReader(): void {
   document.addEventListener("click", readFromWindowClick);
   useShellStore.subscribe((state, previous) => {
     if (state.readAloud !== previous.readAloud || state.recording !== previous.recording) soon();
-    if (state.language !== previous.language) refreshVoices();
+    if (state.language !== previous.language) {
+      refreshVoices();
+      soon();
+    }
     if (state.readSpeed !== previous.readSpeed || state.readVoice !== previous.readVoice) {
       refreshVoices();
       sayAgain();

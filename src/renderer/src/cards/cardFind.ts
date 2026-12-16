@@ -136,8 +136,12 @@ export const READ_REGIONS =
  * record or the conversation draws the same body parts but is not a card, and
  * a body that shows the thread in place holds messages, not the card's words.
  */
+export function isReadableEntry(entry: HTMLElement): boolean {
+  return entry.querySelector("[data-card-surface],[data-past-title]") !== null;
+}
+
 export function* readRegionsOf(entry: HTMLElement): Generator<HTMLElement> {
-  if (!entry.querySelector("[data-card-surface],[data-past-title]")) return;
+  if (!isReadableEntry(entry)) return;
   for (const region of regionsOf(entry, READ_REGIONS))
     if (!region.querySelector("[data-thread-messages]")) yield region;
 }

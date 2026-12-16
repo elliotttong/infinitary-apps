@@ -19,10 +19,8 @@ const lit = (name: string) =>
     name,
   );
 
-// The review of the card reader (found as "find-and-reader-share-slot",
-// "alt-and-labels-unread" and "sentence-click-unwired"): Find's own marks and
-// next match stand while the card is read, a drawing's label is a sentence of
-// its own, and a click on a body sentence starts the reading there.
+// While the card is read, Find's own marks stand, a drawing's label is a sentence
+// of its own, and a click on a body sentence starts the reading there.
 const DRAWN_BODY =
   "<p>Every feature works from the keyboard. A new command joins the catalog with one key.</p>" +
   '<svg role="img" aria-label="One new row in the catalog" width="40" height="20"><rect width="40" height="20"/></svg>';
