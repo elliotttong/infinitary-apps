@@ -3,14 +3,7 @@ import { create } from "zustand";
 import { usePresence } from "../ambient/presence";
 import { useShellStore } from "../app/store";
 import { controllerOf } from "../plugins/frames/frameFocus";
-import {
-  bringIntoView,
-  READ_REGIONS,
-  rangesOf,
-  regionsOf,
-  runsOf,
-  shownStageEntry,
-} from "./cardFind";
+import { bringIntoView, rangesOf, readRegionsOf, runsOf, shownStageEntry } from "./cardFind";
 import { useCardSound } from "./playingSound";
 import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
@@ -33,10 +26,10 @@ type WindowPart = {
 type FramePart = {
   kind: "frame";
   frame: HTMLIFrameElement;
-  /** The read the frame's marks name; a mark that cleared them needs a new read. */
+  /** The read the frame's marks name; the page keeps it until the reader asks for another. */
   seq: number;
-  text: string;
-  cleared: boolean;
+  /** The page's document as read: a revision or a theme swaps it inside the same frame. */
+  srcdoc: string;
 };
 type Part = WindowPart | FramePart;
 type Unit = { part: Part; text: string; start: number; end: number };
@@ -93,10 +86,10 @@ const VOICES_GRACE_MS = 2000;
 /** The first look at a card waits this long for its page to be drawn; a page that has not answered is asked again each beat. */
 const FIRST_LOOK_MS = 120;
 const RETRY_MS = 250;
-/** About ten seconds in all: a page that has not answered by then is read without. */
-const RETRIES = 40;
-/** A scroll this soon after the reader's own is the reader's (a smooth scroll runs on). */
-const OWN_SCROLL_MS = 1200;
+/** A page still drawing when this long has passed (a try may run one page limit past it) is read without. */
+const PAGE_WAIT_MS = 10_000;
+/** A scroll event arrives within a frame or two of the scroll that caused it. */
+const OWN_SCROLL_MS = 250;
 
 /** The speech service, read at use so a stand-in installed after the window starts is the one used. */
 function synth(): SpeechSynthesis | null {
@@ -172,8 +165,7 @@ function clearLit(): void {
     return;
   }
   if (!part.frame.isConnected) return;
-  part.cleared = true;
-  void controllerOf(part.frame)?.findMark(0, [], -1, "inf-read");
+  void controllerOf(part.frame)?.findMark(part.seq, [], -1, "inf-read");
 }
 
 /** Lights the sentence and, inside it, the word being said; brings the word into sight while following. */
@@ -202,8 +194,7 @@ function light(unit: Unit, word: ReadSpan | null): void {
         at.open = true;
     if (following && element) {
       const rect = range.getBoundingClientRect();
-      ownScrollAt = performance.now();
-      bringIntoView(element, rect.top, rect.bottom);
+      if (bringIntoView(element, rect.top, rect.bottom)) ownScrollAt = performance.now();
     }
     return;
   }
@@ -217,22 +208,10 @@ function light(unit: Unit, word: ReadSpan | null): void {
       const rect = part.frame.getBoundingClientRect();
       const scale = part.frame.offsetWidth ? rect.width / part.frame.offsetWidth : 1;
       const top = rect.top + box.top * scale;
-      ownScrollAt = performance.now();
-      bringIntoView(part.frame, top, top + box.height * scale);
+      if (bringIntoView(part.frame, top, top + box.height * scale)) ownScrollAt = performance.now();
     });
   };
-  if (!part.cleared) {
-    void send(part.seq);
-    return;
-  }
-  // The frame's marks were cleared when the reading left it, which ends the read they named.
-  const mine = generation;
-  void controller.findRead().then((read) => {
-    if (!read || mine !== generation || litPart !== part) return;
-    part.seq = read.seq;
-    part.cleared = false;
-    return send(read.seq);
-  });
+  void send(part.seq);
 }
 
 function speak(at: number): void {
@@ -240,15 +219,18 @@ function speak(at: number): void {
   const unit = units[at];
   const speech = synth();
   if (!unit || !speech) return;
+  // Only a voice that runs on this computer speaks; with none the reader waits for one, silent and not holding the music down.
+  const voice = chosenVoice();
+  if (!voice) {
+    useReader.setState({ phase: "waiting", index: at, count: units.length });
+    return;
+  }
   useReader.setState({ phase: "reading", index: at, count: units.length });
   const language = currentLanguage();
   const sentence = unit.text;
   const first = wordAt(sentence, 0, language);
   light(unit, first ? { start: unit.start + first.start, end: unit.start + first.end } : null);
   const utterance = new SpeechSynthesisUtterance(sentence);
-  const voice = chosenVoice();
-  // Only a voice that runs on this computer speaks; with none, nothing is said.
-  if (!voice) return;
   utterance.voice = voice;
   utterance.rate = useShellStore.getState().readSpeed;
   utterance.onboundary = (event) => {
@@ -317,7 +299,9 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
     for (const span of sentencesOf(text, language))
       found.push({ part, text: text.slice(span.start, span.end), ...span });
   };
-  for (const region of regionsOf(entry, READ_REGIONS)) {
+  for (const region of readRegionsOf(entry)) {
+    // A scripted body draws no page while its mount is pending, and a body still loading draws a placeholder.
+    if (region.querySelector("[data-frame-mount-pending],[aria-busy='true']")) waiting = true;
     for (const run of runsOf(region)) {
       if (run instanceof HTMLIFrameElement) {
         const read = await controllerOf(run)?.findRead("inf-read");
@@ -325,10 +309,7 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
           waiting = true;
           continue;
         }
-        add(
-          { kind: "frame", frame: run, seq: read.seq, text: read.text, cleared: false },
-          read.text,
-        );
+        add({ kind: "frame", frame: run, seq: read.seq, srcdoc: run.srcdoc }, read.text);
         continue;
       }
       add({ kind: "window", run }, run.text);
@@ -337,9 +318,12 @@ async function collect(entry: HTMLElement): Promise<{ found: Unit[]; waiting: bo
   return { found, waiting };
 }
 
-/** Whether a page the reading holds has gone from the window, as when the card draws again. */
+/** Whether a page the reading holds has gone from the window or been given a new document, as when the card is revised or drawn again. */
 function pageGone(): boolean {
-  return units.some((unit) => unit.part.kind === "frame" && !unit.part.frame.isConnected);
+  return units.some(
+    ({ part }) =>
+      part.kind === "frame" && (!part.frame.isConnected || part.frame.srcdoc !== part.srcdoc),
+  );
 }
 
 /** Starts the reading of the entry the stage shows, from its first sentence. */
@@ -354,6 +338,7 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
   pausedFor = null;
   units = [];
   useReader.setState({ phase: "waiting", index: 0, count: 0 });
+  const until = performance.now() + PAGE_WAIT_MS;
   for (let tried = 0; ; tried++) {
     // A card's page may not be drawn yet: ask again each beat until every page has answered.
     await new Promise((resolve) => setTimeout(resolve, tried === 0 ? FIRST_LOOK_MS : RETRY_MS));
@@ -361,7 +346,7 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
     hearNoClicks();
     const { found, waiting } = await collect(entry);
     if (mine !== generation) return;
-    if (!waiting || tried >= RETRIES) {
+    if (!waiting || performance.now() >= until) {
       units = found;
       break;
     }
@@ -478,7 +463,8 @@ function sayAgain(): void {
 /** Starts reading at the sentence holding `offset` of a part, as a click on its words asks. */
 function readFrom(part: Part, offset: number): void {
   const { phase } = useReader.getState();
-  if (phase !== "reading" && phase !== "paused") return;
+  // After the last sentence the reader waits with the card's words still held; a click starts it again.
+  if (phase === "idle") return;
   const at = units.findIndex((unit) => unit.part === part && unit.end > offset);
   if (at < 0) return;
   following = true;
@@ -535,7 +521,7 @@ export function followCardReader(): void {
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: ["data-stage-entry", "data-stage-entry-id"],
+    attributeFilter: ["data-stage-entry", "data-stage-entry-id", "srcdoc"],
   });
   // The card's body scrolls inside the window, so a wheel, key or scrollbar over its page
   // reaches only the page; its own scroll is where the person's shows. The reader's

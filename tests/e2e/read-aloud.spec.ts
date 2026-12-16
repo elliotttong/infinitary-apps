@@ -34,6 +34,7 @@ async function standInVoice(page: Page) {
   await page.evaluate(() => {
     const spoken: { text: string; rate: number }[] = [];
     const ends: (() => void)[] = [];
+    const cancels = { n: 0 };
     class Utterance {
       voice: unknown = null;
       rate = 1;
@@ -51,7 +52,9 @@ async function standInVoice(page: Page) {
     }));
     const service = {
       getVoices: () => voices,
-      cancel: () => {},
+      cancel: () => {
+        cancels.n += 1;
+      },
       addEventListener: () => {},
       speak: (utterance: Utterance) => {
         spoken.push({ text: utterance.text, rate: utterance.rate });
@@ -64,12 +67,18 @@ async function standInVoice(page: Page) {
       configurable: true,
     });
     Object.assign(window, {
-      standIn: { spoken, endOne: () => ends.pop()?.() },
+      standIn: { spoken, cancels, endOne: () => ends.pop()?.() },
     });
   });
 }
 
-type StandIn = { spoken: { text: string; rate: number }[]; endOne: () => void };
+type StandIn = {
+  spoken: { text: string; rate: number }[];
+  cancels: { n: number };
+  endOne: () => void;
+};
+const cancelCount = (page: Page) =>
+  page.evaluate(() => (window as unknown as { standIn: StandIn }).standIn.cancels.n);
 const spoken = (page: Page) =>
   page.evaluate(() =>
     (window as unknown as { standIn: StandIn }).standIn.spoken.map((s) => s.text),
@@ -147,7 +156,10 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
 
     // Its key turns it off at once: the voice is not asked for another sentence and the marks go.
     const before = (await spoken(page)).length;
+    const cancelsBefore = await cancelCount(page);
     await pressWindowKey(launched.app, "r", ["meta", "alt"]);
+    // The key stops speech that is under way, not only the lighting.
+    await expect.poll(() => cancelCount(page)).toBeGreaterThan(cancelsBefore);
     await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
     await expect.poll(() => page.evaluate(() => CSS.highlights.get("inf-read")?.size ?? 0)).toBe(0);
     expect((await spoken(page)).length).toBe(before);

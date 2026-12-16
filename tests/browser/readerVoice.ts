@@ -8,6 +8,8 @@ export type Spoken = {
 
 export function standInVoice() {
   const spoken: Spoken[] = [];
+  const voices: unknown[] = [];
+  let cancels = 0;
   class Utterance {
     voice: unknown = null;
     rate = 1;
@@ -24,8 +26,10 @@ export function standInVoice() {
     default: true,
   };
   const service = {
-    getVoices: () => [voice],
-    cancel: () => {},
+    getVoices: () => voices,
+    cancel: () => {
+      cancels += 1;
+    },
     speak: (utterance: Utterance) =>
       spoken.push({
         text: utterance.text,
@@ -35,6 +39,7 @@ export function standInVoice() {
       }),
     addEventListener: () => {},
   };
+  voices.push(voice);
   const was = {
     service: Object.getOwnPropertyDescriptor(window, "speechSynthesis"),
     utterance: Object.getOwnPropertyDescriptor(window, "SpeechSynthesisUtterance"),
@@ -52,5 +57,14 @@ export function standInVoice() {
       if (descriptor) Object.defineProperty(window, name, descriptor);
       else Reflect.deleteProperty(window, name);
   };
-  return { spoken, restore };
+  return {
+    spoken,
+    restore,
+    /** How many times the service was told to stop speaking. */
+    cancels: () => cancels,
+    /** The computer's last local voice goes away. */
+    loseVoices: () => {
+      voices.length = 0;
+    },
+  };
 }
