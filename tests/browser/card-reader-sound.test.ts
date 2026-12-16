@@ -7,7 +7,7 @@ import { answerStack, bodyDrawn, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * Another sound pauses the reader, which holds the pause until the sound ends
+ * Another sound, or a call with the first mate, pauses the reader, which holds the pause until the sound ends
  * and then carries on with the same sentence (docs/read-aloud.md, "One sound at a time").
  */
 
@@ -50,6 +50,17 @@ test("a card's clip pauses the reader until it ends, then the same sentence is s
     useCardSound.setState({ playing: false });
     await expect.poll(() => stand.spoken.length).toBe(said + 1);
     expect(stand.spoken.at(-1)?.text).toBe("Every feature works from the keyboard.");
+    expect(useReader.getState()).toMatchObject({ phase: "reading", index: 1 });
+
+    // A call with the first mate has an open microphone: the reader holds until it ends.
+    const { useCallStore } = await import("../../src/renderer/src/call/callController");
+    useCallStore.setState({ state: "live" });
+    await expect.poll(() => useReader.getState().phase).toBe("paused");
+    const saidOnCall = stand.spoken.length;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    expect(stand.spoken.length).toBe(saidOnCall);
+    useCallStore.setState({ state: "idle" });
+    await expect.poll(() => stand.spoken.length).toBe(saidOnCall + 1);
     expect(useReader.getState()).toMatchObject({ phase: "reading", index: 1 });
   } finally {
     stand.restore();

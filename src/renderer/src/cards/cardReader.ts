@@ -12,6 +12,7 @@ import {
   runsOf,
   shownStageEntry,
 } from "./cardFind";
+import { useCallStore } from "../call/callController";
 import { useCardSound } from "./playingSound";
 import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
@@ -433,10 +434,15 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
   speak(0);
 }
 
-/** What keeps the reader from speaking while it is on: another sound, or nobody at the computer. */
+/** What keeps the reader from speaking while it is on: another sound, a call with the first mate, or nobody at the computer. */
 function otherSound(): boolean {
   const sound = useCardSound.getState();
-  return useShellStore.getState().recording || sound.playing || sound.demo;
+  return (
+    useShellStore.getState().recording ||
+    sound.playing ||
+    sound.demo ||
+    useCallStore.getState().state !== "idle"
+  );
 }
 
 /** The card is gone from the main screen: stop, and read whatever comes to the front from its start. */
@@ -610,6 +616,9 @@ export function followCardReader(): void {
     }
   });
   useCardSound.subscribe(soon);
+  useCallStore.subscribe((state, previous) => {
+    if ((state.state === "idle") !== (previous.state === "idle")) soon();
+  });
   usePresence.subscribe((state, previous) => {
     if (state.away !== previous.away) soon();
   });

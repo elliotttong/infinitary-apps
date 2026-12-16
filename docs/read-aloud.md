@@ -53,7 +53,7 @@ Voice, Pause, Next and Back refuse with a reason while Settings is open, where t
 ## One sound at a time
 
 The ambient music hushes while the reader speaks, by the check that hushes it for a card's sound clip (`shouldHush` in `src/renderer/src/ambient/ambient.ts`).
-A card's clip, a demo recording with sound and voice input pause the reader, which carries on once they stop.
+A card's clip, a demo recording with sound, voice input and a call with the first mate (`docs/live-voice.md`) pause the reader, which carries on once they stop.
 While nobody is at the computer (`src/renderer/src/ambient/presence.ts`) the reader starts no new card, and reads the front card once someone is back; where the computer cannot tell, it reads as it does when someone is there.
 The presence and any other sound are checked again just before a sentence is spoken, and a pause for either holds until it ends.
 
