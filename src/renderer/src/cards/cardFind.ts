@@ -295,8 +295,9 @@ let movedScrollerAt = -Infinity;
 /**
  * Moves a scroller to `top` as the window's own doing: its scroll event is
  * then the window's, not the person's (the reader keeps following through it).
- * The restored reading place, the anchor held after a change of width and a
- * match or a word brought into sight all move a scroller through this.
+ * The restored reading place, the anchor held after a change of width and the
+ * reader's words brought into sight move a scroller through this; Find's
+ * match and the keyboard cursor are the person's moves and do not.
  */
 export function moveScroller(scroller: HTMLElement, top: number): void {
   const before = scroller.scrollTop;
@@ -314,18 +315,19 @@ export function movedScrollerWithin(ms: number): boolean {
  * of each scroller holding `element` that a person reads, centred in it:
  * the nearest first, then each outer one, which carries the inner one's
  * sight with it, so the box ends in sight through all of them. Says whether
- * any scroller moved.
+ * any scroller moved. `own` marks the moves as the window's own, as the
+ * reader's are; Find and the keyboard cursor leave them the person's.
  */
-export function bringIntoView(element: Element, top: number, bottom: number): boolean {
+export function bringIntoView(element: Element, top: number, bottom: number, own = false): boolean {
   let scrolled = false;
   for (let scroller = scrollerOf(element); scroller; scroller = scrollerOf(scroller)) {
     const sight = readable(scroller);
     if (top >= sight.top && bottom <= sight.bottom) continue;
     const before = scroller.scrollTop;
-    moveScroller(
-      scroller,
-      before + top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2),
-    );
+    const to =
+      before + top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2);
+    if (own) moveScroller(scroller, to);
+    else scroller.scrollTop = to;
     const moved = scroller.scrollTop - before;
     if (moved !== 0) scrolled = true;
     top -= moved;
