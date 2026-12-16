@@ -1,3 +1,5 @@
+import { moveScroller } from "./cardFind";
+
 /**
  * A maximized card's lifetime and its reading place (design skill
  * `components/cards/ResponseCard.prompt.md`, "Maximize"). The stage keeps
@@ -45,7 +47,7 @@ export function anchoredScrollTop(
 }
 
 /** How long a reflow may keep moving the reading place after a change of size. */
-export const HOLD_MS = 2_000;
+const HOLD_MS = 2_000;
 
 /**
  * Keeps `scroller` at `anchor` while what it holds reflows at its new width:
@@ -57,10 +59,13 @@ export const HOLD_MS = 2_000;
 export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor): () => void {
   let released = false;
   const apply = () => {
-    scroller.scrollTop = anchoredScrollTop(anchor, {
-      height: scroller.clientHeight,
-      scrollHeight: scroller.scrollHeight,
-    });
+    moveScroller(
+      scroller,
+      anchoredScrollTop(anchor, {
+        height: scroller.clientHeight,
+        scrollHeight: scroller.scrollHeight,
+      }),
+    );
   };
   const observer = new ResizeObserver(apply);
   observer.observe(scroller);

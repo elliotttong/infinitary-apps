@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_READ_SPEED } from "../../src/shared/preferences";
 import { pointsAlong, windowDragAt } from "./dragRegions";
@@ -15,6 +15,7 @@ import {
 } from "./scenarios/readAloudCards";
 import { settingRow } from "./settings";
 import { showCard } from "./stack";
+import { MAC_ONLY_TAG } from "./tags";
 import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
@@ -208,6 +209,59 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await expect.poll(() => savedRead(userDataDir)).toMatchObject({ on: false });
   } finally {
     await launched.close();
+  }
+});
+
+/** The system's idle time as the app reads it: untouched for ten minutes, or someone back at the computer. */
+function idleTime(app: ElectronApplication, someoneBack: boolean) {
+  return app.evaluate(({ powerMonitor }, back) => {
+    const since = Date.now();
+    powerMonitor.getSystemIdleTime = back
+      ? () => Math.floor(((Date.now() - since) % 3_000) / 1_000)
+      : () => 600 + Math.floor((Date.now() - since) / 1_000);
+  }, someoneBack);
+}
+
+/** The Mac telling the app its screens slept, as macOS posts it (tests/e2e/ambient-music.spec.ts). */
+function screensSlept(app: ElectronApplication) {
+  return app.evaluate(({ systemPreferences }) =>
+    systemPreferences.postWorkspaceNotification("NSWorkspaceScreensDidSleepNotification", {}),
+  );
+}
+
+// Nobody is at the computer, so a card that arrives is held, not spoken into the room.
+test("a card that arrives while nobody is at the computer is not read", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
+  test.skip(process.platform !== "darwin", "only a Mac says its screens slept");
+  test.setTimeout(90_000);
+  const { app, page, close } = await launchApp({
+    withMockProvider: true,
+    scenarios: [readAloudCards],
+    env: { INFINITARY_PRESENCE: "system" },
+  });
+  try {
+    const input = promptInput(page);
+    await input.click();
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${READ_PROMPT_MARKER}`);
+    await input.press("Enter");
+    await showCard(page, READ_FIRST.title);
+    await standInVoice(page);
+
+    // The music's player is how the journey sees the app read nobody at the computer.
+    await page.locator("[data-ambient-control] > button").click();
+    await expect.poll(() => music(page)).toBe("playing");
+    await idleTime(app, false);
+    await screensSlept(app);
+    await expect.poll(() => music(page)).toBe("away");
+
+    await button(page).click();
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
+    await showCard(page, READ_SECOND.title);
+    await new Promise((resolve) => setTimeout(resolve, 3_000));
+    expect(await spoken(page)).toEqual([]);
+  } finally {
+    await close();
   }
 });
 

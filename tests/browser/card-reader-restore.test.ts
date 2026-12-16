@@ -37,13 +37,14 @@ test("a place the card restores as the reader starts is not the person's scroll"
 
     const { useShellStore } = await import("../../src/renderer/src/app/store");
     const { followCardReader } = await import("../../src/renderer/src/cards/cardReader");
+    const { moveScroller } = await import("../../src/renderer/src/cards/cardFind");
     followCardReader();
     useShellStore.setState({ readAloud: true });
     await expect.poll(() => stand.spoken.at(-1)?.text).toBe(TITLE);
 
-    // The card puts its remembered place back a moment after the reading starts.
+    // The window puts the card's remembered place back as the reading starts, through the mover the restore and the held anchor use.
     await new Promise((resolve) => setTimeout(resolve, 500));
-    scroller().scrollTop = 600;
+    moveScroller(scroller(), 600);
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(scroller().scrollTop).toBeGreaterThan(0);
 

@@ -55,13 +55,17 @@ test("a mark with no name or a name the page does not take draws Find's highligh
     const read = await controller.findRead();
     if (!read) throw new Error("The page gave no read for Find");
     const at = read.text.indexOf("catalog");
+    const other = read.text.indexOf("command");
 
-    // No name, then a name the page does not take: Find's own highlight is drawn each time.
-    for (const name of [undefined, "inf-other" as never]) {
-      await controller.findMark(read.seq, [[at, at + 7]], 0, name);
-      expect(await lit("inf-find")).toEqual(["catalog"]);
-      expect(await lit("inf-read")).toEqual(["Every feature works from the keyboard.", "Every"]);
-    }
+    // No name draws Find's own highlight.
+    await controller.findMark(read.seq, [[at, at + 7]], 0, undefined);
+    expect(await lit("inf-find")).toEqual(["catalog"]);
+    expect(await lit("inf-read")).toEqual(["Every feature works from the keyboard.", "Every"]);
+
+    // A name the page does not take is refused whole: no highlight of that name appears and Find's mark stays where it was.
+    await controller.findMark(read.seq, [[other, other + 7]], 0, "inf-other" as never);
+    expect(await lit("inf-other")).toBeNull();
+    expect(await lit("inf-find")).toEqual(["catalog"]);
   } finally {
     stand.restore();
   }
