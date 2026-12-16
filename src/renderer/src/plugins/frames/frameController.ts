@@ -1112,9 +1112,11 @@ export class FrameController {
   ): Promise<{ top: number; height: number } | undefined> {
     if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
     const own = name === "inf-read" ? "reading" : "finding";
-    if (spans.length > 0 && this[own]?.seq !== seq) return Promise.resolve(undefined);
+    if ((spans.length > 0 || own === "reading") && this[own]?.seq !== seq)
+      return Promise.resolve(undefined);
     this[own]?.mark?.(undefined);
-    const mark = spans.length > 0 ? seq : ++this.findSeq;
+    // Clearing the reading's marks keeps its read; clearing Find's ends the read they named.
+    const mark = spans.length > 0 || own === "reading" ? seq : ++this.findSeq;
     return new Promise((resolve) => {
       const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
       const finish = (box: { top: number; height: number } | undefined) => {

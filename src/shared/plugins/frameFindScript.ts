@@ -104,8 +104,8 @@ export const FRAME_FIND_SCRIPT = `
     var all = globalThis.CSS && CSS.highlights ? CSS.highlights : null;
     var spans = Array.isArray(data.spans) ? data.spans : [];
     if (!spans.length) {
+      // Only the marks go: the read stays, so a click on the page's words still says where it landed.
       if (all) { all.delete(READ_HIGHLIGHT); all.delete(READ_HIGHLIGHT + "-current"); }
-      aloud = { seq: 0, nodes: [], starts: [] };
       post({ type: "found", seq: data.seq, mark: data.mark });
       return;
     }

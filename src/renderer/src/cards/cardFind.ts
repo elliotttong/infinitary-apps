@@ -126,8 +126,21 @@ function shown(element: Element): boolean {
   return false;
 }
 
-/** What reading aloud reads: the card's own title, body and facts, never its thread, a record or the crew log. */
-export const READ_REGIONS = "[data-card-title],[data-card-body],[data-card-facts]";
+/** What reading aloud reads of a card: its own title, body and facts. */
+export const READ_REGIONS =
+  "[data-card-title],[data-past-title],[data-card-body],[data-card-facts]";
+
+/**
+ * The regions reading aloud reads in a shown entry. Only a live card
+ * (`data-card-surface`) or a past card (`data-past-title`) is read; a task
+ * record or the conversation draws the same body parts but is not a card, and
+ * a body that shows the thread in place holds messages, not the card's words.
+ */
+export function* readRegionsOf(entry: HTMLElement): Generator<HTMLElement> {
+  if (!entry.querySelector("[data-card-surface],[data-past-title]")) return;
+  for (const region of regionsOf(entry, READ_REGIONS))
+    if (!region.querySelector("[data-thread-messages]")) yield region;
+}
 
 export function* regionsOf(entry: HTMLElement, selector = REGIONS): Generator<HTMLElement> {
   for (const region of entry.querySelectorAll<HTMLElement>(selector)) {
@@ -276,9 +289,11 @@ function readable(scroller: HTMLElement): { top: number; bottom: number } {
  * Brings the box from `top` to `bottom` (window coordinates) into the part
  * of each scroller holding `element` that a person reads, centred in it:
  * the nearest first, then each outer one, which carries the inner one's
- * sight with it, so the box ends in sight through all of them.
+ * sight with it, so the box ends in sight through all of them. Says whether
+ * any scroller moved.
  */
-export function bringIntoView(element: Element, top: number, bottom: number): void {
+export function bringIntoView(element: Element, top: number, bottom: number): boolean {
+  let scrolled = false;
   for (let scroller = scrollerOf(element); scroller; scroller = scrollerOf(scroller)) {
     const sight = readable(scroller);
     if (top >= sight.top && bottom <= sight.bottom) continue;
@@ -286,9 +301,11 @@ export function bringIntoView(element: Element, top: number, bottom: number): vo
     scroller.scrollTop +=
       top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2);
     const moved = scroller.scrollTop - before;
+    if (moved !== 0) scrolled = true;
     top -= moved;
     bottom -= moved;
   }
+  return scrolled;
 }
 
 /**

@@ -20,19 +20,19 @@ A saved voice this computer lacks reads as the best local voice, and the pill na
 ## What it reads
 
 While the switch is on the reader (`src/renderer/src/cards/cardReader.ts`) reads the entry the stage shows, from its first sentence, then waits; each card that comes to the front is read from its start, and the reading of the card it left stops.
-It reads the words Find in this card reads, in the same order (`docs/keyboard.md`, "Finding in the shown card"): the window's own words from `regionsOf` and `runsOf`, and each card page's from `find-read`; the reader reads the card's title, body and facts (`READ_REGIONS`), and never the thread or the record.
-A page still drawing is asked again until it answers, so a slow card is read whole, not as the words it has drawn so far.
+It reads the words Find in this card reads, in the same order (`docs/keyboard.md`, "Finding in the shown card"): the window's own words from `regionsOf` and `runsOf`, and each card page's from `find-read`; the reader reads only a live or past card's own title, body and facts (`readRegionsOf`), and stays silent on a task record, the conversation, and a thread shown in place of a card's body.
+A page still drawing, or a scripted body whose page is not mounted yet, is waited for, asked again each beat for about ten seconds and then read without, so a slow card is read whole, not as the words it has drawn so far.
 It splits each block of words into sentences with `Intl.Segmenter` in the app's language (`src/renderer/src/cards/readerText.ts`); a block change, which Find marks with a character no words hold, always ends a sentence.
-A picture's `alt` text and a drawing's `aria-label` are read, as a sentence of their own, and the picture is outlined while it is said; the window's own words hold no pictures.
+A picture's `alt` text and a drawing's `aria-label` are read, as a sentence of their own, and a label is said and never marked, as `docs/live-prototype-security.md` says; the window's own words hold no pictures.
 It speaks each sentence with the window's `speechSynthesis`, read at each use, at the saved speed and voice.
 
 The sentence being said is lit in `--accent-dim` and its current word in `--accent`, drawn over the words with the CSS Custom Highlight API and never written into them.
 A card's page draws them through `find-mark` with the highlight name `inf-read`, which draws `inf-read` and `inf-read-current` and leaves Find's `inf-find` marks as they are; the window draws the same names on its own words (`src/renderer/src/cards/cardReader.css`).
 The page answers with the word's box, and the window scrolls the card only when the word is out of sight.
 A scroll by the person, in the card's body or the page, stops the card following the voice; Back, Next or a click on a sentence brings it back.
-When the card at the front goes, is replaced or is drawn again, the reader stops or starts over on the new one.
+When the card at the front goes, is replaced, or is given a new page by a revision or a theme change, the reader stops or starts over on the new one.
 A closed folded section opens when the reading reaches words inside it, and not before, as it does for Find; a click on a card page's sentence ignores a click that ends a selection.
-While reading, a click on a sentence of the shown card reads from there: a card's page sends the clicked offset in `read-click` (`FRAME_FIND_SCRIPT`), never its words.
+While reading, and after the last sentence while the switch is on, a click on a sentence of the shown card reads from there, whichever part of the card is being said: a card's page keeps its read while the reading is elsewhere and sends the clicked offset in `read-click` (`FRAME_FIND_SCRIPT`), never its words.
 It is sent only while the reader reads that page.
 
 A change of speed or voice takes effect at once: the reader says the current sentence again.
