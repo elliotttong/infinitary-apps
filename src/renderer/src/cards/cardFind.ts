@@ -130,16 +130,16 @@ function shown(element: Element): boolean {
 export const READ_REGIONS =
   "[data-card-title],[data-past-title],[data-card-body],[data-card-facts]";
 
-/**
- * The regions reading aloud reads in a shown entry. Only a live card
- * (`data-card-surface`) or a past card (`data-past-title`) is read; a task
- * record or the conversation draws the same body parts but is not a card, and
- * a body that shows the thread in place holds messages, not the card's words.
- */
+/** Whether the entry is a live card (`data-card-surface`) or a past card (`data-past-title`), the only entries read aloud. */
 export function isReadableEntry(entry: HTMLElement): boolean {
   return entry.querySelector("[data-card-surface],[data-past-title]") !== null;
 }
 
+/**
+ * The regions reading aloud reads in a shown entry. A task record or the
+ * conversation draws the same body parts but is not a card, and a body that
+ * shows the thread in place holds messages, not the card's words.
+ */
 export function* readRegionsOf(entry: HTMLElement): Generator<HTMLElement> {
   if (!isReadableEntry(entry)) return;
   for (const region of regionsOf(entry, READ_REGIONS))
@@ -289,6 +289,26 @@ function readable(scroller: HTMLElement): { top: number; bottom: number } {
   return { top: top + margin, bottom: bottom - margin };
 }
 
+/** When the window last moved a card's scroller itself. */
+let movedScrollerAt = -Infinity;
+
+/**
+ * Moves a scroller to `top` as the window's own doing: its scroll event is
+ * then the window's, not the person's (the reader keeps following through it).
+ * The restored reading place, the anchor held after a change of width and a
+ * match or a word brought into sight all move a scroller through this.
+ */
+export function moveScroller(scroller: HTMLElement, top: number): void {
+  const before = scroller.scrollTop;
+  scroller.scrollTop = top;
+  if (scroller.scrollTop !== before) movedScrollerAt = performance.now();
+}
+
+/** Whether the window moved a card's scroller within the last `ms`. */
+export function movedScrollerWithin(ms: number): boolean {
+  return performance.now() - movedScrollerAt < ms;
+}
+
 /**
  * Brings the box from `top` to `bottom` (window coordinates) into the part
  * of each scroller holding `element` that a person reads, centred in it:
@@ -302,8 +322,10 @@ export function bringIntoView(element: Element, top: number, bottom: number): bo
     const sight = readable(scroller);
     if (top >= sight.top && bottom <= sight.bottom) continue;
     const before = scroller.scrollTop;
-    scroller.scrollTop +=
-      top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2);
+    moveScroller(
+      scroller,
+      before + top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2),
+    );
     const moved = scroller.scrollTop - before;
     if (moved !== 0) scrolled = true;
     top -= moved;

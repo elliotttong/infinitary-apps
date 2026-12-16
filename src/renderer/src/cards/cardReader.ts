@@ -6,12 +6,12 @@ import { controllerOf } from "../plugins/frames/frameFocus";
 import {
   bringIntoView,
   isReadableEntry,
+  movedScrollerWithin,
   rangesOf,
   readRegionsOf,
   runsOf,
   shownStageEntry,
 } from "./cardFind";
-import { HOLD_MS } from "./cardMaximize";
 import { useCardSound } from "./playingSound";
 import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
@@ -141,14 +141,6 @@ let generation = 0;
 let following = true;
 /** Why the reading is paused on its own, so only that reason resumes it. */
 let pausedFor: "other-sound" | null = null;
-/** When the reader last scrolled the card itself, so that scroll is not taken for the person's. */
-let ownScrollAt = 0;
-/**
- * Until then a scroll is the window's own, not the person's: a card that
- * comes back to the front has its saved reading place restored, or its anchor
- * held after a width change, for as long as `HOLD_MS`.
- */
-let settledAt = 0;
 /** Whether the entry the reader holds had its words to read when it began, so a past card that loads later is read when it arrives. */
 let beganReadable = false;
 /** A frame's page is being read again after its document changed. */
@@ -213,7 +205,7 @@ function light(unit: Unit, word: ReadSpan | null): void {
         at.open = true;
     if (following && element) {
       const rect = range.getBoundingClientRect();
-      if (bringIntoView(element, rect.top, rect.bottom)) ownScrollAt = performance.now();
+      bringIntoView(element, rect.top, rect.bottom);
     }
     return;
   }
@@ -227,7 +219,7 @@ function light(unit: Unit, word: ReadSpan | null): void {
       const rect = part.frame.getBoundingClientRect();
       const scale = part.frame.offsetWidth ? rect.width / part.frame.offsetWidth : 1;
       const top = rect.top + box.top * scale;
-      if (bringIntoView(part.frame, top, top + box.height * scale)) ownScrollAt = performance.now();
+      bringIntoView(part.frame, top, top + box.height * scale);
     });
   };
   void send(part.seq);
@@ -399,6 +391,7 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
   hearNoClicks();
   entryId = id;
   entryNode = entry;
+  beganReadable = isReadableEntry(entry);
   following = true;
   pausedFor = null;
   units = [];
@@ -416,7 +409,6 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
       break;
     }
   }
-  beganReadable = isReadableEntry(entry);
   if (units.length === 0) return;
   for (const unit of units) {
     const part = unit.part;
@@ -438,8 +430,6 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
     pausedFor = "other-sound";
     return;
   }
-  settledAt = performance.now() + HOLD_MS;
-  following = true;
   speak(0);
 }
 
@@ -596,12 +586,12 @@ export function followCardReader(): void {
     attributeFilter: ["data-stage-entry", "data-stage-entry-id", "srcdoc"],
   });
   // The card's body scrolls inside the window, so a wheel, key or scrollbar over its page
-  // reaches only the page; its own scroll is where the person's shows. The reader's
-  // own scrolls come first, within a moment of the one it made.
+  // reaches only the page; its own scroll is where the person's shows. The window's own
+  // moves of a scroller (the reader's, a restored place, a held anchor) are not the person's.
   document.addEventListener(
     "scroll",
     (event) => {
-      if (performance.now() < settledAt || performance.now() - ownScrollAt < OWN_SCROLL_MS) return;
+      if (movedScrollerWithin(OWN_SCROLL_MS)) return;
       if (event.target instanceof Element && event.target.closest("[data-stage-entry='shown']"))
         following = false;
     },

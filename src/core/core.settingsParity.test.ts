@@ -155,6 +155,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     await asked("read-aloud", { on: false });
     expect((await appearance()).readAloud).toBe(false);
     expect((await appearance()).readSpeed).toBe(1.5);
+    // The reader's speeds run 0.75 to 2 (docs/read-aloud.md): nothing outside is saved.
+    for (const speed of [0.5, 3]) {
+      await expect(asked("read-speed", { speed })).rejects.toThrow(/was refused/);
+      expect((await appearance()).readSpeed).toBe(1.5);
+    }
   });
 
   // INF-6955's plan, the captain's "a real toggle setting to change the
