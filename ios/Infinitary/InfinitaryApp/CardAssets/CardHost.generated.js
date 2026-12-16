@@ -90871,6 +90871,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The projects folder`;
   }
+  function panelChangeReadAloud() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة البطاقات بصوت عال`;
+      case "de":
+        return `Karten vorlesen`;
+      case "es":
+        return `Leer tarjetas en voz alta`;
+      case "fr":
+        return `Lecture des cartes à voix haute`;
+      case "ja":
+        return `カードの読み上げ`;
+      case "ko":
+        return `카드 소리 내어 읽기`;
+      case "pt-BR":
+        return `Ler cartões em voz alta`;
+      case "ru":
+        return `Чтение карточек вслух`;
+      case "vi":
+        return `Đọc thẻ thành tiếng`;
+      case "zh-Hans":
+        return `朗读卡片`;
+      case "zh-Hant":
+        return `朗讀卡片`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ çáŕðš áļöûð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading cards aloud‬`;
+    }
+    return `Reading cards aloud`;
+  }
+  function panelChangeReadSpeed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سرعة القراءة`;
+      case "de":
+        return `Lesegeschwindigkeit`;
+      case "es":
+        return `Velocidad de lectura`;
+      case "fr":
+        return `Vitesse de lecture`;
+      case "ja":
+        return `読み上げの速さ`;
+      case "ko":
+        return `읽기 속도`;
+      case "pt-BR":
+        return `Velocidade de leitura`;
+      case "ru":
+        return `Скорость чтения`;
+      case "vi":
+        return `Tốc độ đọc`;
+      case "zh-Hans":
+        return `朗读速度`;
+      case "zh-Hant":
+        return `朗讀速度`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ šþééð ~~~~~]`;
+      case "ar-XB":
+        return `‮Reading speed‬`;
+    }
+    return `Reading speed`;
+  }
   function panelChangeRefreshUsage() {
     switch (currentLanguage()) {
       case "ar":
@@ -225070,6 +225132,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeProjectRunsOn,
     panelChangeProjectSettings,
     panelChangeProjectsFolder,
+    panelChangeReadAloud,
+    panelChangeReadSpeed,
     panelChangeRefreshUsage,
     panelChangeReleasePage,
     panelChangeRunbook,
@@ -231477,6 +231541,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeProjectRunsOn": [],
     "panelChangeProjectSettings": [],
     "panelChangeProjectsFolder": [],
+    "panelChangeReadAloud": [],
+    "panelChangeReadSpeed": [],
     "panelChangeRefreshUsage": [],
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
