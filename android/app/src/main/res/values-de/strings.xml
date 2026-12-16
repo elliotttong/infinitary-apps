@@ -3401,6 +3401,8 @@
     <string name="panelChangeProjectRunsOn">Welcher Computer die Aufgaben eines Projekts ausführt</string>
     <string name="panelChangeProjectSettings">Einstellungen eines Projekts</string>
     <string name="panelChangeProjectsFolder">Projektordner</string>
+    <string name="panelChangeReadAloud">Karten vorlesen</string>
+    <string name="panelChangeReadSpeed">Lesegeschwindigkeit</string>
     <string name="panelChangeRefreshUsage">Nutzung aktualisieren</string>
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>

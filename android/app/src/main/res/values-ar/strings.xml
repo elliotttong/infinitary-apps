@@ -3873,6 +3873,8 @@
     <string name="panelChangeProjectRunsOn">الحاسوب الذي ينفّذ مهام مشروع</string>
     <string name="panelChangeProjectSettings">إعدادات مشروع</string>
     <string name="panelChangeProjectsFolder">مجلد المشاريع</string>
+    <string name="panelChangeReadAloud">قراءة البطاقات بصوت عال</string>
+    <string name="panelChangeReadSpeed">سرعة القراءة</string>
     <string name="panelChangeRefreshUsage">تحديث الاستخدام</string>
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>

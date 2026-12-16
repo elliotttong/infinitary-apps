@@ -3519,6 +3519,8 @@
     <string name="panelChangeProjectRunsOn">Qual computador executa as tarefas de um projeto</string>
     <string name="panelChangeProjectSettings">As configurações de um projeto</string>
     <string name="panelChangeProjectsFolder">A pasta de projetos</string>
+    <string name="panelChangeReadAloud">Ler cartões em voz alta</string>
+    <string name="panelChangeReadSpeed">Velocidade de leitura</string>
     <string name="panelChangeRefreshUsage">Atualizar o uso</string>
     <string name="panelChangeReleasePage">Abrir a página de uma versão</string>
     <string name="panelChangeRunbook">Quais manuais estão ativos</string>
