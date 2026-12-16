@@ -52,8 +52,8 @@ test("the reader leaves the card where the person scrolled it until a step", asy
     }
     await expect.poll(() => scroller().scrollTop).toBeGreaterThan(0);
 
-    // The person scrolls back to the top; the next word boundary does not pull the card away.
-    await new Promise((resolve) => setTimeout(resolve, 400));
+    // The person scrolls back to the top once the reader has settled; the next word boundary does not pull the card away.
+    await new Promise((resolve) => setTimeout(resolve, 2300));
     scroller().scrollTop = 0;
     await new Promise((resolve) => setTimeout(resolve, 100));
     stand.spoken.at(-1)?.boundary(0);

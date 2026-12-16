@@ -45,7 +45,7 @@ export function anchoredScrollTop(
 }
 
 /** How long a reflow may keep moving the reading place after a change of size. */
-const HOLD_MS = 2_000;
+export const HOLD_MS = 2_000;
 
 /**
  * Keeps `scroller` at `anchor` while what it holds reflows at its new width:

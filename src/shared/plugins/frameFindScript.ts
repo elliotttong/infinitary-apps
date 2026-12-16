@@ -175,7 +175,8 @@ export const FRAME_FIND_SCRIPT = `
   }
   // A click on the page's words tells the window where it landed in the words of
   // the reading's read, as an offset, so reading aloud can start from that sentence;
-  // it speaks only while a reading holds the page, and never for a click that ends a selection.
+  // the page posts it whenever it holds a read, also after the last sentence and with the switch off;
+  // the window decides whether the click starts a reading. A click that ends a selection is never sent.
   document.addEventListener("click", function (event) {
     if (!aloud.nodes.length || !event.target || !event.target.closest || event.target.closest("a,button,summary,input,select,textarea,label")) return;
     if (String(window.getSelection ? window.getSelection() : "")) return;

@@ -126,6 +126,12 @@ test("the reader waits for a mounting body, clicks start it while the title is s
     stand.spoken.at(-1)?.end();
     await expect.poll(() => useReader.getState().phase).toBe("waiting");
     expect(stand.spoken.length).toBe(said);
+
+    // The voice comes back: the card is read again from its start without a new press.
+    stand.gainVoices();
+    await expect.poll(() => stand.spoken.length).toBeGreaterThan(said);
+    expect(stand.spoken.at(-1)?.text).toBe(TITLE);
+    await expect.poll(() => useReader.getState().phase).toBe("reading");
   } finally {
     stand.restore();
   }

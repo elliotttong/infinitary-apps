@@ -13,6 +13,7 @@ Off, its mark is in the muted foreground; reading, in `--accent`.
 On a computer with no voice that runs locally the button and Settings' switch are marked off with the reason, and the key refuses with it; the saved switch is left as it was, and the reader starts as soon as a voice appears, without a new press.
 
 `readAloud`, `readSpeed` (0.75 to 2, normal speed 1) and `readVoice` (a voice's `voiceURI`; missing means the best voice this computer has) are part of the window's look (`src/shared/preferences.ts`), which the core keeps in a row of its own, `read-aloud`, so an older build never meets them (`src/core/storage/settingsStore.ts`, `src/shared/contract-changes/read-aloud.md`).
+The first mate turns the switch on or off and sets the speed when asked, through its `read-aloud` and `read-speed` settings (`src/shared/appearanceActions.ts`), with no tool of its own; the voice is only picked in Settings, as the computer's own voices differ.
 A Mac controlling another keeps its own, as it keeps the rest of its look (`docs/view.md`), so the voice is the one that computer has.
 The pill and Settings write the one saved value through the one appearance writer (`appearanceSlice`), so they never disagree, and the next card and the next start use the voice and speed last played.
 A saved voice this computer lacks reads as the best local voice, and the pill names which.
@@ -30,10 +31,10 @@ The sentence being said is lit in `--accent-dim` and its current word in `--acce
 A card's page draws them through `find-mark` with the highlight name `inf-read`, which draws `inf-read` and `inf-read-current` and leaves Find's `inf-find` marks as they are; the window draws the same names on its own words (`src/renderer/src/cards/cardReader.css`).
 The page answers with the word's box, and the window scrolls the card only when the word is out of sight.
 A scroll by the person, in the card's body or the page, stops the card following the voice; Back, Next or a click on a sentence brings it back.
-When the card at the front goes, is replaced, or is given a new page by a revision or a theme change, the reader stops or starts over on the new one.
+When the card at the front goes or is replaced, the reader stops or starts over on the new one. A new page with the same words, as a theme or font change draws, keeps the place and whether the reader is playing, paused or finished; a revision with other words starts over.
 A closed folded section opens when the reading reaches words inside it, and not before, as it does for Find; a click on a card page's sentence ignores a click that ends a selection.
 While reading, and after the last sentence while the switch is on, a click on a sentence of the shown card reads from there, whichever part of the card is being said: a card's page keeps its read while the reading is elsewhere and sends the clicked offset in `read-click` (`FRAME_FIND_SCRIPT`), never its words.
-It is sent only while the reader reads that page.
+The page posts it whenever it holds a read, also after the last sentence and with the switch off; the window decides whether the click starts a reading.
 
 A change of speed or voice takes effect at once: the reader says the current sentence again.
 
