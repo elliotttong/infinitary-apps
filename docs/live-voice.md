@@ -95,7 +95,7 @@ Its approval screen says the call goes to OpenRouter, which passes it on to xAI.
 
 `inf:call:start` opens a call for the window that asks (`Calls`, `src/core/call/calls.ts`); one call at a time.
 Its pushes, `inf:call:live`, go to that window alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
-It ends when the person hangs up (`endCall`), the window goes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes.
+It ends when the person hangs up (`endCall`), the window goes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes and the card reader pauses (`docs/read-aloud.md`).
 A window that hangs up while the call still opens gives the microphone back as soon as the system hands it over, and ends the call as soon as it learns its name.
 `src/renderer/src/call/callController.bounded.test.ts` checks that over every order of starting, hanging up, muting and the answers a start waits for, up to eight events.
 
