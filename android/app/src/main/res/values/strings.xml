@@ -3397,6 +3397,8 @@
     <string name="panelChangeProjectRunsOn">Which computer runs a project\'s tasks</string>
     <string name="panelChangeProjectSettings">A project\'s settings</string>
     <string name="panelChangeProjectsFolder">The projects folder</string>
+    <string name="panelChangeReadAloud">Reading cards aloud</string>
+    <string name="panelChangeReadSpeed">Reading speed</string>
     <string name="panelChangeRefreshUsage">Refresh usage</string>
     <string name="panelChangeReleasePage">Open a version\'s release page</string>
     <string name="panelChangeRunbook">Which runbooks are on</string>

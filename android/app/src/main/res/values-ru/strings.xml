@@ -3633,6 +3633,8 @@
     <string name="panelChangeProjectRunsOn">Какой компьютер выполняет задачи проекта</string>
     <string name="panelChangeProjectSettings">Настройки проекта</string>
     <string name="panelChangeProjectsFolder">Папка проектов</string>
+    <string name="panelChangeReadAloud">Чтение карточек вслух</string>
+    <string name="panelChangeReadSpeed">Скорость чтения</string>
     <string name="panelChangeRefreshUsage">Обновить данные об использовании</string>
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
     <string name="panelChangeRunbook">Какие руководства включены</string>

@@ -3515,6 +3515,8 @@
     <string name="panelChangeProjectRunsOn">L’ordinateur qui exécute les tâches d’un projet</string>
     <string name="panelChangeProjectSettings">Les réglages d’un projet</string>
     <string name="panelChangeProjectsFolder">Le dossier des projets</string>
+    <string name="panelChangeReadAloud">Lecture des cartes à voix haute</string>
+    <string name="panelChangeReadSpeed">Vitesse de lecture</string>
     <string name="panelChangeRefreshUsage">Actualiser l’utilisation</string>
     <string name="panelChangeReleasePage">Ouvrir la page d’une version</string>
     <string name="panelChangeRunbook">Les procédures activées</string>

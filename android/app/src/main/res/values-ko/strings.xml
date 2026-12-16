@@ -3279,6 +3279,8 @@
     <string name="panelChangeProjectRunsOn">프로젝트 작업을 실행하는 컴퓨터</string>
     <string name="panelChangeProjectSettings">프로젝트 설정</string>
     <string name="panelChangeProjectsFolder">프로젝트 폴더</string>
+    <string name="panelChangeReadAloud">카드 소리 내어 읽기</string>
+    <string name="panelChangeReadSpeed">읽기 속도</string>
     <string name="panelChangeRefreshUsage">사용량 새로 고침</string>
     <string name="panelChangeReleasePage">버전의 릴리스 페이지 열기</string>
     <string name="panelChangeRunbook">켜진 런북</string>

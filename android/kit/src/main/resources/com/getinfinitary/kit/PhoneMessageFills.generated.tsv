@@ -3039,6 +3039,8 @@ panelChangeProjectName
 panelChangeProjectRunsOn		
 panelChangeProjectSettings		
 panelChangeProjectsFolder		
+panelChangeReadAloud		
+panelChangeReadSpeed		
 panelChangeRefreshUsage		
 panelChangeReleasePage		
 panelChangeRunbook		

@@ -3045,6 +3045,8 @@ object PhoneMessages {
     fun `panelChangeProjectRunsOn`(): String = PhoneWords.format("panelChangeProjectRunsOn", listOf())
     fun `panelChangeProjectSettings`(): String = PhoneWords.format("panelChangeProjectSettings", listOf())
     fun `panelChangeProjectsFolder`(): String = PhoneWords.format("panelChangeProjectsFolder", listOf())
+    fun `panelChangeReadAloud`(): String = PhoneWords.format("panelChangeReadAloud", listOf())
+    fun `panelChangeReadSpeed`(): String = PhoneWords.format("panelChangeReadSpeed", listOf())
     fun `panelChangeRefreshUsage`(): String = PhoneWords.format("panelChangeRefreshUsage", listOf())
     fun `panelChangeReleasePage`(): String = PhoneWords.format("panelChangeReleasePage", listOf())
     fun `panelChangeRunbook`(): String = PhoneWords.format("panelChangeRunbook", listOf())

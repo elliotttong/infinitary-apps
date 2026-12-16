@@ -3279,6 +3279,8 @@
     <string name="panelChangeProjectRunsOn">プロジェクトのタスクを実行するコンピュータ</string>
     <string name="panelChangeProjectSettings">プロジェクトの設定</string>
     <string name="panelChangeProjectsFolder">プロジェクトフォルダ</string>
+    <string name="panelChangeReadAloud">カードの読み上げ</string>
+    <string name="panelChangeReadSpeed">読み上げの速さ</string>
     <string name="panelChangeRefreshUsage">使用量を更新</string>
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
