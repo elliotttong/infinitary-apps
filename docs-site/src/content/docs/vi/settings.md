@@ -13,7 +13,9 @@ source:
   "#language":
     "37425fed18206a47"
   "#sound":
-    "23f4ca499aeca852"
+    "ce8c318fad843683"
+  "#read-aloud":
+    "dfdf35114bc318c8"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Cài đặt
@@ -163,15 +165,17 @@ Nhấn nút để bật hoặc tắt nhạc; công tắc **Nhạc nền** chuy�
 Đặt con trỏ lên nút và nó nêu tên nhạc đang phát; đặt con trỏ lên tên đó, hoặc nhấn vào, để chọn một phong cách khác từ danh sách bên dưới.
 Tìm kiếm lệnh cũng có **Phát hoặc dừng nhạc nền** và **Chọn nhạc nền**.
 
-**Đọc thẻ thành tiếng** đọc thẻ ở phía trước bằng một giọng trên máy của bạn, rồi đọc từng thẻ được đưa lên phía trước.
-Nó tắt cho đến khi bạn bật, và không có gì rời khỏi máy của bạn.
-**Giọng đọc** chọn giọng và **Tốc độ đọc** đặt độ nhanh, từ 0,75× đến 2×.
-Infinitary giữ giọng và tốc độ bạn chọn gần nhất.
+### Đọc thành tiếng {#read-aloud}
 
-Nút **Đọc thẻ thành tiếng** nằm ngay trước nút âm thanh.
-Nhấn nút để bật hoặc tắt việc đọc; công tắc **Đọc thẻ thành tiếng** đổi theo.
-Đặt con trỏ lên nút để thấy Quay lại, Tạm dừng và Tiếp theo theo câu, giọng đọc và tốc độ.
-Tìm kiếm lệnh cũng có **Đọc thẻ thành tiếng, bật hoặc tắt**.
+Mỗi thẻ có một nút phát ngay trước **Tìm**.
+Nhấn nút để nghe thẻ đó được đọc bằng một giọng nói trên máy tính của bạn; nhấn lần nữa để tạm dừng, và thêm một lần để tiếp tục.
+Đặt con trỏ lên nút để xem Quay lại và Tiếp theo từng câu, giọng nói và tốc độ.
+Không có gì rời khỏi máy tính của bạn.
+
+- **Tự động phát các thẻ** đọc từng thẻ khi nó lên phía trước. Tính năng này tắt cho đến khi bạn bật.
+- **Giọng đọc** chọn giọng nói và **Tốc độ đọc** đặt tốc độ, từ 0,75× đến 2×. Infinitary nhớ giọng nói và tốc độ bạn chọn gần nhất.
+
+Tìm kiếm lệnh cũng có **Đọc thẻ này thành tiếng, tạm dừng hoặc tiếp tục**.
 
 ## Quy trình {#runbooks}
 

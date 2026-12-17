@@ -13,7 +13,9 @@ source:
   "#language":
     "37425fed18206a47"
   "#sound":
-    "23f4ca499aeca852"
+    "ce8c318fad843683"
+  "#read-aloud":
+    "dfdf35114bc318c8"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Einstellungen
@@ -165,15 +167,17 @@ Drück ihn, um die Musik ein- oder auszuschalten; der Schalter **Ambient-Musik**
 Lass den Zeiger darauf ruhen, und er zeigt den Namen der Musik, die gerade spielt; lass ihn auf dem Namen ruhen oder drück ihn, um einen anderen Stil aus der Liste darunter zu wählen.
 Auch die Befehlssuche hat **Ambient-Musik abspielen oder stoppen** und **Ambient-Musik auswählen**.
 
-**Karten vorlesen** liest die vorderste Karte mit einer Stimme deines Computers vor, dann jede Karte, die nach vorn kommt.
-Es ist aus, bis du es einschaltest, und nichts verlässt deinen Computer.
-**Stimme zum Vorlesen** wählt die Stimme und **Lesegeschwindigkeit** legt fest, wie schnell, von 0,75× bis 2×.
-Infinitary behält die Stimme und die Geschwindigkeit, die du zuletzt gewählt hast.
+### Vorlesen {#read-aloud}
 
-Eine Schaltfläche **Karten vorlesen** sitzt direkt vor der Klangschaltfläche.
-Drücke sie, um das Vorlesen ein- oder auszuschalten; der Schalter **Karten vorlesen** schaltet mit.
-Halte den Zeiger darauf, um Zurück, Pause und Weiter nach Sätzen, die Stimme und die Geschwindigkeit zu sehen.
-Die Befehlssuche hat auch **Karten vorlesen, ein oder aus**.
+Jede Karte hat direkt vor **Suchen** eine Wiedergabetaste.
+Drück sie, um die Karte mit einer Stimme deines Computers vorgelesen zu bekommen; drück sie noch einmal zum Pausieren und ein weiteres Mal zum Fortsetzen.
+Lass den Zeiger darauf ruhen, um Zurück und Weiter nach Sätzen, die Stimme und die Geschwindigkeit zu sehen.
+Nichts verlässt deinen Computer.
+
+- **Karten automatisch abspielen** liest jede Karte, sobald sie nach vorn kommt. Es ist aus, bis du es einschaltest.
+- **Stimme zum Vorlesen** wählt die Stimme und **Lesegeschwindigkeit** legt fest, wie schnell, von 0,75× bis 2×. Infinitary behält die Stimme und die Geschwindigkeit, die du zuletzt gewählt hast.
+
+Auch die Befehlssuche hat **Diese Karte vorlesen, pausieren oder fortsetzen**.
 
 ## Leitfäden {#runbooks}
 

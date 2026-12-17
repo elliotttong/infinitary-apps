@@ -13,7 +13,9 @@ source:
   "#language":
     "37425fed18206a47"
   "#sound":
-    "23f4ca499aeca852"
+    "ce8c318fad843683"
+  "#read-aloud":
+    "dfdf35114bc318c8"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Réglages
@@ -165,15 +167,17 @@ Appuyez dessus pour activer ou désactiver la musique ; l’interrupteur **Musiq
 Laissez le pointeur dessus et il affiche le nom de la musique en cours ; laissez-le sur le nom, ou appuyez dessus, pour choisir un autre style dans la liste qui s’ouvre en dessous.
 La recherche de commandes propose aussi **Lire ou arrêter la musique d’ambiance** et **Choisir la musique d’ambiance**.
 
-**Lire les cartes à voix haute** lit la carte au premier plan avec une voix de votre ordinateur, puis chaque carte qui passe au premier plan.
-C’est désactivé tant que vous ne l’activez pas, et rien ne quitte votre ordinateur.
-**Voix de lecture** choisit la voix et **Vitesse de lecture** règle la rapidité, de 0,75× à 2×.
-Infinitary garde la voix et la vitesse que vous avez choisies en dernier.
+### Lecture à voix haute {#read-aloud}
 
-Un bouton **Lire les cartes à voix haute** se trouve juste avant le bouton de son.
-Appuyez dessus pour activer ou désactiver la lecture ; l’interrupteur **Lire les cartes à voix haute** suit.
-Laissez le pointeur dessus pour voir Précédent, Pause et Suivant par phrase, la voix et la vitesse.
-La recherche de commandes propose aussi **Lire les cartes à voix haute, activer ou désactiver**.
+Chaque carte a un bouton de lecture juste avant **Rechercher**.
+Appuyez dessus pour entendre cette carte avec une voix de votre ordinateur ; appuyez de nouveau pour mettre en pause, puis encore pour reprendre.
+Laissez le pointeur dessus pour voir Précédent et Suivant par phrase, la voix et la vitesse.
+Rien ne quitte votre ordinateur.
+
+- **Lire les cartes automatiquement** lit chaque carte dès qu'elle passe au premier plan. Il est désactivé tant que vous ne l'activez pas.
+- **Voix de lecture** choisit la voix et **Vitesse de lecture** règle la rapidité, de 0,75× à 2×. Infinitary garde la voix et la vitesse que vous avez choisies en dernier.
+
+La recherche de commandes propose aussi **Lire cette carte à voix haute, mettre en pause ou reprendre**.
 
 ## Procédures {#runbooks}
 

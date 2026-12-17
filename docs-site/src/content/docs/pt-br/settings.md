@@ -13,7 +13,9 @@ source:
   "#language":
     "37425fed18206a47"
   "#sound":
-    "23f4ca499aeca852"
+    "ce8c318fad843683"
+  "#read-aloud":
+    "dfdf35114bc318c8"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Ajustes
@@ -165,15 +167,17 @@ Pressione-o para ligar ou desligar a música; a chave **Música ambiente** muda 
 Deixe o ponteiro sobre ele e ele mostra o nome da música que está tocando; deixe-o sobre o nome, ou pressione o nome, para escolher outro estilo na lista que aparece abaixo.
 A busca de comandos também tem **Tocar ou parar a música ambiente** e **Escolher a música ambiente**.
 
-**Ler cartões em voz alta** lê o cartão da frente com uma voz do seu computador e depois cada cartão que vem para a frente.
-Fica desligado até você ligar, e nada sai do seu computador.
-**Voz da leitura** escolhe a voz e **Velocidade da leitura** define a rapidez, de 0,75× a 2×.
-O Infinitary mantém a voz e a velocidade que você escolheu por último.
+### Leitura em voz alta {#read-aloud}
 
-Um botão **Ler cartões em voz alta** fica logo antes do botão de som.
-Pressione-o para ligar ou desligar a leitura; o interruptor **Ler cartões em voz alta** muda junto.
-Deixe o ponteiro sobre ele para ver Voltar, Pausar e Avançar por frase, a voz e a velocidade.
-A busca de comandos também tem **Ler cartões em voz alta, ligar ou desligar**.
+Cada cartão tem um botão de reproduzir logo antes de **Buscar**.
+Aperte-o para ouvir esse cartão com uma voz do seu computador; aperte de novo para pausar e mais uma vez para continuar.
+Deixe o ponteiro sobre ele para ver Voltar e Avançar por frase, a voz e a velocidade.
+Nada sai do seu computador.
+
+- **Reproduzir cartões automaticamente** lê cada cartão quando ele vai para a frente. Fica desativado até você ativar.
+- **Voz da leitura** escolhe a voz e **Velocidade da leitura** define a rapidez, de 0,75× a 2×. O Infinitary guarda a voz e a velocidade que você escolheu por último.
+
+A busca de comandos também tem **Ler este cartão em voz alta, pausar ou continuar**.
 
 ## Manuais {#runbooks}
 
