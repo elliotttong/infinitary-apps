@@ -105,6 +105,32 @@ export function searchWords(words: string): readonly string[] {
 }
 
 /**
+ * One of the card reader's window commands (docs/read-aloud.md): a view
+ * command run by the shell page. The words are read at each use, so a change
+ * of language shows without a restart.
+ */
+function readerCommand(
+  label: () => string,
+  words: () => string,
+  repeat: boolean,
+  keys: readonly KeyBinding[] = [],
+) {
+  return {
+    get label() {
+      return label();
+    },
+    get searchWords() {
+      return searchWords(words());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat,
+    risk: "view",
+    keys,
+  } as const;
+}
+
+/**
  * Every command a key runs. An id is stable: it is how a changed key is
  * remembered, so it is never renamed or reused. Enter, Tab, the Mac's own
  * editing keys and the dictation key are not commands here; they keep their
@@ -1466,97 +1492,42 @@ export const KEYBOARD_COMMANDS = {
   // Reading the shown card aloud (docs/read-aloud.md): the switch, kept for
   // this window like Settings → Appearance's, and the pill's own controls.
   // ⌥⌘R, R for read.
-  "reader.toggle": {
-    get label() {
-      return m.commandReaderToggle();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [{ key: "r", meta: true, alt: true }],
-    get searchWords() {
-      return searchWords(m.commandReaderToggleWords());
-    },
-  },
-  "reader.voice": {
-    get label() {
-      return m.commandReaderVoice();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderVoiceWords());
-    },
-  },
-  "reader.pause": {
-    get label() {
-      return m.commandReaderPause();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderPauseWords());
-    },
-  },
-  "reader.next": {
-    get label() {
-      return m.commandReaderNext();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderNextWords());
-    },
-  },
-  "reader.previous": {
-    get label() {
-      return m.commandReaderPrevious();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderPreviousWords());
-    },
-  },
-  "reader.faster": {
-    get label() {
-      return m.commandReaderFaster();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: true,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderFasterWords());
-    },
-  },
-  "reader.slower": {
-    get label() {
-      return m.commandReaderSlower();
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: true,
-    risk: "view",
-    keys: [],
-    get searchWords() {
-      return searchWords(m.commandReaderSlowerWords());
-    },
-  },
+  "reader.toggle": readerCommand(
+    () => m.commandReaderToggle(),
+    () => m.commandReaderToggleWords(),
+    false,
+    [{ key: "r", meta: true, alt: true }],
+  ),
+  "reader.voice": readerCommand(
+    () => m.commandReaderVoice(),
+    () => m.commandReaderVoiceWords(),
+    false,
+  ),
+  "reader.pause": readerCommand(
+    () => m.commandReaderPause(),
+    () => m.commandReaderPauseWords(),
+    false,
+  ),
+  "reader.next": readerCommand(
+    () => m.commandReaderNext(),
+    () => m.commandReaderNextWords(),
+    false,
+  ),
+  "reader.previous": readerCommand(
+    () => m.commandReaderPrevious(),
+    () => m.commandReaderPreviousWords(),
+    false,
+  ),
+  "reader.faster": readerCommand(
+    () => m.commandReaderFaster(),
+    () => m.commandReaderFasterWords(),
+    true,
+  ),
+  "reader.slower": readerCommand(
+    () => m.commandReaderSlower(),
+    () => m.commandReaderSlowerWords(),
+    true,
+  ),
   // Settings → Appearance's Group crew animation by project switch
   // (docs/crew-orbits.md, "Grouping by project"), flipped. No default key.
   "crew-grouping.toggle": {
