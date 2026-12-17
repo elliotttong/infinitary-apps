@@ -250,6 +250,9 @@ test("a card that arrives while nobody is at the computer is not read", {
     await showCard(page, READ_FIRST.title);
     await standInVoice(page);
 
+    // The Mac running the journey may itself be locked or untouched; start with someone there.
+    await app.evaluate(({ powerMonitor }) => powerMonitor.emit("unlock-screen"));
+    await idleTime(app, true);
     // The music's player is how the journey sees the app read nobody at the computer.
     await page.locator("[data-ambient-control] > button").click();
     await expect.poll(() => music(page)).toBe("playing");
