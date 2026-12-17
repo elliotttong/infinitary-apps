@@ -4346,6 +4346,7 @@ refuseTheseAreTheLastComputers
 refuseTheseAreTheLastProjects		
 refuseThisCardAsksNoQuestions		
 refuseThisCardCannotBeFound		
+refuseThisCardCannotBeRead		
 refuseThisCardHasNoBodyToSelect		
 refuseThisCardHasNoButtons		
 refuseThisCardHasNoChangeLinks		
@@ -7500,6 +7501,7 @@ uiCardPreviousQuestion
 uiCardPutEveryCardAside		
 uiCardPutEveryCardAsideRest		
 uiCardReadAloud		
+uiCardReadAloudOptions		
 uiCardRestore		
 uiCardStackMarkShownRead		
 uiCardStackNew	count	count

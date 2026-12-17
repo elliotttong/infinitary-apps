@@ -7,7 +7,8 @@ export type Spoken = {
   boundary: (at: number) => void;
 };
 
-export function standInVoice() {
+/** `others` more local English voices, the last with a name too long for a card's panel, to fill its list. */
+export function standInVoice(others = 0) {
   const spoken: Spoken[] = [];
   const voices: unknown[] = [];
   let cancels = 0;
@@ -45,6 +46,15 @@ export function standInVoice() {
     },
   };
   voices.push(voice);
+  for (let at = 1; at <= others; at += 1)
+    voices.push({
+      ...voice,
+      name:
+        at === others
+          ? `Stand-in ${at} with a very long name for one of the computer's voices`
+          : `Stand-in ${at}`,
+      voiceURI: `stand-in-${at}`,
+    });
   const was = {
     service: Object.getOwnPropertyDescriptor(window, "speechSynthesis"),
     utterance: Object.getOwnPropertyDescriptor(window, "SpeechSynthesisUtterance"),

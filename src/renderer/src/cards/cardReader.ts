@@ -18,8 +18,9 @@ import { type ReadSpan, sentencesOf, wordAt } from "./readerText";
 
 /**
  * Reading the card at the front aloud (docs/read-aloud.md): the one reader of
- * the window. While Settings' Read cards aloud switch is on, it reads the
- * shown card's title, body and facts - the words Find in this card reads there,
+ * the window. It reads the shown card when its play button is pressed, or each
+ * card that comes to the front while Settings' Play cards automatically switch
+ * is on: its title, body and facts - the words Find in this card reads there,
  * in the same order, and a picture's alt text - a sentence at a time with the computer's own voice, lights the sentence and
  * the word being said, and starts again from the top of each card that
  * comes to the front. A card's page hands out its words and is sent back only
@@ -300,6 +301,17 @@ function stop(): void {
   entryNode = null;
   pausedFor = null;
   useReader.setState({ phase: "idle", index: 0, count: 0 });
+}
+
+/**
+ * Escape while a card is read: it stops the reading and forgets the card. False
+ * when nothing is being read, so the Escape goes on to what else it closes.
+ */
+export function stopReader(): boolean {
+  const phase = useReader.getState().phase;
+  if (phase !== "reading" && phase !== "paused") return false;
+  stop();
+  return true;
 }
 
 function hearNoClicks(): void {

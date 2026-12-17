@@ -228,6 +228,15 @@ export function cardFindable(entry: {
   return !entry.panelCard && !entry.browserTaskId;
 }
 
+/**
+ * Whether the reader reads a stage entry: a live card or a past card, never a
+ * task's record or Crewmate tab, the conversation, a panel's card or a task's
+ * browser (`isReadableEntry` in cards/cardFind.ts tells the same from the drawing).
+ */
+export function cardReadable(entry: StackEntry | undefined): boolean {
+  return entry !== undefined && (entry.pastCardId !== undefined || !isHeldEntry(entry));
+}
+
 /** Whether a stage entry is a view the shell holds, not a card: the conversation among them. */
 export const isHeldEntry = (entry: StackEntry | undefined): boolean =>
   entry?.recordTaskId !== undefined ||

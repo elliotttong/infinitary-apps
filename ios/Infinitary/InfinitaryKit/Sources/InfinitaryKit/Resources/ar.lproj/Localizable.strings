@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "الحاسوب الذي ينفّذ مهام مشروع";
 "panelChangeProjectSettings" = "إعدادات مشروع";
 "panelChangeProjectsFolder" = "مجلد المشاريع";
-"panelChangeReadAloud" = "قراءة البطاقات بصوت عال";
+"panelChangeReadAloud" = "تشغيل البطاقات تلقائيًا";
 "panelChangeReadSpeed" = "سرعة القراءة";
 "panelChangeRefreshUsage" = "تحديث الاستخدام";
 "panelChangeReleasePage" = "فتح صفحة إصدار";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "هذه المشاريع الأخيرة";
 "refuseThisCardAsksNoQuestions" = "لا تطرح هذه البطاقة أسئلة";
 "refuseThisCardCannotBeFound" = "يُبحث عن الكلمات في بطاقة أو بطاقة سابقة أو سجل مهمة";
+"refuseThisCardCannotBeRead" = "تُقرأ بصوت عالٍ البطاقة أو البطاقة السابقة فقط";
 "refuseThisCardHasNoBodyToSelect" = "لا تحتوي هذه البطاقة على نص لتحديد كلماته";
 "refuseThisCardHasNoButtons" = "ليس في هذه البطاقة أزرار";
 "refuseThisCardHasNoChangeLinks" = "ليس في هذه البطاقة روابط تغيير";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "وضع كل البطاقات جانبًا";
 "uiCardPutEveryCardAsideRest" = "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر";
 "uiCardReadAloud" = "قراءة هذه البطاقة بصوت عالٍ";
+"uiCardReadAloudOptions" = "الصوت والسرعة";
 "uiCardRestore" = "استعادة البطاقة";
 "uiCardStackMarkShownRead" = "وضع علامة مقروءة على هذه البطاقة";
 "uiCardStackNext" = "البطاقة التالية";

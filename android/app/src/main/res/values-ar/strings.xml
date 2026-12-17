@@ -3887,7 +3887,7 @@
     <string name="panelChangeProjectRunsOn">الحاسوب الذي ينفّذ مهام مشروع</string>
     <string name="panelChangeProjectSettings">إعدادات مشروع</string>
     <string name="panelChangeProjectsFolder">مجلد المشاريع</string>
-    <string name="panelChangeReadAloud">قراءة البطاقات بصوت عال</string>
+    <string name="panelChangeReadAloud">تشغيل البطاقات تلقائيًا</string>
     <string name="panelChangeReadSpeed">سرعة القراءة</string>
     <string name="panelChangeRefreshUsage">تحديث الاستخدام</string>
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
@@ -5624,6 +5624,7 @@
     <string name="refuseTheseAreTheLastProjects">هذه المشاريع الأخيرة</string>
     <string name="refuseThisCardAsksNoQuestions">لا تطرح هذه البطاقة أسئلة</string>
     <string name="refuseThisCardCannotBeFound">يُبحث عن الكلمات في بطاقة أو بطاقة سابقة أو سجل مهمة</string>
+    <string name="refuseThisCardCannotBeRead">تُقرأ بصوت عالٍ البطاقة أو البطاقة السابقة فقط</string>
     <string name="refuseThisCardHasNoBodyToSelect">لا تحتوي هذه البطاقة على نص لتحديد كلماته</string>
     <string name="refuseThisCardHasNoButtons">ليس في هذه البطاقة أزرار</string>
     <string name="refuseThisCardHasNoChangeLinks">ليس في هذه البطاقة روابط تغيير</string>
@@ -9282,6 +9283,7 @@
     <string name="uiCardPutEveryCardAside">وضع كل البطاقات جانبًا</string>
     <string name="uiCardPutEveryCardAsideRest">وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر</string>
     <string name="uiCardReadAloud">قراءة هذه البطاقة بصوت عالٍ</string>
+    <string name="uiCardReadAloudOptions">الصوت والسرعة</string>
     <string name="uiCardRestore">استعادة البطاقة</string>
     <string name="uiCardStackMarkShownRead">وضع علامة مقروءة على هذه البطاقة</string>
     <plurals name="uiCardStackNew">

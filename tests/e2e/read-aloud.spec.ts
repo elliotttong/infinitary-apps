@@ -1,9 +1,7 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_READ_SPEED } from "../../src/shared/preferences";
-import { pointsAlong, windowDragAt } from "./dragRegions";
 import { launchApp } from "./launch";
-import { atRest } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -29,7 +27,7 @@ import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
  */
 
 const control = (page: Page) => page.locator("[data-stage-entry='shown'] [data-reader-control]");
-const button = (page: Page) => control(page).locator("> button");
+const button = (page: Page) => control(page).locator("[data-key-command='reader.toggle']");
 const music = (page: Page) => page.evaluate(() => document.documentElement.dataset.ambientMusic);
 
 /** Replaces the window's speech service with one local voice that waits for the journey to end each sentence. */

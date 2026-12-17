@@ -9,7 +9,7 @@ import { type CardFind, CardFindContext } from "../../design/cards/CardFind";
 import { CardReadContext } from "../../design/cards/CardRead";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import { CardPeeks } from "../../design/cards/CardStack";
-import type { StackEntry } from "../stack";
+import { cardReadable, type StackEntry } from "../stack";
 import { EntrySurface } from "./EntrySurface";
 import type { EntryView } from "./entryView";
 import type { StackedCardProps } from "./StackedCard";
@@ -192,6 +192,7 @@ export function drawStageSlots({
           >
             <CardReadContext.Provider
               value={
+                cardReadable(entry) &&
                 (isShown ? cardFind : role === "outgoing" ? held?.corner?.find : null) ? (
                   <ReadAloudControl />
                 ) : null

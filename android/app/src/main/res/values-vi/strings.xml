@@ -3297,7 +3297,7 @@
     <string name="panelChangeProjectRunsOn">Máy tính chạy các tác vụ của một dự án</string>
     <string name="panelChangeProjectSettings">Cài đặt của một dự án</string>
     <string name="panelChangeProjectsFolder">Thư mục dự án</string>
-    <string name="panelChangeReadAloud">Đọc thẻ thành tiếng</string>
+    <string name="panelChangeReadAloud">Tự động phát các thẻ</string>
     <string name="panelChangeReadSpeed">Tốc độ đọc</string>
     <string name="panelChangeRefreshUsage">Làm mới mức sử dụng</string>
     <string name="panelChangeReleasePage">Mở trang phát hành của một phiên bản</string>
@@ -4714,6 +4714,7 @@
     <string name="refuseTheseAreTheLastProjects">Đây là các dự án cuối cùng</string>
     <string name="refuseThisCardAsksNoQuestions">Thẻ này không hỏi câu nào</string>
     <string name="refuseThisCardCannotBeFound">Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ</string>
+    <string name="refuseThisCardCannotBeRead">Chỉ thẻ hoặc thẻ cũ mới được đọc thành tiếng</string>
     <string name="refuseThisCardHasNoBodyToSelect">Thẻ này không có nội dung để chọn từ</string>
     <string name="refuseThisCardHasNoButtons">Thẻ này không có nút nào</string>
     <string name="refuseThisCardHasNoChangeLinks">Thẻ này không có liên kết thay đổi nào</string>
@@ -8012,6 +8013,7 @@
     <string name="uiCardPutEveryCardAside">Gác tất cả thẻ sang một bên</string>
     <string name="uiCardPutEveryCardAsideRest">Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi</string>
     <string name="uiCardReadAloud">Đọc thẻ này thành tiếng</string>
+    <string name="uiCardReadAloudOptions">Giọng nói và tốc độ</string>
     <string name="uiCardRestore">Khôi phục kích thước thẻ</string>
     <string name="uiCardStackMarkShownRead">Đánh dấu thẻ này là đã đọc</string>
     <plurals name="uiCardStackNew">

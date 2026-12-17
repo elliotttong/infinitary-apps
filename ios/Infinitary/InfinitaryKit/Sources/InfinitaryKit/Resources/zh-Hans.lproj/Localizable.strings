@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "运行项目任务的电脑";
 "panelChangeProjectSettings" = "项目的设置";
 "panelChangeProjectsFolder" = "项目文件夹";
-"panelChangeReadAloud" = "朗读卡片";
+"panelChangeReadAloud" = "自动播放卡片";
 "panelChangeReadSpeed" = "朗读速度";
 "panelChangeRefreshUsage" = "刷新用量";
 "panelChangeReleasePage" = "打开版本的发布页面";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "这已是最后一组项目";
 "refuseThisCardAsksNoQuestions" = "这张卡片没有提问";
 "refuseThisCardCannotBeFound" = "只能在卡片、过去的卡片或任务记录中查找文字";
+"refuseThisCardCannotBeRead" = "只有卡片或过往卡片才能被朗读";
 "refuseThisCardHasNoBodyToSelect" = "此卡片没有可选择文字的正文";
 "refuseThisCardHasNoButtons" = "这张卡片没有按钮";
 "refuseThisCardHasNoChangeLinks" = "这张卡片没有改动链接";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "把所有卡片放到一边";
 "uiCardPutEveryCardAsideRest" = "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来";
 "uiCardReadAloud" = "朗读此卡片";
+"uiCardReadAloudOptions" = "语音和速度";
 "uiCardRestore" = "还原卡片";
 "uiCardStackMarkShownRead" = "将此卡片标为已读";
 "uiCardStackNext" = "下一张卡片";

@@ -36,6 +36,7 @@ import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
 import {
   cardFindable,
+  cardReadable,
   isHeldEntry,
   newCardIndex,
   type StackEntry,
@@ -162,6 +163,13 @@ function findRefusal(s: RefusalState): string | null {
   const entry = shownEntry(s);
   if (entry?.browserTaskId) return m.refuseBrowserTabCannotBeFound();
   return entry && cardFindable(entry) ? null : m.refuseThisCardCannotBeFound();
+}
+
+/** Reading aloud: only a live or past card, which the reader reads. */
+function readRefusal(s: RefusalState): string | null {
+  const refused = cardRefusal(s);
+  if (refused) return refused;
+  return cardReadable(shownEntry(s)) ? null : m.refuseThisCardCannotBeRead();
 }
 
 /** The Tasks panel's Find a task, which `cards.find-or-task` runs where no card can be found. */
@@ -591,15 +599,15 @@ const REFUSALS: Readonly<
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
   "ambient.style": () => null,
-  // The reader is this window's own, wherever the first mate lives; it cannot start on a computer with no voice.
+  // The reader is this window's own, wherever the first mate lives; it starts only on a card it reads,
+  // and only with a voice that runs on this computer, whatever the automatic switch says.
   "reader.toggle": (s) =>
-    s.view !== "home"
-      ? m.refuseSettingsIsOpen()
-      : useReader.getState().phase === "idle" && !useReader.getState().available
-        ? m.refuseNoVoiceToRead()
-        : null,
-  // The pill is drawn on the home view only, so a key there would act on nothing.
-  "reader.voice": (s) => (s.view !== "home" ? m.refuseSettingsIsOpen() : null),
+    readRefusal(s) ??
+    (["reading", "paused"].includes(useReader.getState().phase) || useReader.getState().available
+      ? null
+      : m.refuseNoVoiceToRead()),
+  // The play button holds the voice list, so a key with no card that has one would leave its ask set for the next card.
+  "reader.voice": readRefusal,
   "reader.pause": notReading,
   "reader.next": notReading,
   "reader.previous": notReading,

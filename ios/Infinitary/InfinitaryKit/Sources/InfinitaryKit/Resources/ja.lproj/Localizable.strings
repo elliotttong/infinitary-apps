@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "プロジェクトのタスクを実行するコンピュータ";
 "panelChangeProjectSettings" = "プロジェクトの設定";
 "panelChangeProjectsFolder" = "プロジェクトフォルダ";
-"panelChangeReadAloud" = "カードの読み上げ";
+"panelChangeReadAloud" = "カードを自動で再生";
 "panelChangeReadSpeed" = "読み上げの速さ";
 "panelChangeRefreshUsage" = "使用量を更新";
 "panelChangeReleasePage" = "バージョンのリリースページを開く";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "最後のプロジェクトを表示しています";
 "refuseThisCardAsksNoQuestions" = "このカードには質問がありません";
 "refuseThisCardCannotBeFound" = "言葉を検索できるのはカード、過去のカード、タスクの記録です";
+"refuseThisCardCannotBeRead" = "読み上げられるのは、カードか過去のカードだけです";
 "refuseThisCardHasNoBodyToSelect" = "このカードには言葉を選択できる本文がありません";
 "refuseThisCardHasNoButtons" = "このカードにはボタンがありません";
 "refuseThisCardHasNoChangeLinks" = "このカードには変更箇所へのリンクがありません";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "すべてのカードを脇に置く";
 "uiCardPutEveryCardAsideRest" = "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります";
 "uiCardReadAloud" = "このカードを読み上げる";
+"uiCardReadAloudOptions" = "音声と速度";
 "uiCardRestore" = "カードを元に戻す";
 "uiCardStackMarkShownRead" = "このカードを既読にする";
 "uiCardStackNext" = "次のカード";

@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "Máy tính chạy các tác vụ của một dự án";
 "panelChangeProjectSettings" = "Cài đặt của một dự án";
 "panelChangeProjectsFolder" = "Thư mục dự án";
-"panelChangeReadAloud" = "Đọc thẻ thành tiếng";
+"panelChangeReadAloud" = "Tự động phát các thẻ";
 "panelChangeReadSpeed" = "Tốc độ đọc";
 "panelChangeRefreshUsage" = "Làm mới mức sử dụng";
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "Đây là các dự án cuối cùng";
 "refuseThisCardAsksNoQuestions" = "Thẻ này không hỏi câu nào";
 "refuseThisCardCannotBeFound" = "Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ";
+"refuseThisCardCannotBeRead" = "Chỉ thẻ hoặc thẻ cũ mới được đọc thành tiếng";
 "refuseThisCardHasNoBodyToSelect" = "Thẻ này không có nội dung để chọn từ";
 "refuseThisCardHasNoButtons" = "Thẻ này không có nút nào";
 "refuseThisCardHasNoChangeLinks" = "Thẻ này không có liên kết thay đổi nào";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "Gác tất cả thẻ sang một bên";
 "uiCardPutEveryCardAsideRest" = "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi";
 "uiCardReadAloud" = "Đọc thẻ này thành tiếng";
+"uiCardReadAloudOptions" = "Giọng nói và tốc độ";
 "uiCardRestore" = "Khôi phục kích thước thẻ";
 "uiCardStackMarkShownRead" = "Đánh dấu thẻ này là đã đọc";
 "uiCardStackNext" = "Thẻ tiếp theo";

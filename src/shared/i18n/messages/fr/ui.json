@@ -43,6 +43,7 @@
   "uiCardPutEveryCardAside": "Mettre toutes les cartes de côté",
   "uiCardPutEveryCardAsideRest": "Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change",
   "uiCardReadAloud": "Lire cette carte à voix haute",
+  "uiCardReadAloudOptions": "Voix et vitesse",
   "uiCardRestore": "Restaurer la carte",
   "uiCardStackMarkShownRead": "Marquer cette carte comme lue",
   "uiCardStackNew": {

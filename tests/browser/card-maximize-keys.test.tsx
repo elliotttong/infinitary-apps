@@ -1,4 +1,5 @@
 import { POINT_AT } from "@shared/cardNotes";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { EDGE_KEY_STEP } from "../../src/renderer/src/app/stage/CardEdges";
@@ -64,13 +65,27 @@ test("a card maximizes from the keyboard, keeps Tab round it and its pager, and 
   // Find in this card's magnifying glass stands just before Maximize.
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(FIND_LABEL)).toBe(true);
-  // Point at leads the card's head, before Find in this card.
+  // The card's play button and the arrow that opens its panel stand before Find.
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  await expect.poll(() => focused() === control(m.uiCardReadAloudOptions())).toBe(true);
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  await expect.poll(() => focused() === control(m.uiCardReadAloud())).toBe(true);
+  // Point at leads the card's head, before the play button.
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(POINT_AT)).toBe(true);
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused()?.closest("[data-card-pager]") !== null).toBe(true);
   await userEvent.keyboard("{Tab}");
   await expect.poll(() => focused() === control(POINT_AT)).toBe(true);
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => focused() === control(m.uiCardReadAloud())).toBe(true);
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => focused() === control(m.uiCardReadAloudOptions())).toBe(true);
+  // Focus on the arrow opens the reader's panel, so Tab goes through its voice and speed before Find.
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => focused()?.matches("[data-reader-voice-name]")).toBe(true);
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => focused()?.matches("[data-reader-control] input")).toBe(true);
   await userEvent.keyboard("{Tab}");
   await expect.poll(() => focused() === control(FIND_LABEL)).toBe(true);
   await userEvent.keyboard("{Tab}");

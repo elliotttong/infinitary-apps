@@ -101,12 +101,17 @@ for (const author of ["crewmate", "firstmate"] as const) {
       const corner = shownCard(a.page, ANNOTATION_TITLE).locator(
         "[data-card-head] [data-card-corner]",
       );
-      await expect(corner.getByRole("button").first()).toHaveAccessibleName(
-        new RegExp(`^${POINT_AT}`),
+      // The reader's panel is inert until opened, so its voice button is no corner button.
+      const cornerButtons = corner.locator("button:not([data-reader-voice-name])");
+      await expect(cornerButtons.first()).toHaveAccessibleName(new RegExp(`^${POINT_AT}`));
+      // The play button and the arrow that opens its panel stand between Point at and find.
+      await expect(cornerButtons.nth(1)).toHaveAccessibleName(
+        new RegExp(`^${m.uiCardReadAloud()}`),
       );
-      await expect(corner.getByRole("button").nth(1)).toHaveAccessibleName(
-        new RegExp(`^${m.uiCardFind()}`),
+      await expect(cornerButtons.nth(2)).toHaveAccessibleName(
+        new RegExp(`^${m.uiCardReadAloudOptions()}`),
       );
+      await expect(cornerButtons.nth(3)).toHaveAccessibleName(new RegExp(`^${m.uiCardFind()}`));
       await runFromSearch(a.app, a.page, "cards.point-at");
       await pressKey(body, "ArrowDown");
       await pressKey(body, "Enter");

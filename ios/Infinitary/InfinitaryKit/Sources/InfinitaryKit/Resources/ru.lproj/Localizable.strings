@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "Какой компьютер выполняет задачи проекта";
 "panelChangeProjectSettings" = "Настройки проекта";
 "panelChangeProjectsFolder" = "Папка проектов";
-"panelChangeReadAloud" = "Чтение карточек вслух";
+"panelChangeReadAloud" = "Читать карточки автоматически";
 "panelChangeReadSpeed" = "Скорость чтения";
 "panelChangeRefreshUsage" = "Обновить данные об использовании";
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "Это последние проекты";
 "refuseThisCardAsksNoQuestions" = "В этой карточке нет вопросов";
 "refuseThisCardCannotBeFound" = "Искать текст можно в карточке, прошлой карточке или журнале задачи";
+"refuseThisCardCannotBeRead" = "Вслух читается только карточка или прошлая карточка";
 "refuseThisCardHasNoBodyToSelect" = "В этой карточке нет текста, в котором можно выделить слова";
 "refuseThisCardHasNoButtons" = "В этой карточке нет кнопок";
 "refuseThisCardHasNoChangeLinks" = "В этой карточке нет ссылок на изменения";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "Убрать все карточки в сторону";
 "uiCardPutEveryCardAsideRest" = "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится";
 "uiCardReadAloud" = "Прочитать эту карточку вслух";
+"uiCardReadAloudOptions" = "Голос и скорость";
 "uiCardRestore" = "Восстановить размер карточки";
 "uiCardStackMarkShownRead" = "Отметить эту карточку как прочитанную";
 "uiCardStackNext" = "Следующая карточка";

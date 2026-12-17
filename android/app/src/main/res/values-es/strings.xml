@@ -3533,7 +3533,7 @@
     <string name="panelChangeProjectRunsOn">Qué computadora ejecuta las tareas de un proyecto</string>
     <string name="panelChangeProjectSettings">Los ajustes de un proyecto</string>
     <string name="panelChangeProjectsFolder">La carpeta de proyectos</string>
-    <string name="panelChangeReadAloud">Leer tarjetas en voz alta</string>
+    <string name="panelChangeReadAloud">Reproducir las tarjetas automáticamente</string>
     <string name="panelChangeReadSpeed">Velocidad de lectura</string>
     <string name="panelChangeRefreshUsage">Actualizar el uso</string>
     <string name="panelChangeReleasePage">Abrir la página de una versión</string>
@@ -5078,6 +5078,7 @@
     <string name="refuseTheseAreTheLastProjects">Estos son los últimos proyectos</string>
     <string name="refuseThisCardAsksNoQuestions">Esta tarjeta no hace preguntas</string>
     <string name="refuseThisCardCannotBeFound">Las palabras se buscan en una tarjeta, una tarjeta anterior o el registro de una tarea</string>
+    <string name="refuseThisCardCannotBeRead">Solo se lee en voz alta una tarjeta o una tarjeta pasada</string>
     <string name="refuseThisCardHasNoBodyToSelect">Esta tarjeta no tiene un cuerpo donde seleccionar palabras</string>
     <string name="refuseThisCardHasNoButtons">Esta tarjeta no tiene botones</string>
     <string name="refuseThisCardHasNoChangeLinks">Esta tarjeta no tiene enlaces de cambios</string>
@@ -8520,6 +8521,7 @@
     <string name="uiCardPutEveryCardAside">Apartar todas las tarjetas</string>
     <string name="uiCardPutEveryCardAsideRest">Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie</string>
     <string name="uiCardReadAloud">Leer esta tarjeta en voz alta</string>
+    <string name="uiCardReadAloudOptions">Voz y velocidad</string>
     <string name="uiCardRestore">Restaurar la tarjeta</string>
     <string name="uiCardStackMarkShownRead">Marcar esta tarjeta como leída</string>
     <plurals name="uiCardStackNew">

@@ -61,7 +61,7 @@
   "panelChangeProjectRunsOn": "プロジェクトのタスクを実行するコンピュータ",
   "panelChangeProjectSettings": "プロジェクトの設定",
   "panelChangeProjectsFolder": "プロジェクトフォルダ",
-  "panelChangeReadAloud": "カードの読み上げ",
+  "panelChangeReadAloud": "カードを自動で再生",
   "panelChangeReadSpeed": "読み上げの速さ",
   "panelChangeRefreshUsage": "使用量を更新",
   "panelChangeReleasePage": "バージョンのリリースページを開く",

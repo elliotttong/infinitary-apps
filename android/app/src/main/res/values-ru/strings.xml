@@ -3651,7 +3651,7 @@
     <string name="panelChangeProjectRunsOn">Какой компьютер выполняет задачи проекта</string>
     <string name="panelChangeProjectSettings">Настройки проекта</string>
     <string name="panelChangeProjectsFolder">Папка проектов</string>
-    <string name="panelChangeReadAloud">Чтение карточек вслух</string>
+    <string name="panelChangeReadAloud">Читать карточки автоматически</string>
     <string name="panelChangeReadSpeed">Скорость чтения</string>
     <string name="panelChangeRefreshUsage">Обновить данные об использовании</string>
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
@@ -5260,6 +5260,7 @@
     <string name="refuseTheseAreTheLastProjects">Это последние проекты</string>
     <string name="refuseThisCardAsksNoQuestions">В этой карточке нет вопросов</string>
     <string name="refuseThisCardCannotBeFound">Искать текст можно в карточке, прошлой карточке или журнале задачи</string>
+    <string name="refuseThisCardCannotBeRead">Вслух читается только карточка или прошлая карточка</string>
     <string name="refuseThisCardHasNoBodyToSelect">В этой карточке нет текста, в котором можно выделить слова</string>
     <string name="refuseThisCardHasNoButtons">В этой карточке нет кнопок</string>
     <string name="refuseThisCardHasNoChangeLinks">В этой карточке нет ссылок на изменения</string>
@@ -8774,6 +8775,7 @@
     <string name="uiCardPutEveryCardAside">Убрать все карточки в сторону</string>
     <string name="uiCardPutEveryCardAsideRest">Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится</string>
     <string name="uiCardReadAloud">Прочитать эту карточку вслух</string>
+    <string name="uiCardReadAloudOptions">Голос и скорость</string>
     <string name="uiCardRestore">Восстановить размер карточки</string>
     <string name="uiCardStackMarkShownRead">Отметить эту карточку как прочитанную</string>
     <plurals name="uiCardStackNew">

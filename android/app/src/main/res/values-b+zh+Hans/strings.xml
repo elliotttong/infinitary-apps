@@ -3297,7 +3297,7 @@
     <string name="panelChangeProjectRunsOn">运行项目任务的电脑</string>
     <string name="panelChangeProjectSettings">项目的设置</string>
     <string name="panelChangeProjectsFolder">项目文件夹</string>
-    <string name="panelChangeReadAloud">朗读卡片</string>
+    <string name="panelChangeReadAloud">自动播放卡片</string>
     <string name="panelChangeReadSpeed">朗读速度</string>
     <string name="panelChangeRefreshUsage">刷新用量</string>
     <string name="panelChangeReleasePage">打开版本的发布页面</string>
@@ -4714,6 +4714,7 @@
     <string name="refuseTheseAreTheLastProjects">这已是最后一组项目</string>
     <string name="refuseThisCardAsksNoQuestions">这张卡片没有提问</string>
     <string name="refuseThisCardCannotBeFound">只能在卡片、过去的卡片或任务记录中查找文字</string>
+    <string name="refuseThisCardCannotBeRead">只有卡片或过往卡片才能被朗读</string>
     <string name="refuseThisCardHasNoBodyToSelect">此卡片没有可选择文字的正文</string>
     <string name="refuseThisCardHasNoButtons">这张卡片没有按钮</string>
     <string name="refuseThisCardHasNoChangeLinks">这张卡片没有改动链接</string>
@@ -8012,6 +8013,7 @@
     <string name="uiCardPutEveryCardAside">把所有卡片放到一边</string>
     <string name="uiCardPutEveryCardAsideRest">把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来</string>
     <string name="uiCardReadAloud">朗读此卡片</string>
+    <string name="uiCardReadAloudOptions">语音和速度</string>
     <string name="uiCardRestore">还原卡片</string>
     <string name="uiCardStackMarkShownRead">将此卡片标为已读</string>
     <plurals name="uiCardStackNew">

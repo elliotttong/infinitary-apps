@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
+import { stopReader } from "../cards/cardReader";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
@@ -118,6 +119,17 @@ export function App() {
           !store.recording
         ) {
           closeCardFind();
+          return;
+        }
+        // An Escape nothing else used stops a card being read aloud before it
+        // changes the card (docs/read-aloud.md).
+        if (
+          store.view === "home" &&
+          !event.defaultPrevented &&
+          !event.isComposing &&
+          !store.recording &&
+          stopReader()
+        ) {
           return;
         }
         // An Escape nothing in the card used restores a maximized card

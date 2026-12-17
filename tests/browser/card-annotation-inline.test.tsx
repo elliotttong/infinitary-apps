@@ -38,7 +38,13 @@ test("Point at leads the card's head, keeps its keyboard action and its visible 
   if (!corner) throw new Error("Point at is not in the card's head corner");
   const cornerButtons = [...corner.querySelectorAll("button")];
   expect(cornerButtons[0]).toBe(button);
-  expect(cornerButtons[1]?.getAttribute("aria-label")).toBe(m.uiCardFind());
+  // The play button and the arrow that opens its panel stand between Point at and Find.
+  expect(
+    cornerButtons
+      .filter((each) => !each.closest("[inert]"))
+      .slice(1, 4)
+      .map((each) => each.getAttribute("aria-label")),
+  ).toEqual([m.uiCardReadAloud(), m.uiCardReadAloudOptions(), m.uiCardFind()]);
   // The field's row holds neither Point at nor Chat, which ends the card's choices.
   const row = field.closest("[data-card-reply]");
   if (!row) throw new Error("The card drew no reply row");

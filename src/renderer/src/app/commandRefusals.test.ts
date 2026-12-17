@@ -309,6 +309,27 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // The review of the play button: a key with no card to read must say why, not stay silent or
+  // leave its voice ask set for the next card.
+  it("refuses Play and Voice where no card is shown or the shown entry is not read", () => {
+    const record = { ...HOME, records: [{ taskId: "t1" }] };
+    const noCard = { ...HOME, cards: [] };
+    try {
+      useReader.setState({ phase: "waiting", available: false });
+      for (const id of ["reader.toggle", "reader.voice"] as const) {
+        expect(commandRefusal(id, noCard, CLEAR)).toBe(m.refuseNoCardIsShown());
+        expect(commandRefusal(id, record, CLEAR)).toBe(m.refuseThisCardCannotBeRead());
+      }
+      // Waiting for the next card with no voice is no reading: the key says so.
+      expect(commandRefusal("reader.toggle", HOME, CLEAR)).toBe(m.refuseNoVoiceToRead());
+      useReader.setState({ available: true });
+      expect(commandRefusal("reader.toggle", HOME, CLEAR)).toBeNull();
+      expect(commandRefusal("reader.voice", HOME, CLEAR)).toBeNull();
+    } finally {
+      useReader.setState({ available: true, phase: "waiting" });
+    }
+  });
+
   // The captain's "each card needs a play button" (docs/read-aloud.md): Pause, Next and Back
   // need a reading to act on, and the five that act on the card's button and pill refuse
   // while Settings hides the card; the speed keys still work there, as the Settings row does.

@@ -8,3 +8,69 @@
   background: var(--accent);
   color: var(--bg-0);
 }
+
+/* The reader's control sits in a card's corner, and a card's surfaces hide
+   what runs past them: its panel opens under the corner, inside the card, at
+   a fixed width, and its voice list scrolls within the panel instead of
+   floating past the card's edge. */
+[data-reader-control] {
+  align-items: center;
+  gap: 2px;
+}
+
+[data-reader-control] .ambient-volume-reveal {
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  block-size: auto;
+  padding: 4px 0 0;
+  z-index: 3;
+  translate: 0 calc(-1 * var(--move-summary));
+}
+
+[dir="rtl"] [data-reader-control] .ambient-volume-reveal {
+  translate: 0 calc(-1 * var(--move-summary));
+}
+
+[data-reader-control] .ambient-volume-reveal[data-open] {
+  translate: 0 0;
+}
+
+[data-reader-control] .ambient-volume-pill {
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  inline-size: 248px;
+  max-inline-size: calc(100vw - 32px);
+  height: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+}
+
+[data-reader-control] .ambient-style-name {
+  max-inline-size: 100%;
+}
+
+[data-reader-control] .ambient-style-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-reader-control] .ambient-style-list {
+  position: static;
+  inline-size: auto;
+  /* Four rows: the panel, the name above it and the speed below it, must fit the shortest card. */
+  max-block-size: 6.5rem;
+  box-shadow: none;
+  animation: none;
+}
+
+[data-reader-control] .ambient-style-list::before {
+  content: none;
+}
+
+[data-reader-control] [data-reader-count] {
+  padding-inline: var(--space-1);
+  color: var(--fg-3);
+}

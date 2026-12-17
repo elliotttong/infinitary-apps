@@ -310,7 +310,7 @@ The body never scrolls sideways: a code line wraps, and a table wider than the b
 The body's document carries `data-width` (`regular`, `wide`, `full`) for the size it is shown at.
 
 **Point at.**
-A card that takes a reply carries Point at first in its head's corner, before the magnifying glass, Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
+A card that takes a reply carries Point at first in its head's corner, before the play button, the magnifying glass, Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
 It joins the head's other tools for the card's body, so the field's row keeps the room for words (the captain's ask, INF-9039).
 While it is on, its face fills `--accent-dim` and its arrow turns `--accent`; it is off, with the same look as any off icon button, while a reply sends.
 It stays while the find field is open, and keyboard focus comes back to it after Queue, Remove or a press outside a note's editor.
@@ -319,7 +319,7 @@ A request docked beside a task's browser page draws no corner, and Point at sits
 A card with a secret's masked fields has no field under them until its thread opens, and Point at with it.
 
 **Find in this card.**
-A card, a past card, a task's record and its Crewmate tab carry a magnifying glass just before Maximize: an `IconButton` with the app's search icon (Lucide `search`), labelled `Find in this card`, with its installed key hint (default ⌘F); a panel's card and a task's Browser tab carry none; the conversation carries one, which finds words in the rounds it has read.
+A card, a past card, a task's record and its Crewmate tab carry a magnifying glass just before Maximize, after the play button: an `IconButton` with the app's search icon (Lucide `search`), labelled `Find in this card`, with its installed key hint (default ⌘F); a panel's card and a task's Browser tab carry none; the conversation carries one, which finds words in the rounds it has read.
 Pressed, or on ⌘F, the head's meta line, the task's key and the model chip give their place to a find field: the search icon, the words, a count such as `2 of 7` or `No matches` in `--font-mono` at `--text-xs`, then Previous (Lucide `chevron-up`), Next (`chevron-down`) and Close (`x`) as 26 px icon buttons with their key hints.
 The field is 28 px tall on `--surface-input` with a `--line-1` hairline and `--radius-m`, and draws the focus ring round all of it; no row is added and nothing under the head moves.
 Every match is lit in `--accent-dim` and the current one in `--accent` with `--bg-0` words, drawn as highlights over the words and never into them, so they never look like Point at's marks.

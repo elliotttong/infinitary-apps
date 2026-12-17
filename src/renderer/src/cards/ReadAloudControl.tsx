@@ -46,6 +46,7 @@ const step = (path: string) => (
 const ICONS = {
   back: step("m15 18-6-6 6-6"),
   next: step("m9 18 6-6-6-6"),
+  more: step("m6 9 6 6 6-6"),
 };
 
 const bigMark = (path: string) => (
@@ -74,8 +75,9 @@ const speedWords = (speed: number) => m.shellReadAloudSpeedValue({ speed: String
  * The card's play button (docs/read-aloud.md), drawn in the card's corner
  * before Find: a press reads this card from its first sentence, pauses it
  * while it reads and carries on while it is paused. Resting the pointer on
- * it, or Tab to it, opens a pill with Back and Next by sentence, the count,
- * the voice and the speed; the voice and speed are kept as last played.
+ * it, or Tab to it, or the arrow beside it, opens a panel under the corner
+ * with the voice and the speed; while it reads, Back and Next by sentence
+ * sit beside the button and the panel shows the count; the voice and speed are kept as last played.
  */
 export function ReadAloudControl() {
   const speed = useShellStore((s) => s.readSpeed);
@@ -108,6 +110,26 @@ export function ReadAloudControl() {
       data-reading={phase === "reading" || undefined}
       {...pill.group((up) => setSpeed(steppedReadSpeed(speed, up ? 1 : -1)))}
     >
+      {reading && (
+        <>
+          <IconButton
+            size={22}
+            label={m.shellReadAloudBack()}
+            {...backKeys}
+            onClick={() => stepReader(-1)}
+          >
+            {ICONS.back}
+          </IconButton>
+          <IconButton
+            size={22}
+            label={m.shellReadAloudNext()}
+            {...nextKeys}
+            onClick={() => stepReader(1)}
+          >
+            {ICONS.next}
+          </IconButton>
+        </>
+      )}
       <IconButton
         ref={button}
         label={label}
@@ -119,31 +141,21 @@ export function ReadAloudControl() {
       >
         {phase === "reading" ? PAUSE_MARK : phase === "paused" ? PLAY_MARK : MARK}
       </IconButton>
+      <IconButton
+        size={22}
+        label={m.uiCardReadAloudOptions()}
+        aria-expanded={open}
+        data-reader-options=""
+        onClick={pill.toggle}
+      >
+        {ICONS.more}
+      </IconButton>
       <div className="ambient-volume-reveal" data-open={open || undefined} inert={!open}>
         <div className="ambient-volume-pill">
           {reading && (
-            <>
-              <IconButton
-                size={22}
-                label={m.shellReadAloudBack()}
-                {...backKeys}
-                onClick={() => stepReader(-1)}
-              >
-                {ICONS.back}
-              </IconButton>
-              <IconButton
-                size={22}
-                label={m.shellReadAloudNext()}
-                {...nextKeys}
-                onClick={() => stepReader(1)}
-              >
-                {ICONS.next}
-              </IconButton>
-              <span className="ambient-volume-percent" data-reader-count="">
-                {m.shellReadAloudCount({ current: String(index + 1), total: String(count) })}
-              </span>
-              <span className="ambient-pill-rule" aria-hidden="true" />
-            </>
+            <span className="ambient-volume-percent" data-reader-count="">
+              {m.shellReadAloudCount({ current: String(index + 1), total: String(count) })}
+            </span>
           )}
           <button
             {...pill.nameButton}

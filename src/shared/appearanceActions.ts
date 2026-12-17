@@ -161,11 +161,11 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Read cards aloud, when asked: on makes the window read the card at the front aloud with the voice of the computer the person is at, and each card that comes to the front after it; off (the default) stops it. A computer with no voice of its own cannot read aloud, so never tell its user it will; the voice itself is chosen in the reading pill and Settings, never by you.",
+    line: "Play cards automatically, when asked: on makes the window read the card at the front aloud with the voice of the computer the person is at, and each card that comes to the front after it; off (the default) stops that, and a card the person presses its play button on is still read. A computer with no voice of its own cannot read aloud, so never tell its user it will; the voice itself is chosen in the reading pill and Settings, never by you.",
     toRequest: (v, current) => [{ ...(current as Appearance), readAloud: v.on }],
     readValue: (current) => ({ on: (current as Appearance).readAloud === true }),
     // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
-    done: (v) => `reading cards aloud ${v.on ? "on" : "off"}`,
+    done: (v) => `playing cards automatically ${v.on ? "on" : "off"}`,
   },
   "read-speed": {
     fields: ["readSpeed"],

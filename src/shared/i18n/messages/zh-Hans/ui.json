@@ -39,6 +39,7 @@
   "uiCardPutEveryCardAside": "把所有卡片放到一边",
   "uiCardPutEveryCardAsideRest": "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来",
   "uiCardReadAloud": "朗读此卡片",
+  "uiCardReadAloudOptions": "语音和速度",
   "uiCardRestore": "还原卡片",
   "uiCardStackMarkShownRead": "将此卡片标为已读",
   "uiCardStackNew": {

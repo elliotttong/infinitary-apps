@@ -11,7 +11,7 @@ A press reads that card from its first sentence, with automatic playing off or o
 A card read to its end, or one that leaves the front while it was played by hand, stops; the button offers to read it again.
 A press counts as someone being at the computer, so it reads while the system says nobody is.
 The top bar has no reader button.
-The key (`reader.toggle`, Play or pause the card, ⌥⌘R, Ctrl+Alt+R on Linux and Windows) does what the button does, so the card needs no mouse.
+The key (`reader.toggle`, Read this card aloud, pause or carry on, ⌥⌘R, Ctrl+Alt+R on Linux and Windows) does what the button does, so the card needs no mouse.
 On a computer with no voice that runs locally the button is marked off with the reason and the key refuses with it.
 Off, the mark is in the neutral foreground; reading, in `--accent`.
 
@@ -50,13 +50,14 @@ A change of speed or voice takes effect at once: the reader says the current sen
 
 ## The pill
 
-Resting the pointer on the card's button for half a second, or Tab to it, opens a pill to its left, as the sound button's does (`src/renderer/src/ambient/soundControl.css` serves both): Back and Next by sentence and a count such as `3 of 37`, shown only while reading, then the voice's name, which opens the list of this computer's voices in the app's language, Premium and Enhanced first, then a speed slider with its value.
-Left and Right change the speed by 0.25 from the button and the slider; Esc closes the list, then the pill.
+Resting the pointer on the card's button for half a second, Tab to it, or a press on the small arrow beside it opens a panel under the card's corner, inside the card (`src/renderer/src/cards/cardReader.css` restyles the sound button's pill, `soundControl.css`, for it): a count such as `3 of 37`, shown only while reading, then the voice's name, which opens the list of this computer's voices in the app's language, Premium and Enhanced first, then a speed slider with its value.
+Back and Next by sentence sit beside the button while it reads or is paused.
+Left and Right change the speed by 0.25 from the button and the slider; Esc closes the list, then the panel, and Esc with the panel shut stops a reading.
 
 ## Keys
 
-Seven window commands run in the shell page (`docs/keyboard.md`): `reader.toggle`, `reader.voice` (opens the pill on the voice list), `reader.pause`, `reader.next`, `reader.previous`, `reader.faster` and `reader.slower`; only the first has a key.
-Play or pause, Voice, Pause, Next and Back refuse with a reason while Settings is open, where no card is drawn; Pause, Next and Back also refuse while nothing reads; Faster and Slower refuse at the ends of the range.
+Seven window commands run in the shell page (`docs/keyboard.md`): `reader.toggle`, `reader.voice` (opens the panel on the voice list), `reader.pause`, `reader.next`, `reader.previous`, `reader.faster` and `reader.slower`; only the first has a key.
+Play or pause, Voice, Pause, Next and Back refuse with a reason while Settings is open, where no card is drawn, and while no card or only a task's record, Crewmate tab or conversation is shown, which the reader does not read (the stage lends the play button to live and past cards only); Play also refuses with no voice unless a reading is under way; Pause, Next and Back also refuse while nothing reads; Faster and Slower refuse at the ends of the range.
 
 ## One sound at a time
 

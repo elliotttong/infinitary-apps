@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { useShellStore } from "../app/store";
 
 /**
- * What the top bar's Read aloud button shares with the window's commands
+ * What the card's play button shares with the window's commands
  * (docs/read-aloud.md): the one place a change of speed is clamped, and the
  * ask that opens its pill on the voice list.
  */

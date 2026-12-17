@@ -59,6 +59,16 @@ export function usePill(asked: boolean, clearAsk: () => void) {
     list.current?.querySelector<HTMLElement>("[tabindex='0']")?.focus({ preventScroll: true });
   }, [listOpen]);
 
+  /** Opens the pill, or closes it while it is open: the reader's arrow beside its button. */
+  const toggle = () => {
+    if (open) {
+      setDismissed(true);
+      return;
+    }
+    setDismissed(false);
+    setFocused(true);
+  };
+
   /** The button's group: rest, focus and keys. `step` moves the value by a direction, up when true. */
   const group = (step: (up: boolean) => void) => ({
     onPointerEnter: (event: React.PointerEvent) => {
@@ -127,7 +137,7 @@ export function usePill(asked: boolean, clearAsk: () => void) {
       else showList(true);
     },
   };
-  return { open, listOpen, button, list, group, nameButton };
+  return { open, listOpen, button, list, group, nameButton, toggle };
 }
 
 /** Arrow, Home and End keys among a menu's items, wrapping at the ends. */

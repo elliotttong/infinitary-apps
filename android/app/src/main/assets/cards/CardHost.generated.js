@@ -97110,35 +97110,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeReadAloud() {
     switch (currentLanguage()) {
       case "ar":
-        return `قراءة البطاقات بصوت عال`;
+        return `تشغيل البطاقات تلقائيًا`;
       case "de":
-        return `Karten vorlesen`;
+        return `Karten automatisch abspielen`;
       case "es":
-        return `Leer tarjetas en voz alta`;
+        return `Reproducir las tarjetas automáticamente`;
       case "fr":
-        return `Lecture des cartes à voix haute`;
+        return `Lire les cartes automatiquement`;
       case "ja":
-        return `カードの読み上げ`;
+        return `カードを自動で再生`;
       case "ko":
-        return `카드 소리 내어 읽기`;
+        return `카드 자동 재생`;
       case "pl":
-        return `Czytanie kart na głos`;
+        return `Odtwarzaj karty automatycznie`;
       case "pt-BR":
-        return `Ler cartões em voz alta`;
+        return `Reproduzir cartões automaticamente`;
       case "ru":
-        return `Чтение карточек вслух`;
+        return `Читать карточки автоматически`;
       case "vi":
-        return `Đọc thẻ thành tiếng`;
+        return `Tự động phát các thẻ`;
       case "zh-Hans":
-        return `朗读卡片`;
+        return `自动播放卡片`;
       case "zh-Hant":
-        return `朗讀卡片`;
+        return `自動播放卡片`;
       case "en-XA":
-        return `[Ŕéáðîñĝ çáŕðš áļöûð ~~~~~~~]`;
+        return `[Þļáý çáŕðš áûţöɱáţîçáļļý ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Reading cards aloud‬`;
+        return `‮Play cards automatically‬`;
     }
-    return `Reading cards aloud`;
+    return `Play cards automatically`;
   }
   function panelChangeReadSpeed() {
     switch (currentLanguage()) {
@@ -116993,6 +116993,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Words are found in a card, a past card or a task's record‬`;
     }
     return `Words are found in a card, a past card or a task's record`;
+  }
+  function refuseThisCardCannotBeRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُقرأ بصوت عالٍ البطاقة أو البطاقة السابقة فقط`;
+      case "de":
+        return `Vorgelesen wird nur eine Karte oder eine frühere Karte`;
+      case "es":
+        return `Solo se lee en voz alta una tarjeta o una tarjeta pasada`;
+      case "fr":
+        return `Seule une carte ou une carte passée est lue à voix haute`;
+      case "ja":
+        return `読み上げられるのは、カードか過去のカードだけです`;
+      case "ko":
+        return `소리 내어 읽는 것은 카드나 지난 카드뿐입니다`;
+      case "pl":
+        return `Na głos czytana jest tylko karta lub karta z przeszłości`;
+      case "pt-BR":
+        return `Só um cartão ou um cartão anterior é lido em voz alta`;
+      case "ru":
+        return `Вслух читается только карточка или прошлая карточка`;
+      case "vi":
+        return `Chỉ thẻ hoặc thẻ cũ mới được đọc thành tiếng`;
+      case "zh-Hans":
+        return `只有卡片或过往卡片才能被朗读`;
+      case "zh-Hant":
+        return `只有卡片或過往卡片才能被朗讀`;
+      case "en-XA":
+        return `[Öñļý á çáŕð öŕ á þášţ çáŕð îš ŕéáð áļöûð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only a card or a past card is read aloud‬`;
+    }
+    return `Only a card or a past card is read aloud`;
   }
   function refuseThisCardHasNoBodyToSelect() {
     switch (currentLanguage()) {
@@ -228485,6 +228518,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Read this card aloud`;
   }
+  function uiCardReadAloudOptions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت والسرعة`;
+      case "de":
+        return `Stimme und Geschwindigkeit`;
+      case "es":
+        return `Voz y velocidad`;
+      case "fr":
+        return `Voix et vitesse`;
+      case "ja":
+        return `音声と速度`;
+      case "ko":
+        return `음성과 속도`;
+      case "pl":
+        return `Głos i prędkość`;
+      case "pt-BR":
+        return `Voz e velocidade`;
+      case "ru":
+        return `Голос и скорость`;
+      case "vi":
+        return `Giọng nói và tốc độ`;
+      case "zh-Hans":
+        return `语音和速度`;
+      case "zh-Hant":
+        return `語音和速度`;
+      case "en-XA":
+        return `[Ṽöîçé áñð šþééð ~~~~~]`;
+      case "ar-XB":
+        return `‮Voice and speed‬`;
+    }
+    return `Voice and speed`;
+  }
   function uiCardRestore() {
     switch (currentLanguage()) {
       case "ar":
@@ -242446,6 +242512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseTheseAreTheLastProjects,
     refuseThisCardAsksNoQuestions,
     refuseThisCardCannotBeFound,
+    refuseThisCardCannotBeRead,
     refuseThisCardHasNoBodyToSelect,
     refuseThisCardHasNoButtons,
     refuseThisCardHasNoChangeLinks,
@@ -245600,6 +245667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
     uiCardReadAloud,
+    uiCardReadAloudOptions,
     uiCardRestore,
     uiCardStackMarkShownRead,
     uiCardStackNew,
@@ -248924,6 +248992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseTheseAreTheLastProjects": [],
     "refuseThisCardAsksNoQuestions": [],
     "refuseThisCardCannotBeFound": [],
+    "refuseThisCardCannotBeRead": [],
     "refuseThisCardHasNoBodyToSelect": [],
     "refuseThisCardHasNoButtons": [],
     "refuseThisCardHasNoChangeLinks": [],
@@ -252078,6 +252147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
     "uiCardReadAloud": [],
+    "uiCardReadAloudOptions": [],
     "uiCardRestore": [],
     "uiCardStackMarkShownRead": [],
     "uiCardStackNew": ["count"],

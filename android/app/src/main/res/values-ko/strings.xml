@@ -3297,7 +3297,7 @@
     <string name="panelChangeProjectRunsOn">프로젝트 작업을 실행하는 컴퓨터</string>
     <string name="panelChangeProjectSettings">프로젝트 설정</string>
     <string name="panelChangeProjectsFolder">프로젝트 폴더</string>
-    <string name="panelChangeReadAloud">카드 소리 내어 읽기</string>
+    <string name="panelChangeReadAloud">카드 자동 재생</string>
     <string name="panelChangeReadSpeed">읽기 속도</string>
     <string name="panelChangeRefreshUsage">사용량 새로 고침</string>
     <string name="panelChangeReleasePage">버전의 릴리스 페이지 열기</string>
@@ -4714,6 +4714,7 @@
     <string name="refuseTheseAreTheLastProjects">마지막 프로젝트들이에요</string>
     <string name="refuseThisCardAsksNoQuestions">이 카드에는 질문이 없어요</string>
     <string name="refuseThisCardCannotBeFound">단어는 카드, 지난 카드, 작업 기록에서 찾을 수 있어요</string>
+    <string name="refuseThisCardCannotBeRead">소리 내어 읽는 것은 카드나 지난 카드뿐입니다</string>
     <string name="refuseThisCardHasNoBodyToSelect">이 카드에는 단어를 선택할 본문이 없어요</string>
     <string name="refuseThisCardHasNoButtons">이 카드에는 버튼이 없어요</string>
     <string name="refuseThisCardHasNoChangeLinks">이 카드에는 변경 링크가 없어요</string>
@@ -8012,6 +8013,7 @@
     <string name="uiCardPutEveryCardAside">모든 카드 치워 두기</string>
     <string name="uiCardPutEveryCardAsideRest">모든 카드 치워 두기 · 각 카드는 작업에서 기다리다가 바뀌면 다시 나와요</string>
     <string name="uiCardReadAloud">이 카드 소리 내어 읽기</string>
+    <string name="uiCardReadAloudOptions">음성과 속도</string>
     <string name="uiCardRestore">카드 복원</string>
     <string name="uiCardStackMarkShownRead">이 카드를 읽음으로 표시</string>
     <plurals name="uiCardStackNew">

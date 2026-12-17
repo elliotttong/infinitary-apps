@@ -3297,7 +3297,7 @@
     <string name="panelChangeProjectRunsOn">プロジェクトのタスクを実行するコンピュータ</string>
     <string name="panelChangeProjectSettings">プロジェクトの設定</string>
     <string name="panelChangeProjectsFolder">プロジェクトフォルダ</string>
-    <string name="panelChangeReadAloud">カードの読み上げ</string>
+    <string name="panelChangeReadAloud">カードを自動で再生</string>
     <string name="panelChangeReadSpeed">読み上げの速さ</string>
     <string name="panelChangeRefreshUsage">使用量を更新</string>
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
@@ -4714,6 +4714,7 @@
     <string name="refuseTheseAreTheLastProjects">最後のプロジェクトを表示しています</string>
     <string name="refuseThisCardAsksNoQuestions">このカードには質問がありません</string>
     <string name="refuseThisCardCannotBeFound">言葉を検索できるのはカード、過去のカード、タスクの記録です</string>
+    <string name="refuseThisCardCannotBeRead">読み上げられるのは、カードか過去のカードだけです</string>
     <string name="refuseThisCardHasNoBodyToSelect">このカードには言葉を選択できる本文がありません</string>
     <string name="refuseThisCardHasNoButtons">このカードにはボタンがありません</string>
     <string name="refuseThisCardHasNoChangeLinks">このカードには変更箇所へのリンクがありません</string>
@@ -8012,6 +8013,7 @@
     <string name="uiCardPutEveryCardAside">すべてのカードを脇に置く</string>
     <string name="uiCardPutEveryCardAsideRest">すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります</string>
     <string name="uiCardReadAloud">このカードを読み上げる</string>
+    <string name="uiCardReadAloudOptions">音声と速度</string>
     <string name="uiCardRestore">カードを元に戻す</string>
     <string name="uiCardStackMarkShownRead">このカードを既読にする</string>
     <plurals name="uiCardStackNew">

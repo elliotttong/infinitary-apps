@@ -144,11 +144,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
 
   // The first mate turns reading aloud on and off and sets its speed (docs/read-aloud.md); the
   // saved look keeps both, and the voice stays a choice made in Settings.
-  it("switches reading cards aloud and its speed, as the reader's pill and Settings do", async () => {
+  it("switches playing cards automatically and the reading speed, as the card's panel and Settings do", async () => {
     const was = await appearance();
     const on = await asked("read-aloud", { on: true });
     expect(await appearance()).toEqual({ ...was, readAloud: true, readSpeed: 1 });
-    expect(on.lines).toEqual(["reading cards aloud on"]);
+    expect(on.lines).toEqual(["playing cards automatically on"]);
     const fast = await asked("read-speed", { speed: 1.5 });
     expect((await appearance()).readSpeed).toBe(1.5);
     expect(fast.lines).toEqual(["reading speed 1.5"]);

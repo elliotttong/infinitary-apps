@@ -3533,7 +3533,7 @@
     <string name="panelChangeProjectRunsOn">L’ordinateur qui exécute les tâches d’un projet</string>
     <string name="panelChangeProjectSettings">Les réglages d’un projet</string>
     <string name="panelChangeProjectsFolder">Le dossier des projets</string>
-    <string name="panelChangeReadAloud">Lecture des cartes à voix haute</string>
+    <string name="panelChangeReadAloud">Lire les cartes automatiquement</string>
     <string name="panelChangeReadSpeed">Vitesse de lecture</string>
     <string name="panelChangeRefreshUsage">Actualiser l’utilisation</string>
     <string name="panelChangeReleasePage">Ouvrir la page d’une version</string>
@@ -5078,6 +5078,7 @@
     <string name="refuseTheseAreTheLastProjects">Ce sont les derniers projets</string>
     <string name="refuseThisCardAsksNoQuestions">Cette carte ne pose aucune question</string>
     <string name="refuseThisCardCannotBeFound">Les mots se recherchent dans une carte, une carte passée ou le dossier d’une tâche</string>
+    <string name="refuseThisCardCannotBeRead">Seule une carte ou une carte passée est lue à voix haute</string>
     <string name="refuseThisCardHasNoBodyToSelect">Cette carte n’a pas de corps où sélectionner des mots</string>
     <string name="refuseThisCardHasNoButtons">Cette carte n’a pas de boutons</string>
     <string name="refuseThisCardHasNoChangeLinks">Cette carte n’a pas de liens de modification</string>
@@ -8520,6 +8521,7 @@
     <string name="uiCardPutEveryCardAside">Mettre toutes les cartes de côté</string>
     <string name="uiCardPutEveryCardAsideRest">Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change</string>
     <string name="uiCardReadAloud">Lire cette carte à voix haute</string>
+    <string name="uiCardReadAloudOptions">Voix et vitesse</string>
     <string name="uiCardRestore">Restaurer la carte</string>
     <string name="uiCardStackMarkShownRead">Marquer cette carte comme lue</string>
     <plurals name="uiCardStackNew">

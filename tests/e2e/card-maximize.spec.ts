@@ -11,6 +11,7 @@ import {
 } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { POINT_AT } from "../../src/shared/cardNotes";
 import type { Card } from "../../src/shared/cards";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ANY_CARD_BODY_SELECTOR, cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -206,7 +207,12 @@ test("a card maximizes into the window and comes back with its page, answers, re
       // Find in this card's magnifying glass stands just before Maximize.
       await page.keyboard.press("Shift+Tab");
       await expect(sizeControl(page, FIND_LABEL)).toBeFocused();
-      // Point at leads a replyable card's head, before Find (INF-9039).
+      // The card's play button and the arrow that opens its panel stand before Find.
+      await page.keyboard.press("Shift+Tab");
+      await expect(sizeControl(page, m.uiCardReadAloudOptions())).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(sizeControl(page, m.uiCardReadAloud())).toBeFocused();
+      // Point at leads a replyable card's head, before the play button (INF-9039).
       await page.keyboard.press("Shift+Tab");
       await expect(sizeControl(page, POINT_AT)).toBeFocused();
       await page.keyboard.press("Shift+Tab");
@@ -217,6 +223,15 @@ test("a card maximizes into the window and comes back with its page, answers, re
         .toBe(true);
       await page.keyboard.press("Tab");
       await expect(sizeControl(page, POINT_AT)).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(sizeControl(page, m.uiCardReadAloud())).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(sizeControl(page, m.uiCardReadAloudOptions())).toBeFocused();
+      // Focus on the arrow opens the reader's panel, so Tab goes through its voice and speed before Find.
+      await page.keyboard.press("Tab");
+      await expect(shownEntry(page).locator("[data-reader-voice-name]")).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(shownEntry(page).locator("[data-reader-control] input")).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(sizeControl(page, FIND_LABEL)).toBeFocused();
       await page.keyboard.press("Tab");

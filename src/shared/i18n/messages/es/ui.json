@@ -43,6 +43,7 @@
   "uiCardPutEveryCardAside": "Apartar todas las tarjetas",
   "uiCardPutEveryCardAsideRest": "Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie",
   "uiCardReadAloud": "Leer esta tarjeta en voz alta",
+  "uiCardReadAloudOptions": "Voz y velocidad",
   "uiCardRestore": "Restaurar la tarjeta",
   "uiCardStackMarkShownRead": "Marcar esta tarjeta como leída",
   "uiCardStackNew": {

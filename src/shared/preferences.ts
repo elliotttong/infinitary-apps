@@ -250,7 +250,7 @@ export const appearanceSchema = z.strictObject({
   /** How loud the ambient music plays, 0-100 percent; missing means 40. */
   ambientVolume: ambientVolumeSchema.optional(),
   /**
-   * Whether the window reads the card at the front aloud (docs/read-aloud.md);
+   * Whether the window plays each card at the front automatically (docs/read-aloud.md);
    * missing means off, as on a fresh install. The core keeps it, `readSpeed`
    * and `readVoice` in a row of their own, so an older build never meets them.
    */

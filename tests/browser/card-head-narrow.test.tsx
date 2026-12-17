@@ -34,7 +34,10 @@ function headChip(words: string): Element {
 }
 
 function headParts(): Record<string, Element> {
-  const corner = [...inShown("[data-card-corner]").querySelectorAll("button")];
+  const corner = [...inShown("[data-card-corner]").querySelectorAll("button")].filter(
+    // The reader's panel is shut and inert until opened: nothing of it is drawn.
+    (button) => !button.closest("[inert]"),
+  );
   return {
     kind: headChip(m.uiCardKindDecision()),
     finding: headChip(m.cardReviewFinding()),

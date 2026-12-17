@@ -39,6 +39,7 @@
   "uiCardPutEveryCardAside": "すべてのカードを脇に置く",
   "uiCardPutEveryCardAsideRest": "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります",
   "uiCardReadAloud": "このカードを読み上げる",
+  "uiCardReadAloudOptions": "音声と速度",
   "uiCardRestore": "カードを元に戻す",
   "uiCardStackMarkShownRead": "このカードを既読にする",
   "uiCardStackNew": {

@@ -55,6 +55,7 @@
   "refuseTheseAreTheLastProjects": "To są ostatnie projekty",
   "refuseThisCardAsksNoQuestions": "Ta karta nie zadaje żadnych pytań",
   "refuseThisCardCannotBeFound": "Słów można szukać na karcie, na wcześniejszej karcie albo w dzienniku zadania",
+  "refuseThisCardCannotBeRead": "Na głos czytana jest tylko karta lub karta z przeszłości",
   "refuseThisCardHasNoBodyToSelect": "Ta karta nie ma treści, w której można zaznaczyć słowa",
   "refuseThisCardHasNoButtons": "Ta karta nie ma przycisków",
   "refuseThisCardHasNoChangeLinks": "Ta karta nie ma linków do zmian",

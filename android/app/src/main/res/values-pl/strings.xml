@@ -3651,7 +3651,7 @@
     <string name="panelChangeProjectRunsOn">Który komputer wykonuje zadania projektu</string>
     <string name="panelChangeProjectSettings">Ustawienia projektu</string>
     <string name="panelChangeProjectsFolder">Folder projektów</string>
-    <string name="panelChangeReadAloud">Czytanie kart na głos</string>
+    <string name="panelChangeReadAloud">Odtwarzaj karty automatycznie</string>
     <string name="panelChangeReadSpeed">Tempo czytania</string>
     <string name="panelChangeRefreshUsage">Odśwież użycie</string>
     <string name="panelChangeReleasePage">Otwórz stronę wydania wersji</string>
@@ -5260,6 +5260,7 @@
     <string name="refuseTheseAreTheLastProjects">To są ostatnie projekty</string>
     <string name="refuseThisCardAsksNoQuestions">Ta karta nie zadaje żadnych pytań</string>
     <string name="refuseThisCardCannotBeFound">Słów można szukać na karcie, na wcześniejszej karcie albo w dzienniku zadania</string>
+    <string name="refuseThisCardCannotBeRead">Na głos czytana jest tylko karta lub karta z przeszłości</string>
     <string name="refuseThisCardHasNoBodyToSelect">Ta karta nie ma treści, w której można zaznaczyć słowa</string>
     <string name="refuseThisCardHasNoButtons">Ta karta nie ma przycisków</string>
     <string name="refuseThisCardHasNoChangeLinks">Ta karta nie ma linków do zmian</string>
@@ -8774,6 +8775,7 @@
     <string name="uiCardPutEveryCardAside">Odłóż wszystkie karty na bok</string>
     <string name="uiCardPutEveryCardAsideRest">Odłóż wszystkie karty na bok · każda czeka w Zadaniach i wróci, gdy się zmieni</string>
     <string name="uiCardReadAloud">Przeczytaj tę kartę na głos</string>
+    <string name="uiCardReadAloudOptions">Głos i prędkość</string>
     <string name="uiCardRestore">Przywróć rozmiar karty</string>
     <string name="uiCardStackMarkShownRead">Oznacz tę kartę jako przeczytaną</string>
     <plurals name="uiCardStackNew">

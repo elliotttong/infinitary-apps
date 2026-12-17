@@ -108,7 +108,7 @@ void Promise.all([hydratePreferences(), documentLanguage()]).then(async ([, comp
   }
   // The ambient music, while its switch is on (docs/ambient-music.md).
   followAmbientMusic();
-  // The card reader, while its switch is on (docs/read-aloud.md).
+  // The card reader, while Play cards automatically is on (docs/read-aloud.md).
   followCardReader();
   // Words not yet sent hold an app's restart onto its home's version (docs/view.md).
   followUnsentWords();

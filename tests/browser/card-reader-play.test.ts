@@ -1,5 +1,6 @@
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { standInVoice } from "./readerVoice";

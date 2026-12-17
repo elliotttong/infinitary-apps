@@ -45,6 +45,7 @@
   "uiCardPutEveryCardAside": "Убрать все карточки в сторону",
   "uiCardPutEveryCardAsideRest": "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится",
   "uiCardReadAloud": "Прочитать эту карточку вслух",
+  "uiCardReadAloudOptions": "Голос и скорость",
   "uiCardRestore": "Восстановить размер карточки",
   "uiCardStackMarkShownRead": "Отметить эту карточку как прочитанную",
   "uiCardStackNew": {

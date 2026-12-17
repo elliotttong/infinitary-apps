@@ -39,6 +39,7 @@
   "uiCardPutEveryCardAside": "Gác tất cả thẻ sang một bên",
   "uiCardPutEveryCardAsideRest": "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi",
   "uiCardReadAloud": "Đọc thẻ này thành tiếng",
+  "uiCardReadAloudOptions": "Giọng nói và tốc độ",
   "uiCardRestore": "Khôi phục kích thước thẻ",
   "uiCardStackMarkShownRead": "Đánh dấu thẻ này là đã đọc",
   "uiCardStackNew": {

@@ -2940,7 +2940,7 @@
 "panelChangeProjectRunsOn" = "Qual computador executa as tarefas de um projeto";
 "panelChangeProjectSettings" = "As configurações de um projeto";
 "panelChangeProjectsFolder" = "A pasta de projetos";
-"panelChangeReadAloud" = "Ler cartões em voz alta";
+"panelChangeReadAloud" = "Reproduzir cartões automaticamente";
 "panelChangeReadSpeed" = "Velocidade de leitura";
 "panelChangeRefreshUsage" = "Atualizar o uso";
 "panelChangeReleasePage" = "Abrir a página de uma versão";
@@ -4165,6 +4165,7 @@
 "refuseTheseAreTheLastProjects" = "Estes são os últimos projetos";
 "refuseThisCardAsksNoQuestions" = "Este cartão não faz perguntas";
 "refuseThisCardCannotBeFound" = "As palavras são buscadas em um cartão, um cartão anterior ou o registro de uma tarefa";
+"refuseThisCardCannotBeRead" = "Só um cartão ou um cartão anterior é lido em voz alta";
 "refuseThisCardHasNoBodyToSelect" = "Este cartão não tem um corpo onde selecionar palavras";
 "refuseThisCardHasNoButtons" = "Este cartão não tem botões";
 "refuseThisCardHasNoChangeLinks" = "Este cartão não tem links de alteração";
@@ -7247,6 +7248,7 @@
 "uiCardPutEveryCardAside" = "Deixar todos os cartões de lado";
 "uiCardPutEveryCardAsideRest" = "Deixar todos os cartões de lado · cada um aguarda em Tarefas, volta quando mudar";
 "uiCardReadAloud" = "Ler este cartão em voz alta";
+"uiCardReadAloudOptions" = "Voz e velocidade";
 "uiCardRestore" = "Restaurar o cartão";
 "uiCardStackMarkShownRead" = "Marcar este cartão como lido";
 "uiCardStackNext" = "Próximo cartão";
