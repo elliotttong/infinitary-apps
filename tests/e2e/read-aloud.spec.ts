@@ -165,6 +165,10 @@ test("a card's play button reads that card with automatic playing off, pauses an
       expect((await spoken(page)).at(-1)).toBe(sentence);
     }
 
+    // The last sentence ends the reading: the button offers to read the card again.
+    await endSentence(page);
+    await expect(button(page)).toHaveAccessibleName(m.uiCardReadAloud());
+
     // The pill: speed and voice are the person's choice, kept for the next card and the next launch.
     await button(page).hover();
     const voiceName = control(page).locator("[data-reader-voice-name]");
@@ -177,7 +181,7 @@ test("a card's play button reads that card with automatic playing off, pauses an
       .poll(() => savedRead(userDataDir))
       .toMatchObject({ voice: "stand-in-1", speed: DEFAULT_READ_SPEED + 0.25 });
 
-    // The card read to its end stops: the button offers to read it again, and a new card is not read on its own.
+    // A new card is not read on its own.
     const rest = (await spoken(page)).length;
     await showCard(page, READ_SECOND.title);
     await new Promise((resolve) => setTimeout(resolve, 1_500));
