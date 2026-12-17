@@ -51429,6 +51429,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `もっと速く読む`;
       case "ko":
         return `더 빠르게 읽기`;
+      case "pl":
+        return `Czytaj szybciej`;
       case "pt-BR":
         return `Ler mais rápido`;
       case "ru":
@@ -51460,6 +51462,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 速度, 速く`;
       case "ko":
         return `읽기, 속도, 빠르게`;
+      case "pl":
+        return `czytaj, na głos, tempo, szybciej, prędzej`;
       case "pt-BR":
         return `ler, voz alta, velocidade, rápido`;
       case "ru":
@@ -51491,6 +51495,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `次の文を読む`;
       case "ko":
         return `다음 문장 읽기`;
+      case "pl":
+        return `Przeczytaj następne zdanie`;
       case "pt-BR":
         return `Ler a próxima frase`;
       case "ru":
@@ -51522,6 +51528,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 次, スキップ, 進む`;
       case "ko":
         return `읽기, 다음, 건너뛰기, 앞으로`;
+      case "pl":
+        return `czytaj, na głos, następne, pomiń, dalej`;
       case "pt-BR":
         return `ler, voz alta, próxima, pular, avançar`;
       case "ru":
@@ -51553,6 +51561,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げを一時停止または続ける`;
       case "ko":
         return `읽기 일시 중지 또는 계속`;
+      case "pl":
+        return `Wstrzymaj lub wznów czytanie`;
       case "pt-BR":
         return `Pausar ou continuar a leitura`;
       case "ru":
@@ -51584,6 +51594,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 一時停止, 再開, 停止, 続ける`;
       case "ko":
         return `읽기, 일시 중지, 재개, 중지, 계속`;
+      case "pl":
+        return `czytaj, na głos, pauza, wznów, zatrzymaj, kontynuuj`;
       case "pt-BR":
         return `ler, voz alta, pausa, retomar, parar, continuar`;
       case "ru":
@@ -51615,6 +51627,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `前の文を読む`;
       case "ko":
         return `앞 문장 읽기`;
+      case "pl":
+        return `Przeczytaj poprzednie zdanie`;
       case "pt-BR":
         return `Ler a frase anterior`;
       case "ru":
@@ -51646,6 +51660,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 前, 戻る, もう一度`;
       case "ko":
         return `읽기, 이전, 뒤로, 다시`;
+      case "pl":
+        return `czytaj, na głos, poprzednie, wstecz, jeszcze raz`;
       case "pt-BR":
         return `ler, voz alta, anterior, voltar, de novo`;
       case "ru":
@@ -51677,6 +51693,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `もっとゆっくり読む`;
       case "ko":
         return `더 느리게 읽기`;
+      case "pl":
+        return `Czytaj wolniej`;
       case "pt-BR":
         return `Ler mais devagar`;
       case "ru":
@@ -51708,6 +51726,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 速度, ゆっくり`;
       case "ko":
         return `읽기, 속도, 느리게`;
+      case "pl":
+        return `czytaj, na głos, tempo, wolniej, spokojniej`;
       case "pt-BR":
         return `ler, voz alta, velocidade, devagar`;
       case "ru":
@@ -51739,6 +51759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードの読み上げをオンまたはオフ`;
       case "ko":
         return `카드 소리 내어 읽기 켜기 또는 끄기`;
+      case "pl":
+        return `Włącz lub wyłącz czytanie kart na głos`;
       case "pt-BR":
         return `Ler cartões em voz alta, ligar ou desligar`;
       case "ru":
@@ -51770,6 +51792,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げ, 音読, 音声, 聞く, ナレーション`;
       case "ko":
         return `읽기, 소리, 음성, 듣기, 낭독`;
+      case "pl":
+        return `czytaj, na głos, mów, głos, słuchaj, lektor, mowa`;
       case "pt-BR":
         return `ler, voz alta, falar, voz, ouvir, narrar`;
       case "ru":
@@ -51801,6 +51825,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げの音声を選ぶ`;
       case "ko":
         return `읽기 음성 고르기`;
+      case "pl":
+        return `Wybierz głos czytania`;
       case "pt-BR":
         return `Escolher a voz da leitura`;
       case "ru":
@@ -51832,6 +51858,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `音声, 読み上げ, 選ぶ, 変更`;
       case "ko":
         return `음성, 읽기, 소리, 고르기, 변경`;
+      case "pl":
+        return `głos, czytaj, na głos, mowa, wybierz, zmień`;
       case "pt-BR":
         return `voz, ler, alta, escolher, mudar`;
       case "ru":
@@ -97331,6 +97359,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードの読み上げ`;
       case "ko":
         return `카드 소리 내어 읽기`;
+      case "pl":
+        return `Czytanie kart na głos`;
       case "pt-BR":
         return `Ler cartões em voz alta`;
       case "ru":
@@ -97362,6 +97392,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げの速さ`;
       case "ko":
         return `읽기 속도`;
+      case "pl":
+        return `Tempo czytania`;
       case "pt-BR":
         return `Velocidade de leitura`;
       case "ru":
@@ -116221,6 +116253,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピュータには読み上げ用の音声がありません`;
       case "ko":
         return `이 컴퓨터에는 읽어 줄 음성이 없습니다`;
+      case "pl":
+        return `Ten komputer nie ma głosu do czytania`;
       case "pt-BR":
         return `Este computador não tem voz para ler`;
       case "ru":
@@ -116285,6 +116319,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げているものはありません`;
       case "ko":
         return `읽고 있는 것이 없습니다`;
+      case "pl":
+        return `Nic nie jest czytane`;
       case "pt-BR":
         return `Nada está sendo lido`;
       case "ru":
@@ -116349,6 +116385,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げはすでにいちばん速いです`;
       case "ko":
         return `읽기가 이미 가장 빠릅니다`;
+      case "pl":
+        return `Czytanie jest już najszybsze`;
       case "pt-BR":
         return `A leitura já está na velocidade máxima`;
       case "ru":
@@ -116380,6 +116418,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げはすでにいちばん遅いです`;
       case "ko":
         return `읽기가 이미 가장 느립니다`;
+      case "pl":
+        return `Czytanie jest już najwolniejsze`;
       case "pt-BR":
         return `A leitura já está na velocidade mínima`;
       case "ru":
@@ -194785,6 +194825,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードを読み上げる`;
       case "ko":
         return `카드 소리 내어 읽기`;
+      case "pl":
+        return `Czytaj karty na głos`;
       case "pt-BR":
         return `Ler cartões em voz alta`;
       case "ru":
@@ -194816,6 +194858,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `いちばん手前のカードを、このコンピュータの音声で読み上げ、手前に来たカードを順に読みます。データはコンピュータの外に出ません。`;
       case "ko":
         return `맨 앞 카드를 이 컴퓨터의 음성으로 읽고, 앞으로 오는 카드를 차례로 읽습니다. 아무것도 컴퓨터 밖으로 나가지 않습니다.`;
+      case "pl":
+        return `Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafia na wierzch. Nic nie opuszcza Twojego komputera.`;
       case "pt-BR":
         return `Lê o cartão da frente com uma voz deste computador e depois cada cartão que vem para a frente. Nada sai do seu computador.`;
       case "ru":
@@ -194847,6 +194891,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げの速さ`;
       case "ko":
         return `읽기 속도`;
+      case "pl":
+        return `Tempo czytania`;
       case "pt-BR":
         return `Velocidade da leitura`;
       case "ru":
@@ -194878,6 +194924,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードを読む速さを0.75×から2×で選びます。`;
       case "ko":
         return `카드를 읽는 속도를 0.75×에서 2×까지 정합니다.`;
+      case "pl":
+        return `Jak szybko czytana jest karta, od 0,75× do 2×.`;
       case "pt-BR":
         return `Com que rapidez um cartão é lido, de 0,75× a 2×.`;
       case "ru":
@@ -194909,6 +194957,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げの音声`;
       case "ko":
         return `읽기 음성`;
+      case "pl":
+        return `Głos czytania`;
       case "pt-BR":
         return `Voz da leitura`;
       case "ru":
@@ -194940,6 +194990,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピュータで最適な音声`;
       case "ko":
         return `이 컴퓨터의 최적 음성`;
+      case "pl":
+        return `Najlepszy głos na tym komputerze`;
       case "pt-BR":
         return `Melhor voz deste computador`;
       case "ru":
@@ -194971,6 +195023,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピュータの音声です。最後に選んだものは、変えるまで使われます。`;
       case "ko":
         return `이 컴퓨터의 음성입니다. 마지막으로 고른 음성은 바꿀 때까지 유지됩니다.`;
+      case "pl":
+        return `Głos z tego komputera. Ostatnio wybrany pozostaje, dopóki go nie zmienisz.`;
       case "pt-BR":
         return `Uma voz deste computador. A última que você escolher fica até você mudá-la.`;
       case "ru":
@@ -219468,6 +219522,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `前の文を読む`;
       case "ko":
         return `앞 문장 읽기`;
+      case "pl":
+        return `Przeczytaj poprzednie zdanie`;
       case "pt-BR":
         return `Ler a frase anterior`;
       case "ru":
@@ -219499,6 +219555,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げを続ける`;
       case "ko":
         return `읽기 계속`;
+      case "pl":
+        return `Wznów czytanie`;
       case "pt-BR":
         return `Continuar a leitura`;
       case "ru":
@@ -219532,6 +219590,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${current} / ${total}`;
       case "ko":
         return `${current} / ${total}`;
+      case "pl":
+        return `${current} z ${total}`;
       case "pt-BR":
         return `${current} de ${total}`;
       case "ru":
@@ -219563,6 +219623,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `次の文を読む`;
       case "ko":
         return `다음 문장 읽기`;
+      case "pl":
+        return `Przeczytaj następne zdanie`;
       case "pt-BR":
         return `Ler a próxima frase`;
       case "ru":
@@ -219594,6 +219656,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピュータには読み上げ用の音声がありません`;
       case "ko":
         return `이 컴퓨터에는 읽어 줄 음성이 없습니다`;
+      case "pl":
+        return `Ten komputer nie ma głosu do czytania`;
       case "pt-BR":
         return `Este computador não tem voz para ler`;
       case "ru":
@@ -219625,6 +219689,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げを一時停止`;
       case "ko":
         return `읽기 일시 중지`;
+      case "pl":
+        return `Wstrzymaj czytanie`;
       case "pt-BR":
         return `Pausar a leitura`;
       case "ru":
@@ -219656,6 +219722,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `読み上げの速さ`;
       case "ko":
         return `읽기 속도`;
+      case "pl":
+        return `Tempo czytania`;
       case "pt-BR":
         return `Velocidade da leitura`;
       case "ru":
@@ -219688,6 +219756,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${speed}×`;
       case "ko":
         return `${speed}×`;
+      case "pl":
+        return `${speed}×`;
       case "pt-BR":
         return `${speed}×`;
       case "ru":
@@ -219719,6 +219789,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードを読み上げる`;
       case "ko":
         return `카드 소리 내어 읽기`;
+      case "pl":
+        return `Czytaj karty na głos`;
       case "pt-BR":
         return `Ler cartões em voz alta`;
       case "ru":
@@ -219750,6 +219822,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `カードの読み上げを止める`;
       case "ko":
         return `카드 읽기 멈추기`;
+      case "pl":
+        return `Przestań czytać karty na głos`;
       case "pt-BR":
         return `Parar de ler cartões em voz alta`;
       case "ru":
@@ -219782,6 +219856,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `音声：${name}`;
       case "ko":
         return `음성: ${name}`;
+      case "pl":
+        return `Głos: ${name}`;
       case "pt-BR":
         return `Voz: ${name}`;
       case "ru":
@@ -219813,6 +219889,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピュータの音声`;
       case "ko":
         return `이 컴퓨터의 음성`;
+      case "pl":
+        return `Głosy na tym komputerze`;
       case "pt-BR":
         return `Vozes deste computador`;
       case "ru":
