@@ -9,7 +9,7 @@
       "picture": {
         "dark": "read-cards-aloud-dark.webp",
         "light": "read-cards-aloud-light.webp",
-        "alt": "A card's header with the play button beside Find, its pill open to show Back and Next, the voice name and the speed"
+        "alt": "A card being read aloud: the play button, now showing pause, sits beside Find in the card's header, and the sentence being said is lit in the title"
       },
       "docsSite": [
         "settings"
