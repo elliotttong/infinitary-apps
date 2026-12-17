@@ -252621,6 +252621,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  function readerCommand(label, words2, repeat, keys = []) {
+    return {
+      get label() {
+        return label();
+      },
+      get searchWords() {
+        return searchWords(words2());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat,
+      risk: "view",
+      keys
+    };
+  }
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -253977,97 +253992,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // Reading the shown card aloud (docs/read-aloud.md): the switch, kept for
     // this window like Settings → Appearance's, and the pill's own controls.
     // ⌥⌘R, R for read.
-    "reader.toggle": {
-      get label() {
-        return commandReaderToggle();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [{ key: "r", meta: true, alt: true }],
-      get searchWords() {
-        return searchWords(commandReaderToggleWords());
-      }
-    },
-    "reader.voice": {
-      get label() {
-        return commandReaderVoice();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderVoiceWords());
-      }
-    },
-    "reader.pause": {
-      get label() {
-        return commandReaderPause();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderPauseWords());
-      }
-    },
-    "reader.next": {
-      get label() {
-        return commandReaderNext();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderNextWords());
-      }
-    },
-    "reader.previous": {
-      get label() {
-        return commandReaderPrevious();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderPreviousWords());
-      }
-    },
-    "reader.faster": {
-      get label() {
-        return commandReaderFaster();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: true,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderFasterWords());
-      }
-    },
-    "reader.slower": {
-      get label() {
-        return commandReaderSlower();
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: true,
-      risk: "view",
-      keys: [],
-      get searchWords() {
-        return searchWords(commandReaderSlowerWords());
-      }
-    },
+    "reader.toggle": readerCommand(
+      () => commandReaderToggle(),
+      () => commandReaderToggleWords(),
+      false,
+      [{ key: "r", meta: true, alt: true }]
+    ),
+    "reader.voice": readerCommand(
+      () => commandReaderVoice(),
+      () => commandReaderVoiceWords(),
+      false
+    ),
+    "reader.pause": readerCommand(
+      () => commandReaderPause(),
+      () => commandReaderPauseWords(),
+      false
+    ),
+    "reader.next": readerCommand(
+      () => commandReaderNext(),
+      () => commandReaderNextWords(),
+      false
+    ),
+    "reader.previous": readerCommand(
+      () => commandReaderPrevious(),
+      () => commandReaderPreviousWords(),
+      false
+    ),
+    "reader.faster": readerCommand(
+      () => commandReaderFaster(),
+      () => commandReaderFasterWords(),
+      true
+    ),
+    "reader.slower": readerCommand(
+      () => commandReaderSlower(),
+      () => commandReaderSlowerWords(),
+      true
+    ),
     // Settings → Appearance's Group crew animation by project switch
     // (docs/crew-orbits.md, "Grouping by project"), flipped. No default key.
     "crew-grouping.toggle": {
