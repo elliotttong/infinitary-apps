@@ -206,7 +206,7 @@
   "commandReaderPreviousWords": "read, aloud, previous, back, again",
   "commandReaderSlower": "Read slower",
   "commandReaderSlowerWords": "read, aloud, speed, slower, calmer",
-  "commandReaderToggle": "Read cards aloud, on or off",
+  "commandReaderToggle": "Read this card aloud, pause or carry on",
   "commandReaderToggleWords": "read, aloud, speak, voice, listen, narrate, speech",
   "commandReaderVoice": "Choose the reading voice",
   "commandReaderVoiceWords": "voice, read, aloud, speech, pick, change",

@@ -6,14 +6,14 @@ import { menuKeys, NameArrow, PillRange, usePill } from "../ambient/pill";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { IconButton } from "../design";
-import { stepReader, toggleReaderPause, useReader } from "./cardReader";
+import { playShownCard, stepReader, useReader } from "./cardReader";
 import { steppedReadSpeed, useVoiceListAsk } from "./readerControl";
 
 // Lucide `speech`, with the sound button's 1.5 stroke.
 const MARK = (
   <svg
-    width="18"
-    height="18"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -46,31 +46,43 @@ const step = (path: string) => (
 const ICONS = {
   back: step("m15 18-6-6 6-6"),
   next: step("m9 18 6-6-6-6"),
-  pause: step("M10 5v14M14 5v14"),
-  play: step("M7 5l11 7-11 7z"),
 };
+
+const bigMark = (path: string) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={path} />
+  </svg>
+);
+const PAUSE_MARK = bigMark("M10 5v14M14 5v14");
+const PLAY_MARK = bigMark("M7 5l11 7-11 7z");
 
 const clearVoiceListAsk = () => useVoiceListAsk.setState({ asked: false });
 
 const speedWords = (speed: number) => m.shellReadAloudSpeedValue({ speed: String(speed) });
 
 /**
- * The Read aloud button, shown whether reading is on or off, before the sound
- * button (docs/read-aloud.md): a press turns Settings' Read cards aloud
- * switch on or off. Resting the pointer on it, or Tab to it, opens a pill
- * with Back, Pause and Next by sentence, the count, the voice and the speed;
- * both are kept as last played.
+ * The card's play button (docs/read-aloud.md), drawn in the card's corner
+ * before Find: a press reads this card from its first sentence, pauses it
+ * while it reads and carries on while it is paused. Resting the pointer on
+ * it, or Tab to it, opens a pill with Back and Next by sentence, the count,
+ * the voice and the speed; the voice and speed are kept as last played.
  */
 export function ReadAloudControl() {
-  const on = useShellStore((s) => s.readAloud);
-  const setOn = useShellStore((s) => s.setReadAloud);
   const speed = useShellStore((s) => s.readSpeed);
   const setSpeed = useShellStore((s) => s.setReadSpeed);
   const setVoice = useShellStore((s) => s.setReadVoice);
   const error = useShellStore((s) =>
-    s.appearanceError?.choice === "readAloud" ||
-    s.appearanceError?.choice === "readSpeed" ||
-    s.appearanceError?.choice === "readVoice"
+    s.appearanceError?.choice === "readSpeed" || s.appearanceError?.choice === "readVoice"
       ? s.appearanceError.message
       : undefined,
   );
@@ -81,15 +93,18 @@ export function ReadAloudControl() {
   const { open, listOpen, button, list } = pill;
   const keys = useCommandKeys("reader.toggle");
   const backKeys = useCommandKeys("reader.previous");
-  const pauseKeys = useCommandKeys("reader.pause");
   const nextKeys = useCommandKeys("reader.next");
   const voiceName =
     voices.find((each) => each.id === voice)?.name ?? m.settingsSoundReadVoiceBest();
-  const label = on ? m.shellReadAloudStop() : m.shellReadAloudStart();
+  const label =
+    phase === "reading"
+      ? m.shellReadAloudPause()
+      : phase === "paused"
+        ? m.shellReadAloudCarryOn()
+        : m.uiCardReadAloud();
   return (
     <div
       data-reader-control=""
-      data-off={!on || undefined}
       data-reading={phase === "reading" || undefined}
       {...pill.group((up) => setSpeed(steppedReadSpeed(speed, up ? 1 : -1)))}
     >
@@ -97,12 +112,12 @@ export function ReadAloudControl() {
         ref={button}
         label={label}
         {...keys}
-        off={!available && !on}
+        off={!available}
         restWords={error ?? (!available ? m.shellReadAloudNoVoice() : undefined)}
-        tone={phase === "reading" ? "accent" : on ? "neutral" : "quiet"}
-        onClick={() => setOn(!on)}
+        tone={phase === "reading" ? "accent" : "neutral"}
+        onClick={() => playShownCard()}
       >
-        {MARK}
+        {phase === "reading" ? PAUSE_MARK : phase === "paused" ? PLAY_MARK : MARK}
       </IconButton>
       <div className="ambient-volume-reveal" data-open={open || undefined} inert={!open}>
         <div className="ambient-volume-pill">
@@ -115,14 +130,6 @@ export function ReadAloudControl() {
                 onClick={() => stepReader(-1)}
               >
                 {ICONS.back}
-              </IconButton>
-              <IconButton
-                size={22}
-                label={phase === "paused" ? m.shellReadAloudCarryOn() : m.shellReadAloudPause()}
-                {...pauseKeys}
-                onClick={() => toggleReaderPause()}
-              >
-                {phase === "paused" ? ICONS.play : ICONS.pause}
               </IconButton>
               <IconButton
                 size={22}

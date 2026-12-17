@@ -148,8 +148,6 @@
   "shellReadAloudPause": "إيقاف القراءة مؤقتًا",
   "shellReadAloudSpeed": "سرعة القراءة",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "قراءة البطاقات بصوت عالٍ",
-  "shellReadAloudStop": "إيقاف قراءة البطاقات بصوت عالٍ",
   "shellReadAloudVoiceNamed": "الصوت: {name}",
   "shellReadAloudVoices": "الأصوات على هذا الكمبيوتر",
   "shellReducedMotionChangeLinux": "لتغيير ذلك، أعِد تشغيل الحركات في إعدادات تسهيلات الاستخدام لسطح المكتب.",

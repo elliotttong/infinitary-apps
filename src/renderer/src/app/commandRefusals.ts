@@ -593,7 +593,11 @@ const REFUSALS: Readonly<
   "ambient.style": () => null,
   // The reader is this window's own, wherever the first mate lives; it cannot start on a computer with no voice.
   "reader.toggle": (s) =>
-    s.readAloud !== true && !useReader.getState().available ? m.refuseNoVoiceToRead() : null,
+    s.view !== "home"
+      ? m.refuseSettingsIsOpen()
+      : useReader.getState().phase === "idle" && !useReader.getState().available
+        ? m.refuseNoVoiceToRead()
+        : null,
   // The pill is drawn on the home view only, so a key there would act on nothing.
   "reader.voice": (s) => (s.view !== "home" ? m.refuseSettingsIsOpen() : null),
   "reader.pause": notReading,

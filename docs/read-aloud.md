@@ -1,26 +1,35 @@
 # Reading cards aloud
 
 The desktop window can read the card at the front aloud, with a voice this computer already has, for people who take a card in better by ear than by eye.
-It is off until someone turns it on, and nothing leaves the computer: only voices that run on it (`localService`) are used, and a card's page is sent offsets, never words.
+It starts only when someone presses a card's play button or turns on automatic playing, and nothing leaves the computer: only voices that run on it (`localService`) are used, and a card's page is sent offsets, never words.
 The phone apps do not read cards aloud yet.
 
-## Turning it on
+## Playing a card
 
-A Read cards aloud button, an `IconButton` with Lucide's `speech` mark, sits just before the sound button on the main screen, on or off; the Settings screen does not show it.
-Settings → Appearance → Sound has the same switch, Read cards aloud, off on a fresh install, with a Voice picker and a Speed slider after the ambient music's rows.
-The button, its key (`reader.toggle`, ⌥⌘R, Ctrl+Alt+R on Linux and Windows) and the switch are one on/off, as the sound button's are (`docs/ambient-music.md`).
-Off, its mark is in the muted foreground; reading, in `--accent`.
-On a computer with no voice that runs locally the button and Settings' switch are marked off with the reason, and the key refuses with it; the saved switch is left as it was, and the reader starts as soon as a voice appears, without a new press.
+Every card the stage shows carries a play button in its corner, just before Find (`CardReadContext`, `src/renderer/src/design/cards/CardRead.tsx`; the stage lends it wherever it lends Find, and `ReadAloudControl` draws it).
+A press reads that card from its first sentence, with automatic playing off or on; while it reads, the same button is Pause reading, and while it is paused, Carry on.
+A card read to its end, or one that leaves the front while it was played by hand, stops; the button offers to read it again.
+A press counts as someone being at the computer, so it reads while the system says nobody is.
+The top bar has no reader button.
+The key (`reader.toggle`, Play or pause the card, ⌥⌘R, Ctrl+Alt+R on Linux and Windows) does what the button does, so the card needs no mouse.
+On a computer with no voice that runs locally the button is marked off with the reason and the key refuses with it.
+Off, the mark is in the neutral foreground; reading, in `--accent`.
+
+## Playing cards automatically
+
+Settings → Appearance has a Read aloud section after Sound: Play cards automatically, off on a fresh install, then a Voice picker and a Speed slider.
+On, each card that comes to the front is read from its start, as "What it reads" below says, and the card's button still pauses and resumes it.
+The saved switch is left as it was on a computer with no voice, and the reader starts as soon as a voice appears, without a new press.
 
 `readAloud`, `readSpeed` (0.75 to 2, normal speed 1) and `readVoice` (a voice's `voiceURI`; missing means the best voice this computer has) are part of the window's look (`src/shared/preferences.ts`), which the core keeps in a row of its own, `read-aloud`, so an older build never meets them (`src/core/storage/settingsStore.ts`, `src/shared/contract-changes/read-aloud.md`).
 The first mate turns the switch on or off and sets the speed when asked, through its `read-aloud` and `read-speed` settings (`src/shared/appearanceActions.ts`), with no tool of its own; the voice is only picked in Settings, as the computer's own voices differ.
 A Mac controlling another keeps its own, as it keeps the rest of its look (`docs/view.md`), so the voice is the one that computer has.
-The pill and Settings write the one saved value through the one appearance writer (`appearanceSlice`), so they never disagree, and the next card and the next start use the voice and speed last played.
+The card's pill and Settings write the one saved value through the one appearance writer (`appearanceSlice`), so they never disagree, and the next card and the next start use the voice and speed last played.
 A saved voice this computer lacks reads as the best local voice, and the pill names which.
 
 ## What it reads
 
-While the switch is on the reader (`src/renderer/src/cards/cardReader.ts`) reads the entry the stage shows, from its first sentence, then waits; each card that comes to the front is read from its start, and the reading of the card it left stops.
+While automatic playing is on, or a card's play button was pressed, the reader (`src/renderer/src/cards/cardReader.ts`) reads the entry the stage shows, from its first sentence, then waits (a card played by hand is read alone and ends with its card); each card that comes to the front is read from its start, and the reading of the card it left stops.
 It reads the words Find in this card reads, in the same order (`docs/keyboard.md`, "Finding in the shown card"): the window's own words from `regionsOf` and `runsOf`, and each card page's from `find-read`; the reader reads only a live or past card's own title, body and facts (`readRegionsOf`), and stays silent on a task record, the conversation, and a thread shown in place of a card's body.
 A page still drawing, or a scripted body whose page is not mounted yet, is waited for, asked again each beat for about ten seconds and then read without, so a slow card is read whole, not as the words it has drawn so far.
 It splits each block of words into sentences with `Intl.Segmenter` in the app's language (`src/renderer/src/cards/readerText.ts`); a block change, which Find marks with a character no words hold, always ends a sentence.
@@ -41,14 +50,13 @@ A change of speed or voice takes effect at once: the reader says the current sen
 
 ## The pill
 
-Resting the pointer on the button for half a second, or Tab to it, opens a pill to its left, as the sound button's does (`src/renderer/src/ambient/soundControl.css` serves both): Back, Pause or Carry on, and Next by sentence and a count such as `3 of 37`, shown only while reading, then the voice's name, which opens the list of this computer's voices in the app's language, Premium and Enhanced first, then a speed slider with its value.
+Resting the pointer on the card's button for half a second, or Tab to it, opens a pill to its left, as the sound button's does (`src/renderer/src/ambient/soundControl.css` serves both): Back and Next by sentence and a count such as `3 of 37`, shown only while reading, then the voice's name, which opens the list of this computer's voices in the app's language, Premium and Enhanced first, then a speed slider with its value.
 Left and Right change the speed by 0.25 from the button and the slider; Esc closes the list, then the pill.
-The open pill and list are `-webkit-app-region: no-drag`, since the top bar drags the window.
 
 ## Keys
 
 Seven window commands run in the shell page (`docs/keyboard.md`): `reader.toggle`, `reader.voice` (opens the pill on the voice list), `reader.pause`, `reader.next`, `reader.previous`, `reader.faster` and `reader.slower`; only the first has a key.
-Voice, Pause, Next and Back refuse with a reason while Settings is open, where the pill is not drawn; Pause, Next and Back also refuse while nothing reads; Faster and Slower refuse at the ends of the range.
+Play or pause, Voice, Pause, Next and Back refuse with a reason while Settings is open, where no card is drawn; Pause, Next and Back also refuse while nothing reads; Faster and Slower refuse at the ends of the range.
 
 ## One sound at a time
 

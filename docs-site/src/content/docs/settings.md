@@ -146,15 +146,17 @@ Press it to turn the music on or off; the **Ambient music** switch turns with it
 Rest the pointer on it and it names the music that is playing; rest on the name, or press it, to pick another style from the list below it.
 Command search has **Play or stop ambient music** and **Choose ambient music** too.
 
-**Read cards aloud** reads the card at the front with a voice on your computer, then each card that comes to the front.
-It is off until you turn it on, and nothing leaves your computer.
-**Reading voice** chooses the voice and **Reading speed** sets how fast, from 0.75× to 2×.
-Infinitary keeps the voice and speed you last chose.
+### Read aloud
 
-A **Read cards aloud** button sits just before the sound button.
-Press it to turn reading on or off; the **Read cards aloud** switch turns with it.
-Rest the pointer on it to see Back, Pause and Next by sentence, the voice and the speed.
-Command search has **Read cards aloud, on or off** too.
+Every card has a play button just before **Find**.
+Press it to hear that card read with a voice on your computer; press it again to pause, and once more to carry on.
+Rest the pointer on it to see Back and Next by sentence, the voice and the speed.
+Nothing leaves your computer.
+
+- **Play cards automatically** reads each card as it comes to the front. It is off until you turn it on.
+- **Reading voice** chooses the voice and **Reading speed** sets how fast, from 0.75× to 2×. Infinitary keeps the voice and speed you last chose.
+
+Command search has **Read this card aloud, pause or carry on** too.
 
 ## Runbooks
 

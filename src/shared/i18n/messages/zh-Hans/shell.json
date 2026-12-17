@@ -138,8 +138,6 @@
   "shellReadAloudPause": "暂停朗读",
   "shellReadAloudSpeed": "朗读速度",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "朗读卡片",
-  "shellReadAloudStop": "停止朗读卡片",
   "shellReadAloudVoiceNamed": "声音：{name}",
   "shellReadAloudVoices": "这台电脑上的声音",
   "shellReducedMotionChangeLinux": "要更改，请在桌面的辅助功能设置中重新开启动画。",

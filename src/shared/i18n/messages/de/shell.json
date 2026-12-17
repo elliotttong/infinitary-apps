@@ -140,8 +140,6 @@
   "shellReadAloudPause": "Vorlesen pausieren",
   "shellReadAloudSpeed": "Lesegeschwindigkeit",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Karten vorlesen",
-  "shellReadAloudStop": "Vorlesen der Karten beenden",
   "shellReadAloudVoiceNamed": "Stimme: {name}",
   "shellReadAloudVoices": "Stimmen auf diesem Computer",
   "shellReducedMotionChangeLinux": "Zum Ändern schalte die Animationen in den Bedienungshilfen deines Desktops wieder ein.",

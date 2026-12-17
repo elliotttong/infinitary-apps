@@ -1716,7 +1716,7 @@
     <string name="commandReaderPreviousWords">czytaj, na głos, poprzednie, wstecz, jeszcze raz</string>
     <string name="commandReaderSlower">Czytaj wolniej</string>
     <string name="commandReaderSlowerWords">czytaj, na głos, tempo, wolniej, spokojniej</string>
-    <string name="commandReaderToggle">Włącz lub wyłącz czytanie kart na głos</string>
+    <string name="commandReaderToggle">Przeczytaj tę kartę na głos, wstrzymaj lub wznów</string>
     <string name="commandReaderToggleWords">czytaj, na głos, mów, głos, słuchaj, lektor, mowa</string>
     <string name="commandReaderVoice">Wybierz głos czytania</string>
     <string name="commandReaderVoiceWords">głos, czytaj, na głos, mowa, wybierz, zmień</string>
@@ -7446,6 +7446,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">Wpisz nazwę gałęzi, na przykład staging, albo zostaw pole puste.</string>
     <string name="settingsProjectsWorkspace">Przestrzeń robocza</string>
     <string name="settingsProjectsWorkspaceDescription">Buduje bezpośrednio w folderze: bez kopii roboczej i bez pull requesta.</string>
+    <string name="settingsReadAloudAuto">Odtwarzaj karty automatycznie</string>
+    <string name="settingsReadAloudAutoDescription">Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafi na wierzch. Gdy wyłączone, karta jest czytana tylko po naciśnięciu jej przycisku odtwarzania. Nic nie opuszcza Twojego komputera.</string>
+    <string name="settingsReadAloudHeading">Czytanie na głos</string>
     <string name="settingsReaderApprove">Infinitary będzie uruchamiać to polecenie co pięć minut:</string>
     <string name="settingsReaderApproveSave">Uruchom i zapisz</string>
     <string name="settingsReaderBack">Wstecz</string>
@@ -7712,8 +7715,6 @@
     <string name="settingsSoundOwnRemoveNamed">Usuń styl %1$s</string>
     <string name="settingsSoundPauseWhenAway">Pauzuj, gdy cię nie ma</string>
     <string name="settingsSoundPauseWhenAwayDescription">Pauzuje muzykę, gdy ekran jest wyłączony lub zablokowany, aby nie utrzymywała komputera w stanie czuwania, i wznawia ją, gdy wrócisz.</string>
-    <string name="settingsSoundReadAloud">Czytaj karty na głos</string>
-    <string name="settingsSoundReadAloudDescription">Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafia na wierzch. Nic nie opuszcza Twojego komputera.</string>
     <string name="settingsSoundReadSpeed">Tempo czytania</string>
     <string name="settingsSoundReadSpeedDescription">Jak szybko czytana jest karta, od 0,75× do 2×.</string>
     <string name="settingsSoundReadVoice">Głos czytania</string>
@@ -8497,8 +8498,6 @@
     <string name="shellReadAloudPause">Wstrzymaj czytanie</string>
     <string name="shellReadAloudSpeed">Tempo czytania</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">Czytaj karty na głos</string>
-    <string name="shellReadAloudStop">Przestań czytać karty na głos</string>
     <string name="shellReadAloudVoiceNamed">Głos: %1$s</string>
     <string name="shellReadAloudVoices">Głosy na tym komputerze</string>
     <string name="shellReducedMotionChangeLinux">Aby to zmienić, włącz ponownie animacje w ustawieniach dostępności swojego pulpitu.</string>
@@ -8774,6 +8773,7 @@
     <string name="uiCardPreviousQuestion">Poprzednie pytanie</string>
     <string name="uiCardPutEveryCardAside">Odłóż wszystkie karty na bok</string>
     <string name="uiCardPutEveryCardAsideRest">Odłóż wszystkie karty na bok · każda czeka w Zadaniach i wróci, gdy się zmieni</string>
+    <string name="uiCardReadAloud">Przeczytaj tę kartę na głos</string>
     <string name="uiCardRestore">Przywróć rozmiar karty</string>
     <string name="uiCardStackMarkShownRead">Oznacz tę kartę jako przeczytaną</string>
     <plurals name="uiCardStackNew">

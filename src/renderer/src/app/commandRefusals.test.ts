@@ -309,10 +309,10 @@ describe("why a window command cannot run now", () => {
     );
   });
 
-  // Spec piece 3 (docs/read-aloud.md): Pause, Next and Back need a reading to act on, and
-  // the four that act on the pill refuse while Settings hides it; the switch and the speed
-  // keys still work there, as the Settings rows do.
-  it("refuses Pause, Next and Back while nothing reads, and the pill's four commands in Settings", () => {
+  // The captain's "each card needs a play button" (docs/read-aloud.md): Pause, Next and Back
+  // need a reading to act on, and the five that act on the card's button and pill refuse
+  // while Settings hides the card; the speed keys still work there, as the Settings row does.
+  it("refuses Pause, Next and Back while nothing reads, and the card's five commands in Settings", () => {
     const reading = (phase: "waiting" | "reading" | "paused") => useReader.setState({ phase });
     try {
       reading("waiting");
@@ -322,10 +322,21 @@ describe("why a window command cannot run now", () => {
       for (const id of ["reader.pause", "reader.next", "reader.previous"] as const)
         expect(commandRefusal(id, HOME, CLEAR)).toBeNull();
       const settings = { ...HOME, view: "settings" as const };
-      for (const id of ["reader.voice", "reader.pause", "reader.next", "reader.previous"] as const)
+      for (const id of [
+        "reader.toggle",
+        "reader.voice",
+        "reader.pause",
+        "reader.next",
+        "reader.previous",
+      ] as const)
         expect(commandRefusal(id, settings, CLEAR)).toBe(m.refuseSettingsIsOpen());
-      for (const id of ["reader.toggle", "reader.faster", "reader.slower"] as const)
+      for (const id of ["reader.faster", "reader.slower"] as const)
         expect(commandRefusal(id, settings, CLEAR)).toBeNull();
+      // Play needs a voice to start with, and still pauses a reading that holds one.
+      useReader.setState({ phase: "idle", available: false });
+      expect(commandRefusal("reader.toggle", HOME, CLEAR)).toBe(m.refuseNoVoiceToRead());
+      useReader.setState({ phase: "reading" });
+      expect(commandRefusal("reader.toggle", HOME, CLEAR)).toBeNull();
       expect(commandRefusal("reader.faster", { ...HOME, readSpeed: 2 }, CLEAR)).toBe(
         m.refuseReadingIsFastest(),
       );
@@ -333,6 +344,7 @@ describe("why a window command cannot run now", () => {
         m.refuseReadingIsSlowest(),
       );
     } finally {
+      useReader.setState({ available: true });
       reading("waiting");
     }
   });

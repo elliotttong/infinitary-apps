@@ -206,7 +206,7 @@
   "commandReaderPreviousWords": "читать, вслух, предыдущее, назад, снова",
   "commandReaderSlower": "Читать медленнее",
   "commandReaderSlowerWords": "читать, вслух, скорость, медленнее",
-  "commandReaderToggle": "Читать карточки вслух: включить или выключить",
+  "commandReaderToggle": "Прочитать эту карточку вслух, пауза или продолжить",
   "commandReaderToggleWords": "читать, вслух, говорить, голос, слушать, озвучить",
   "commandReaderVoice": "Выбрать голос чтения",
   "commandReaderVoiceWords": "голос, читать, вслух, выбрать, сменить",

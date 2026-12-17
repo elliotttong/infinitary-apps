@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "lire, voix haute, précédente, retour, encore";
 "commandReaderSlower" = "Lire plus lentement";
 "commandReaderSlowerWords" = "lire, voix haute, vitesse, lent";
-"commandReaderToggle" = "Lire les cartes à voix haute, activer ou désactiver";
+"commandReaderToggle" = "Lire cette carte à voix haute, mettre en pause ou reprendre";
 "commandReaderToggleWords" = "lire, voix haute, parler, voix, écouter, narrer";
 "commandReaderVoice" = "Choisir la voix de lecture";
 "commandReaderVoiceWords" = "voix, lire, haute, choisir, changer";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "Saisissez un nom de branche, comme staging, ou laissez vide.";
 "settingsProjectsWorkspace" = "Espace de travail";
 "settingsProjectsWorkspaceDescription" = "Construit sur place : pas de copie de travail ni de demande de tirage.";
+"settingsReadAloudAuto" = "Lire les cartes automatiquement";
+"settingsReadAloudAutoDescription" = "Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Désactivée, une carte n’est lue que si vous appuyez sur son bouton de lecture. Rien ne quitte votre ordinateur.";
+"settingsReadAloudHeading" = "Lecture à voix haute";
 "settingsReaderApprove" = "Infinitary exécutera cette commande toutes les cinq minutes :";
 "settingsReaderApproveSave" = "L’exécuter et enregistrer";
 "settingsReaderBack" = "Retour";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "Supprimer %1$@";
 "settingsSoundPauseWhenAway" = "Mettre en pause en votre absence";
 "settingsSoundPauseWhenAwayDescription" = "Se met en pause tant que votre écran est éteint ou verrouillé, pour que la musique ne garde pas votre ordinateur éveillé, et reprend à votre retour.";
-"settingsSoundReadAloud" = "Lire les cartes à voix haute";
-"settingsSoundReadAloudDescription" = "Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Rien ne quitte votre ordinateur.";
 "settingsSoundReadSpeed" = "Vitesse de lecture";
 "settingsSoundReadSpeedDescription" = "La vitesse à laquelle une carte est lue, de 0,75× à 2×.";
 "settingsSoundReadVoice" = "Voix de lecture";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "Mettre la lecture en pause";
 "shellReadAloudSpeed" = "Vitesse de lecture";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "Lire les cartes à voix haute";
-"shellReadAloudStop" = "Arrêter la lecture des cartes";
 "shellReadAloudVoiceNamed" = "Voix : %1$@";
 "shellReadAloudVoices" = "Voix de cet ordinateur";
 "shellReducedMotionChangeLinux" = "Pour modifier ce réglage, réactivez les animations dans les réglages d’accessibilité de votre bureau.";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "Question précédente";
 "uiCardPutEveryCardAside" = "Mettre toutes les cartes de côté";
 "uiCardPutEveryCardAsideRest" = "Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change";
+"uiCardReadAloud" = "Lire cette carte à voix haute";
 "uiCardRestore" = "Restaurer la carte";
 "uiCardStackMarkShownRead" = "Marquer cette carte comme lue";
 "uiCardStackNext" = "Carte suivante";

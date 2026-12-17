@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "read, aloud, previous, back, again";
 "commandReaderSlower" = "Read slower";
 "commandReaderSlowerWords" = "read, aloud, speed, slower, calmer";
-"commandReaderToggle" = "Read cards aloud, on or off";
+"commandReaderToggle" = "Read this card aloud, pause or carry on";
 "commandReaderToggleWords" = "read, aloud, speak, voice, listen, narrate, speech";
 "commandReaderVoice" = "Choose the reading voice";
 "commandReaderVoiceWords" = "voice, read, aloud, speech, pick, change";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "Enter a branch name, such as staging, or leave it empty.";
 "settingsProjectsWorkspace" = "Workspace";
 "settingsProjectsWorkspaceDescription" = "Builds in place: no working copy and no pull request.";
+"settingsReadAloudAuto" = "Play cards automatically";
+"settingsReadAloudAutoDescription" = "Reads the card at the front with a voice on this computer, then each card that comes to the front. Off, a card is read only when you press its play button. Nothing leaves your computer.";
+"settingsReadAloudHeading" = "Read aloud";
 "settingsReaderApprove" = "Infinitary will run this command every five minutes:";
 "settingsReaderApproveSave" = "Run it and save";
 "settingsReaderBack" = "Back";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "Remove %1$@";
 "settingsSoundPauseWhenAway" = "Pause when you’re away";
 "settingsSoundPauseWhenAwayDescription" = "Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.";
-"settingsSoundReadAloud" = "Read cards aloud";
-"settingsSoundReadAloudDescription" = "Reads the card at the front with a voice on this computer, then each card that comes to the front. Nothing leaves your computer.";
 "settingsSoundReadSpeed" = "Reading speed";
 "settingsSoundReadSpeedDescription" = "How fast a card is read, from 0.75× to 2×.";
 "settingsSoundReadVoice" = "Reading voice";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "Pause reading";
 "shellReadAloudSpeed" = "Reading speed";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "Read cards aloud";
-"shellReadAloudStop" = "Stop reading cards aloud";
 "shellReadAloudVoiceNamed" = "Voice: %1$@";
 "shellReadAloudVoices" = "Voices on this computer";
 "shellReducedMotionChangeLinux" = "To change it, turn animations back on in your desktop's accessibility settings.";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "Previous question";
 "uiCardPutEveryCardAside" = "Put every card aside";
 "uiCardPutEveryCardAsideRest" = "Put every card aside · each waits in Tasks, back when it changes";
+"uiCardReadAloud" = "Read this card aloud";
 "uiCardRestore" = "Restore card";
 "uiCardStackMarkShownRead" = "Mark this card as read";
 "uiCardStackNext" = "Next card";

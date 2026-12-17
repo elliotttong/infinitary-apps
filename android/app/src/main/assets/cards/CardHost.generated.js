@@ -51510,35 +51510,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandReaderToggle() {
     switch (currentLanguage()) {
       case "ar":
-        return `قراءة البطاقات بصوت عالٍ، تشغيل أو إيقاف`;
+        return `قراءة هذه البطاقة بصوت عالٍ، إيقاف مؤقت أو متابعة`;
       case "de":
-        return `Karten vorlesen, ein oder aus`;
+        return `Diese Karte vorlesen, pausieren oder fortsetzen`;
       case "es":
-        return `Leer tarjetas en voz alta, activar o desactivar`;
+        return `Leer esta tarjeta en voz alta, pausar o continuar`;
       case "fr":
-        return `Lire les cartes à voix haute, activer ou désactiver`;
+        return `Lire cette carte à voix haute, mettre en pause ou reprendre`;
       case "ja":
-        return `カードの読み上げをオンまたはオフ`;
+        return `このカードを読み上げる、一時停止、再開`;
       case "ko":
-        return `카드 소리 내어 읽기 켜기 또는 끄기`;
+        return `이 카드 소리 내어 읽기, 일시정지 또는 계속`;
       case "pl":
-        return `Włącz lub wyłącz czytanie kart na głos`;
+        return `Przeczytaj tę kartę na głos, wstrzymaj lub wznów`;
       case "pt-BR":
-        return `Ler cartões em voz alta, ligar ou desligar`;
+        return `Ler este cartão em voz alta, pausar ou continuar`;
       case "ru":
-        return `Читать карточки вслух: включить или выключить`;
+        return `Прочитать эту карточку вслух, пауза или продолжить`;
       case "vi":
-        return `Đọc thẻ thành tiếng, bật hoặc tắt`;
+        return `Đọc thẻ này thành tiếng, tạm dừng hoặc tiếp tục`;
       case "zh-Hans":
-        return `朗读卡片，开或关`;
+        return `朗读此卡片、暂停或继续`;
       case "zh-Hant":
-        return `朗讀卡片，開或關`;
+        return `朗讀此卡片、暫停或繼續`;
       case "en-XA":
-        return `[Ŕéáð çáŕðš áļöûð, öñ öŕ öƒƒ ~~~~~~~~~]`;
+        return `[Ŕéáð ţĥîš çáŕð áļöûð, þáûšé öŕ çáŕŕý öñ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Read cards aloud, on or off‬`;
+        return `‮Read this card aloud, pause or carry on‬`;
     }
-    return `Read cards aloud, on or off`;
+    return `Read this card aloud, pause or carry on`;
   }
   function commandReaderToggleWords() {
     switch (currentLanguage()) {
@@ -185807,6 +185807,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Builds in place: no working copy and no pull request.`;
   }
+  function settingsReadAloudAuto() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل البطاقات تلقائيًا`;
+      case "de":
+        return `Karten automatisch abspielen`;
+      case "es":
+        return `Reproducir las tarjetas automáticamente`;
+      case "fr":
+        return `Lire les cartes automatiquement`;
+      case "ja":
+        return `カードを自動で再生`;
+      case "ko":
+        return `카드 자동 재생`;
+      case "pl":
+        return `Odtwarzaj karty automatycznie`;
+      case "pt-BR":
+        return `Reproduzir cartões automaticamente`;
+      case "ru":
+        return `Читать карточки автоматически`;
+      case "vi":
+        return `Tự động phát các thẻ`;
+      case "zh-Hans":
+        return `自动播放卡片`;
+      case "zh-Hant":
+        return `自動播放卡片`;
+      case "en-XA":
+        return `[Þļáý çáŕðš áûţöɱáţîçáļļý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Play cards automatically‬`;
+    }
+    return `Play cards automatically`;
+  }
+  function settingsReadAloudAutoDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقرأ البطاقة في المقدمة بصوت على هذا الكمبيوتر، ثم كل بطاقة تأتي إلى المقدمة. عند الإيقاف، لا تُقرأ البطاقة إلا عند الضغط على زر التشغيل فيها. لا شيء يغادر جهازك.`;
+      case "de":
+        return `Liest die vorderste Karte mit einer Stimme dieses Computers vor, danach jede Karte, die nach vorn kommt. Ausgeschaltet wird eine Karte nur vorgelesen, wenn du ihre Wiedergabetaste drückst. Nichts verlässt deinen Computer.`;
+      case "es":
+        return `Lee la tarjeta del frente con una voz de este ordenador y luego cada tarjeta que pase al frente. Si está desactivado, una tarjeta solo se lee al pulsar su botón de reproducir. Nada sale de tu ordenador.`;
+      case "fr":
+        return `Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Désactivée, une carte n’est lue que si vous appuyez sur son bouton de lecture. Rien ne quitte votre ordinateur.`;
+      case "ja":
+        return `手前のカードを、このコンピューターの音声で読み上げ、続けて手前に来たカードを順に読み上げます。オフのときは、カードの再生ボタンを押したときだけ読み上げます。内容がコンピューターの外に出ることはありません。`;
+      case "ko":
+        return `맨 앞의 카드를 이 컴퓨터의 음성으로 읽고, 이후 맨 앞에 오는 카드를 차례로 읽습니다. 끄면 카드의 재생 버튼을 눌렀을 때만 읽습니다. 어떤 내용도 컴퓨터 밖으로 나가지 않습니다.`;
+      case "pl":
+        return `Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafi na wierzch. Gdy wyłączone, karta jest czytana tylko po naciśnięciu jej przycisku odtwarzania. Nic nie opuszcza Twojego komputera.`;
+      case "pt-BR":
+        return `Lê o cartão da frente com uma voz deste computador e depois cada cartão que vier para a frente. Desativado, um cartão só é lido quando você aperta o botão de reproduzir dele. Nada sai do seu computador.`;
+      case "ru":
+        return `Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит на первый план. Если выключено, карточка читается, только когда вы нажмёте её кнопку воспроизведения. Ничто не покидает ваш компьютер.`;
+      case "vi":
+        return `Đọc thẻ ở phía trước bằng một giọng nói trên máy tính này, rồi đến từng thẻ lên phía trước. Khi tắt, thẻ chỉ được đọc khi bạn nhấn nút phát của thẻ. Không có gì rời khỏi máy tính của bạn.`;
+      case "zh-Hans":
+        return `用这台电脑上的语音朗读最前面的卡片，之后每张来到最前面的卡片也会朗读。关闭时，只有按下卡片上的播放按钮才会朗读。任何内容都不会离开你的电脑。`;
+      case "zh-Hant":
+        return `用這台電腦上的語音朗讀最前面的卡片，之後每張來到最前面的卡片也會朗讀。關閉時，只有按下卡片上的播放按鈕才會朗讀。任何內容都不會離開你的電腦。`;
+      case "en-XA":
+        return `[Ŕéáðš ţĥé çáŕð áţ ţĥé ƒŕöñţ ŵîţĥ á ṽöîçé öñ ţĥîš çöɱþûţéŕ, ţĥéñ éáçĥ çáŕð ţĥáţ çöɱéš ţö ţĥé ƒŕöñţ. Öƒƒ, á çáŕð îš ŕéáð öñļý ŵĥéñ ýöû þŕéšš îţš þļáý ƀûţţöñ. Ñöţĥîñĝ ļéáṽéš ýöûŕ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reads the card at the front with a voice on this computer, then each card that comes to the front. Off, a card is read only when you press its play button. Nothing leaves your computer.‬`;
+    }
+    return `Reads the card at the front with a voice on this computer, then each card that comes to the front. Off, a card is read only when you press its play button. Nothing leaves your computer.`;
+  }
+  function settingsReadAloudHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة بصوت عالٍ`;
+      case "de":
+        return `Vorlesen`;
+      case "es":
+        return `Lectura en voz alta`;
+      case "fr":
+        return `Lecture à voix haute`;
+      case "ja":
+        return `読み上げ`;
+      case "ko":
+        return `소리 내어 읽기`;
+      case "pl":
+        return `Czytanie na głos`;
+      case "pt-BR":
+        return `Leitura em voz alta`;
+      case "ru":
+        return `Чтение вслух`;
+      case "vi":
+        return `Đọc thành tiếng`;
+      case "zh-Hans":
+        return `朗读`;
+      case "zh-Hant":
+        return `朗讀`;
+      case "en-XA":
+        return `[Ŕéáð áļöûð ~~~~]`;
+      case "ar-XB":
+        return `‮Read aloud‬`;
+    }
+    return `Read aloud`;
+  }
   function settingsReaderApprove() {
     switch (currentLanguage()) {
       case "ar":
@@ -194572,72 +194671,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.‬`;
     }
     return `Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.`;
-  }
-  function settingsSoundReadAloud() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `قراءة البطاقات بصوت عالٍ`;
-      case "de":
-        return `Karten vorlesen`;
-      case "es":
-        return `Leer tarjetas en voz alta`;
-      case "fr":
-        return `Lire les cartes à voix haute`;
-      case "ja":
-        return `カードを読み上げる`;
-      case "ko":
-        return `카드 소리 내어 읽기`;
-      case "pl":
-        return `Czytaj karty na głos`;
-      case "pt-BR":
-        return `Ler cartões em voz alta`;
-      case "ru":
-        return `Читать карточки вслух`;
-      case "vi":
-        return `Đọc thẻ thành tiếng`;
-      case "zh-Hans":
-        return `朗读卡片`;
-      case "zh-Hant":
-        return `朗讀卡片`;
-      case "en-XA":
-        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
-      case "ar-XB":
-        return `‮Read cards aloud‬`;
-    }
-    return `Read cards aloud`;
-  }
-  function settingsSoundReadAloudDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يقرأ البطاقة الأمامية بصوت من هذا الكمبيوتر، ثم كل بطاقة تصبح في الأمام. لا شيء يغادر كمبيوترك.`;
-      case "de":
-        return `Liest die vorderste Karte mit einer Stimme dieses Computers vor, dann jede Karte, die nach vorn kommt. Nichts verlässt deinen Computer.`;
-      case "es":
-        return `Lee la tarjeta del frente con una voz de este ordenador y luego cada tarjeta que pasa al frente. Nada sale de tu ordenador.`;
-      case "fr":
-        return `Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Rien ne quitte votre ordinateur.`;
-      case "ja":
-        return `いちばん手前のカードを、このコンピュータの音声で読み上げ、手前に来たカードを順に読みます。データはコンピュータの外に出ません。`;
-      case "ko":
-        return `맨 앞 카드를 이 컴퓨터의 음성으로 읽고, 앞으로 오는 카드를 차례로 읽습니다. 아무것도 컴퓨터 밖으로 나가지 않습니다.`;
-      case "pl":
-        return `Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafia na wierzch. Nic nie opuszcza Twojego komputera.`;
-      case "pt-BR":
-        return `Lê o cartão da frente com uma voz deste computador e depois cada cartão que vem para a frente. Nada sai do seu computador.`;
-      case "ru":
-        return `Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит вперёд. Ничто не покидает ваш компьютер.`;
-      case "vi":
-        return `Đọc thẻ ở phía trước bằng giọng trên máy này, rồi đọc từng thẻ được đưa lên phía trước. Không có gì rời khỏi máy của bạn.`;
-      case "zh-Hans":
-        return `用这台电脑上的声音朗读最前面的卡片，之后朗读每张来到最前面的卡片。内容不会离开你的电脑。`;
-      case "zh-Hant":
-        return `用這台電腦上的聲音朗讀最前面的卡片，之後朗讀每張來到最前面的卡片。內容不會離開你的電腦。`;
-      case "en-XA":
-        return `[Ŕéáðš ţĥé çáŕð áţ ţĥé ƒŕöñţ ŵîţĥ á ṽöîçé öñ ţĥîš çöɱþûţéŕ, ţĥéñ éáçĥ çáŕð ţĥáţ çöɱéš ţö ţĥé ƒŕöñţ. Ñöţĥîñĝ ļéáṽéš ýöûŕ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Reads the card at the front with a voice on this computer, then each card that comes to the front. Nothing leaves your computer.‬`;
-    }
-    return `Reads the card at the front with a voice on this computer, then each card that comes to the front. Nothing leaves your computer.`;
   }
   function settingsSoundReadSpeed() {
     switch (currentLanguage()) {
@@ -219537,72 +219570,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${speed}×`;
   }
-  function shellReadAloudStart() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `قراءة البطاقات بصوت عالٍ`;
-      case "de":
-        return `Karten vorlesen`;
-      case "es":
-        return `Leer tarjetas en voz alta`;
-      case "fr":
-        return `Lire les cartes à voix haute`;
-      case "ja":
-        return `カードを読み上げる`;
-      case "ko":
-        return `카드 소리 내어 읽기`;
-      case "pl":
-        return `Czytaj karty na głos`;
-      case "pt-BR":
-        return `Ler cartões em voz alta`;
-      case "ru":
-        return `Читать карточки вслух`;
-      case "vi":
-        return `Đọc thẻ thành tiếng`;
-      case "zh-Hans":
-        return `朗读卡片`;
-      case "zh-Hant":
-        return `朗讀卡片`;
-      case "en-XA":
-        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
-      case "ar-XB":
-        return `‮Read cards aloud‬`;
-    }
-    return `Read cards aloud`;
-  }
-  function shellReadAloudStop() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف قراءة البطاقات بصوت عالٍ`;
-      case "de":
-        return `Vorlesen der Karten beenden`;
-      case "es":
-        return `Dejar de leer tarjetas en voz alta`;
-      case "fr":
-        return `Arrêter la lecture des cartes`;
-      case "ja":
-        return `カードの読み上げを止める`;
-      case "ko":
-        return `카드 읽기 멈추기`;
-      case "pl":
-        return `Przestań czytać karty na głos`;
-      case "pt-BR":
-        return `Parar de ler cartões em voz alta`;
-      case "ru":
-        return `Остановить чтение карточек вслух`;
-      case "vi":
-        return `Dừng đọc thẻ thành tiếng`;
-      case "zh-Hans":
-        return `停止朗读卡片`;
-      case "zh-Hant":
-        return `停止朗讀卡片`;
-      case "en-XA":
-        return `[Šţöþ ŕéáðîñĝ çáŕðš áļöûð ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Stop reading cards aloud‬`;
-    }
-    return `Stop reading cards aloud`;
-  }
   function shellReadAloudVoiceNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -228484,6 +228451,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Put every card aside · each waits in Tasks, back when it changes‬`;
     }
     return `Put every card aside · each waits in Tasks, back when it changes`;
+  }
+  function uiCardReadAloud() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة هذه البطاقة بصوت عالٍ`;
+      case "de":
+        return `Diese Karte vorlesen`;
+      case "es":
+        return `Leer esta tarjeta en voz alta`;
+      case "fr":
+        return `Lire cette carte à voix haute`;
+      case "ja":
+        return `このカードを読み上げる`;
+      case "ko":
+        return `이 카드 소리 내어 읽기`;
+      case "pl":
+        return `Przeczytaj tę kartę na głos`;
+      case "pt-BR":
+        return `Ler este cartão em voz alta`;
+      case "ru":
+        return `Прочитать эту карточку вслух`;
+      case "vi":
+        return `Đọc thẻ này thành tiếng`;
+      case "zh-Hans":
+        return `朗读此卡片`;
+      case "zh-Hant":
+        return `朗讀此卡片`;
+      case "en-XA":
+        return `[Ŕéáð ţĥîš çáŕð áļöûð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read this card aloud‬`;
+    }
+    return `Read this card aloud`;
   }
   function uiCardRestore() {
     switch (currentLanguage()) {
@@ -244372,6 +244372,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsWorkingBranchInvalid,
     settingsProjectsWorkspace,
     settingsProjectsWorkspaceDescription,
+    settingsReadAloudAuto,
+    settingsReadAloudAutoDescription,
+    settingsReadAloudHeading,
     settingsReaderApprove,
     settingsReaderApproveSave,
     settingsReaderBack,
@@ -244633,8 +244636,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSoundOwnRemoveNamed,
     settingsSoundPauseWhenAway,
     settingsSoundPauseWhenAwayDescription,
-    settingsSoundReadAloud,
-    settingsSoundReadAloudDescription,
     settingsSoundReadSpeed,
     settingsSoundReadSpeedDescription,
     settingsSoundReadVoice,
@@ -245343,8 +245344,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellReadAloudPause,
     shellReadAloudSpeed,
     shellReadAloudSpeedValue,
-    shellReadAloudStart,
-    shellReadAloudStop,
     shellReadAloudVoiceNamed,
     shellReadAloudVoices,
     shellReducedMotionChangeLinux,
@@ -245600,6 +245599,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardPreviousQuestion,
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
+    uiCardReadAloud,
     uiCardRestore,
     uiCardStackMarkShownRead,
     uiCardStackNew,
@@ -250850,6 +250850,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsWorkingBranchInvalid": [],
     "settingsProjectsWorkspace": [],
     "settingsProjectsWorkspaceDescription": [],
+    "settingsReadAloudAuto": [],
+    "settingsReadAloudAutoDescription": [],
+    "settingsReadAloudHeading": [],
     "settingsReaderApprove": [],
     "settingsReaderApproveSave": [],
     "settingsReaderBack": [],
@@ -251111,8 +251114,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSoundOwnRemoveNamed": ["name"],
     "settingsSoundPauseWhenAway": [],
     "settingsSoundPauseWhenAwayDescription": [],
-    "settingsSoundReadAloud": [],
-    "settingsSoundReadAloudDescription": [],
     "settingsSoundReadSpeed": [],
     "settingsSoundReadSpeedDescription": [],
     "settingsSoundReadVoice": [],
@@ -251821,8 +251822,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellReadAloudPause": [],
     "shellReadAloudSpeed": [],
     "shellReadAloudSpeedValue": ["speed"],
-    "shellReadAloudStart": [],
-    "shellReadAloudStop": [],
     "shellReadAloudVoiceNamed": ["name"],
     "shellReadAloudVoices": [],
     "shellReducedMotionChangeLinux": [],
@@ -252078,6 +252077,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardPreviousQuestion": [],
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
+    "uiCardReadAloud": [],
     "uiCardRestore": [],
     "uiCardStackMarkShownRead": [],
     "uiCardStackNew": ["count"],

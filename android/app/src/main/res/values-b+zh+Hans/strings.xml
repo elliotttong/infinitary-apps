@@ -1515,7 +1515,7 @@
     <string name="commandReaderPreviousWords">朗读, 出声, 上一句, 返回, 重读</string>
     <string name="commandReaderSlower">朗读更慢</string>
     <string name="commandReaderSlowerWords">朗读, 速度, 更慢</string>
-    <string name="commandReaderToggle">朗读卡片，开或关</string>
+    <string name="commandReaderToggle">朗读此卡片、暂停或继续</string>
     <string name="commandReaderToggleWords">朗读, 出声, 说话, 声音, 听, 旁白</string>
     <string name="commandReaderVoice">选择朗读声音</string>
     <string name="commandReaderVoiceWords">声音, 朗读, 出声, 选择, 更改</string>
@@ -6744,6 +6744,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">输入分支名称，例如 staging，或留空。</string>
     <string name="settingsProjectsWorkspace">工作区</string>
     <string name="settingsProjectsWorkspaceDescription">就地构建：没有工作副本，也没有拉取请求。</string>
+    <string name="settingsReadAloudAuto">自动播放卡片</string>
+    <string name="settingsReadAloudAutoDescription">用这台电脑上的语音朗读最前面的卡片，之后每张来到最前面的卡片也会朗读。关闭时，只有按下卡片上的播放按钮才会朗读。任何内容都不会离开你的电脑。</string>
+    <string name="settingsReadAloudHeading">朗读</string>
     <string name="settingsReaderApprove">Infinitary 将每五分钟运行一次此命令：</string>
     <string name="settingsReaderApproveSave">运行并保存</string>
     <string name="settingsReaderBack">返回</string>
@@ -7007,8 +7010,6 @@
     <string name="settingsSoundOwnRemoveNamed">移除 %1$s</string>
     <string name="settingsSoundPauseWhenAway">离开时暂停</string>
     <string name="settingsSoundPauseWhenAwayDescription">屏幕关闭或锁定时暂停，以免音乐让你的电脑无法睡眠；你回来后继续播放。</string>
-    <string name="settingsSoundReadAloud">朗读卡片</string>
-    <string name="settingsSoundReadAloudDescription">用这台电脑上的声音朗读最前面的卡片，之后朗读每张来到最前面的卡片。内容不会离开你的电脑。</string>
     <string name="settingsSoundReadSpeed">朗读速度</string>
     <string name="settingsSoundReadSpeedDescription">卡片朗读的快慢，从 0.75× 到 2×。</string>
     <string name="settingsSoundReadVoice">朗读声音</string>
@@ -7747,8 +7748,6 @@
     <string name="shellReadAloudPause">暂停朗读</string>
     <string name="shellReadAloudSpeed">朗读速度</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">朗读卡片</string>
-    <string name="shellReadAloudStop">停止朗读卡片</string>
     <string name="shellReadAloudVoiceNamed">声音：%1$s</string>
     <string name="shellReadAloudVoices">这台电脑上的声音</string>
     <string name="shellReducedMotionChangeLinux">要更改，请在桌面的辅助功能设置中重新开启动画。</string>
@@ -8012,6 +8011,7 @@
     <string name="uiCardPreviousQuestion">上一个问题</string>
     <string name="uiCardPutEveryCardAside">把所有卡片放到一边</string>
     <string name="uiCardPutEveryCardAsideRest">把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来</string>
+    <string name="uiCardReadAloud">朗读此卡片</string>
     <string name="uiCardRestore">还原卡片</string>
     <string name="uiCardStackMarkShownRead">将此卡片标为已读</string>
     <plurals name="uiCardStackNew">

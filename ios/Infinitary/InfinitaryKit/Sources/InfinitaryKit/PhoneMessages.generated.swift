@@ -6278,6 +6278,9 @@ public enum PhoneMessages {
     public static func `settingsProjectsWorkingBranchInvalid`() -> String { PhoneWords.format("settingsProjectsWorkingBranchInvalid", []) }
     public static func `settingsProjectsWorkspace`() -> String { PhoneWords.format("settingsProjectsWorkspace", []) }
     public static func `settingsProjectsWorkspaceDescription`() -> String { PhoneWords.format("settingsProjectsWorkspaceDescription", []) }
+    public static func `settingsReadAloudAuto`() -> String { PhoneWords.format("settingsReadAloudAuto", []) }
+    public static func `settingsReadAloudAutoDescription`() -> String { PhoneWords.format("settingsReadAloudAutoDescription", []) }
+    public static func `settingsReadAloudHeading`() -> String { PhoneWords.format("settingsReadAloudHeading", []) }
     public static func `settingsReaderApprove`() -> String { PhoneWords.format("settingsReaderApprove", []) }
     public static func `settingsReaderApproveSave`() -> String { PhoneWords.format("settingsReaderApproveSave", []) }
     public static func `settingsReaderBack`() -> String { PhoneWords.format("settingsReaderBack", []) }
@@ -6539,8 +6542,6 @@ public enum PhoneMessages {
     public static func `settingsSoundOwnRemoveNamed`(`name`: String) -> String { PhoneWords.format("settingsSoundOwnRemoveNamed", [`name`]) }
     public static func `settingsSoundPauseWhenAway`() -> String { PhoneWords.format("settingsSoundPauseWhenAway", []) }
     public static func `settingsSoundPauseWhenAwayDescription`() -> String { PhoneWords.format("settingsSoundPauseWhenAwayDescription", []) }
-    public static func `settingsSoundReadAloud`() -> String { PhoneWords.format("settingsSoundReadAloud", []) }
-    public static func `settingsSoundReadAloudDescription`() -> String { PhoneWords.format("settingsSoundReadAloudDescription", []) }
     public static func `settingsSoundReadSpeed`() -> String { PhoneWords.format("settingsSoundReadSpeed", []) }
     public static func `settingsSoundReadSpeedDescription`() -> String { PhoneWords.format("settingsSoundReadSpeedDescription", []) }
     public static func `settingsSoundReadVoice`() -> String { PhoneWords.format("settingsSoundReadVoice", []) }
@@ -7249,8 +7250,6 @@ public enum PhoneMessages {
     public static func `shellReadAloudPause`() -> String { PhoneWords.format("shellReadAloudPause", []) }
     public static func `shellReadAloudSpeed`() -> String { PhoneWords.format("shellReadAloudSpeed", []) }
     public static func `shellReadAloudSpeedValue`(`speed`: String) -> String { PhoneWords.format("shellReadAloudSpeedValue", [`speed`]) }
-    public static func `shellReadAloudStart`() -> String { PhoneWords.format("shellReadAloudStart", []) }
-    public static func `shellReadAloudStop`() -> String { PhoneWords.format("shellReadAloudStop", []) }
     public static func `shellReadAloudVoiceNamed`(`name`: String) -> String { PhoneWords.format("shellReadAloudVoiceNamed", [`name`]) }
     public static func `shellReadAloudVoices`() -> String { PhoneWords.format("shellReadAloudVoices", []) }
     public static func `shellReducedMotionChangeLinux`() -> String { PhoneWords.format("shellReducedMotionChangeLinux", []) }
@@ -7506,6 +7505,7 @@ public enum PhoneMessages {
     public static func `uiCardPreviousQuestion`() -> String { PhoneWords.format("uiCardPreviousQuestion", []) }
     public static func `uiCardPutEveryCardAside`() -> String { PhoneWords.format("uiCardPutEveryCardAside", []) }
     public static func `uiCardPutEveryCardAsideRest`() -> String { PhoneWords.format("uiCardPutEveryCardAsideRest", []) }
+    public static func `uiCardReadAloud`() -> String { PhoneWords.format("uiCardReadAloud", []) }
     public static func `uiCardRestore`() -> String { PhoneWords.format("uiCardRestore", []) }
     public static func `uiCardStackMarkShownRead`() -> String { PhoneWords.format("uiCardStackMarkShownRead", []) }
     public static func `uiCardStackNew`(`count`: Int) -> String { PhoneWords.format("uiCardStackNew", [`count`]) }
@@ -14086,6 +14086,9 @@ extension PhoneWords {
         "settingsProjectsWorkingBranchInvalid": [],
         "settingsProjectsWorkspace": [],
         "settingsProjectsWorkspaceDescription": [],
+        "settingsReadAloudAuto": [],
+        "settingsReadAloudAutoDescription": [],
+        "settingsReadAloudHeading": [],
         "settingsReaderApprove": [],
         "settingsReaderApproveSave": [],
         "settingsReaderBack": [],
@@ -14347,8 +14350,6 @@ extension PhoneWords {
         "settingsSoundOwnRemoveNamed": ["name"],
         "settingsSoundPauseWhenAway": [],
         "settingsSoundPauseWhenAwayDescription": [],
-        "settingsSoundReadAloud": [],
-        "settingsSoundReadAloudDescription": [],
         "settingsSoundReadSpeed": [],
         "settingsSoundReadSpeedDescription": [],
         "settingsSoundReadVoice": [],
@@ -15057,8 +15058,6 @@ extension PhoneWords {
         "shellReadAloudPause": [],
         "shellReadAloudSpeed": [],
         "shellReadAloudSpeedValue": ["speed"],
-        "shellReadAloudStart": [],
-        "shellReadAloudStop": [],
         "shellReadAloudVoiceNamed": ["name"],
         "shellReadAloudVoices": [],
         "shellReducedMotionChangeLinux": [],
@@ -15314,6 +15313,7 @@ extension PhoneWords {
         "uiCardPreviousQuestion": [],
         "uiCardPutEveryCardAside": [],
         "uiCardPutEveryCardAsideRest": [],
+        "uiCardReadAloud": [],
         "uiCardRestore": [],
         "uiCardStackMarkShownRead": [],
         "uiCardStackNew": ["count"],

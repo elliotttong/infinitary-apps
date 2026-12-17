@@ -6272,6 +6272,9 @@ settingsProjectsWorkingBranchEmpty
 settingsProjectsWorkingBranchInvalid		
 settingsProjectsWorkspace		
 settingsProjectsWorkspaceDescription		
+settingsReadAloudAuto		
+settingsReadAloudAutoDescription		
+settingsReadAloudHeading		
 settingsReaderApprove		
 settingsReaderApproveSave		
 settingsReaderBack		
@@ -6533,8 +6536,6 @@ settingsSoundOwnRemove
 settingsSoundOwnRemoveNamed	name	
 settingsSoundPauseWhenAway		
 settingsSoundPauseWhenAwayDescription		
-settingsSoundReadAloud		
-settingsSoundReadAloudDescription		
 settingsSoundReadSpeed		
 settingsSoundReadSpeedDescription		
 settingsSoundReadVoice		
@@ -7243,8 +7244,6 @@ shellReadAloudNoVoice
 shellReadAloudPause		
 shellReadAloudSpeed		
 shellReadAloudSpeedValue	speed	
-shellReadAloudStart		
-shellReadAloudStop		
 shellReadAloudVoiceNamed	name	
 shellReadAloudVoices		
 shellReducedMotionChangeLinux		
@@ -7500,6 +7499,7 @@ uiCardNextQuestion
 uiCardPreviousQuestion		
 uiCardPutEveryCardAside		
 uiCardPutEveryCardAsideRest		
+uiCardReadAloud		
 uiCardRestore		
 uiCardStackMarkShownRead		
 uiCardStackNew	count	count

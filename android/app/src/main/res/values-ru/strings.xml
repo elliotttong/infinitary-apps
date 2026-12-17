@@ -1716,7 +1716,7 @@
     <string name="commandReaderPreviousWords">читать, вслух, предыдущее, назад, снова</string>
     <string name="commandReaderSlower">Читать медленнее</string>
     <string name="commandReaderSlowerWords">читать, вслух, скорость, медленнее</string>
-    <string name="commandReaderToggle">Читать карточки вслух: включить или выключить</string>
+    <string name="commandReaderToggle">Прочитать эту карточку вслух, пауза или продолжить</string>
     <string name="commandReaderToggleWords">читать, вслух, говорить, голос, слушать, озвучить</string>
     <string name="commandReaderVoice">Выбрать голос чтения</string>
     <string name="commandReaderVoiceWords">голос, читать, вслух, выбрать, сменить</string>
@@ -7446,6 +7446,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">Введите имя ветки, например staging, или оставьте поле пустым.</string>
     <string name="settingsProjectsWorkspace">Рабочее пространство</string>
     <string name="settingsProjectsWorkspaceDescription">Собирается прямо в папке: без рабочей копии и без пул-реквеста.</string>
+    <string name="settingsReadAloudAuto">Читать карточки автоматически</string>
+    <string name="settingsReadAloudAutoDescription">Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит на первый план. Если выключено, карточка читается, только когда вы нажмёте её кнопку воспроизведения. Ничто не покидает ваш компьютер.</string>
+    <string name="settingsReadAloudHeading">Чтение вслух</string>
     <string name="settingsReaderApprove">Infinitary будет выполнять эту команду каждые пять минут:</string>
     <string name="settingsReaderApproveSave">Выполнить и сохранить</string>
     <string name="settingsReaderBack">Назад</string>
@@ -7712,8 +7715,6 @@
     <string name="settingsSoundOwnRemoveNamed">Удалить стиль %1$s</string>
     <string name="settingsSoundPauseWhenAway">Пауза, когда вас нет рядом</string>
     <string name="settingsSoundPauseWhenAwayDescription">Музыка встаёт на паузу, пока экран выключен или заблокирован, чтобы не мешать компьютеру уйти в сон, и снова играет, когда вы вернётесь.</string>
-    <string name="settingsSoundReadAloud">Читать карточки вслух</string>
-    <string name="settingsSoundReadAloudDescription">Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит вперёд. Ничто не покидает ваш компьютер.</string>
     <string name="settingsSoundReadSpeed">Скорость чтения</string>
     <string name="settingsSoundReadSpeedDescription">Как быстро читается карточка, от 0,75× до 2×.</string>
     <string name="settingsSoundReadVoice">Голос чтения</string>
@@ -8497,8 +8498,6 @@
     <string name="shellReadAloudPause">Поставить чтение на паузу</string>
     <string name="shellReadAloudSpeed">Скорость чтения</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">Читать карточки вслух</string>
-    <string name="shellReadAloudStop">Остановить чтение карточек вслух</string>
     <string name="shellReadAloudVoiceNamed">Голос: %1$s</string>
     <string name="shellReadAloudVoices">Голоса этого компьютера</string>
     <string name="shellReducedMotionChangeLinux">Чтобы изменить это, снова включите анимацию в настройках специальных возможностей вашей среды рабочего стола.</string>
@@ -8774,6 +8773,7 @@
     <string name="uiCardPreviousQuestion">Предыдущий вопрос</string>
     <string name="uiCardPutEveryCardAside">Убрать все карточки в сторону</string>
     <string name="uiCardPutEveryCardAsideRest">Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится</string>
+    <string name="uiCardReadAloud">Прочитать эту карточку вслух</string>
     <string name="uiCardRestore">Восстановить размер карточки</string>
     <string name="uiCardStackMarkShownRead">Отметить эту карточку как прочитанную</string>
     <plurals name="uiCardStackNew">

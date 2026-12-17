@@ -1515,7 +1515,7 @@
     <string name="commandReaderPreviousWords">đọc, thành tiếng, trước, lùi, lại</string>
     <string name="commandReaderSlower">Đọc chậm hơn</string>
     <string name="commandReaderSlowerWords">đọc, thành tiếng, tốc độ, chậm</string>
-    <string name="commandReaderToggle">Đọc thẻ thành tiếng, bật hoặc tắt</string>
+    <string name="commandReaderToggle">Đọc thẻ này thành tiếng, tạm dừng hoặc tiếp tục</string>
     <string name="commandReaderToggleWords">đọc, thành tiếng, nói, giọng, nghe, thuyết minh</string>
     <string name="commandReaderVoice">Chọn giọng đọc</string>
     <string name="commandReaderVoiceWords">giọng, đọc, thành tiếng, chọn, đổi</string>
@@ -6744,6 +6744,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">Nhập tên một nhánh, chẳng hạn staging, hoặc để trống.</string>
     <string name="settingsProjectsWorkspace">Không gian làm việc</string>
     <string name="settingsProjectsWorkspaceDescription">Xây dựng tại chỗ: không có bản sao làm việc và không có pull request.</string>
+    <string name="settingsReadAloudAuto">Tự động phát các thẻ</string>
+    <string name="settingsReadAloudAutoDescription">Đọc thẻ ở phía trước bằng một giọng nói trên máy tính này, rồi đến từng thẻ lên phía trước. Khi tắt, thẻ chỉ được đọc khi bạn nhấn nút phát của thẻ. Không có gì rời khỏi máy tính của bạn.</string>
+    <string name="settingsReadAloudHeading">Đọc thành tiếng</string>
     <string name="settingsReaderApprove">Infinitary sẽ chạy lệnh này mỗi năm phút:</string>
     <string name="settingsReaderApproveSave">Chạy và lưu</string>
     <string name="settingsReaderBack">Quay lại</string>
@@ -7007,8 +7010,6 @@
     <string name="settingsSoundOwnRemoveNamed">Gỡ bỏ %1$s</string>
     <string name="settingsSoundPauseWhenAway">Tạm dừng khi bạn vắng mặt</string>
     <string name="settingsSoundPauseWhenAwayDescription">Tạm dừng khi màn hình tắt hoặc khóa để nhạc không giữ máy tính thức, và phát lại khi bạn quay lại.</string>
-    <string name="settingsSoundReadAloud">Đọc thẻ thành tiếng</string>
-    <string name="settingsSoundReadAloudDescription">Đọc thẻ ở phía trước bằng giọng trên máy này, rồi đọc từng thẻ được đưa lên phía trước. Không có gì rời khỏi máy của bạn.</string>
     <string name="settingsSoundReadSpeed">Tốc độ đọc</string>
     <string name="settingsSoundReadSpeedDescription">Tốc độ đọc một thẻ, từ 0,75× đến 2×.</string>
     <string name="settingsSoundReadVoice">Giọng đọc</string>
@@ -7747,8 +7748,6 @@
     <string name="shellReadAloudPause">Tạm dừng đọc</string>
     <string name="shellReadAloudSpeed">Tốc độ đọc</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">Đọc thẻ thành tiếng</string>
-    <string name="shellReadAloudStop">Dừng đọc thẻ thành tiếng</string>
     <string name="shellReadAloudVoiceNamed">Giọng: %1$s</string>
     <string name="shellReadAloudVoices">Giọng đọc trên máy này</string>
     <string name="shellReducedMotionChangeLinux">Để thay đổi, hãy bật lại hiệu ứng chuyển động trong cài đặt trợ năng của máy tính.</string>
@@ -8012,6 +8011,7 @@
     <string name="uiCardPreviousQuestion">Câu hỏi trước</string>
     <string name="uiCardPutEveryCardAside">Gác tất cả thẻ sang một bên</string>
     <string name="uiCardPutEveryCardAsideRest">Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi</string>
+    <string name="uiCardReadAloud">Đọc thẻ này thành tiếng</string>
     <string name="uiCardRestore">Khôi phục kích thước thẻ</string>
     <string name="uiCardStackMarkShownRead">Đánh dấu thẻ này là đã đọc</string>
     <plurals name="uiCardStackNew">

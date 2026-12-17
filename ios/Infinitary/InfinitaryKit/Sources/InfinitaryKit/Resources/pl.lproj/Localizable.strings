@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "czytaj, na głos, poprzednie, wstecz, jeszcze raz";
 "commandReaderSlower" = "Czytaj wolniej";
 "commandReaderSlowerWords" = "czytaj, na głos, tempo, wolniej, spokojniej";
-"commandReaderToggle" = "Włącz lub wyłącz czytanie kart na głos";
+"commandReaderToggle" = "Przeczytaj tę kartę na głos, wstrzymaj lub wznów";
 "commandReaderToggleWords" = "czytaj, na głos, mów, głos, słuchaj, lektor, mowa";
 "commandReaderVoice" = "Wybierz głos czytania";
 "commandReaderVoiceWords" = "głos, czytaj, na głos, mowa, wybierz, zmień";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "Wpisz nazwę gałęzi, na przykład staging, albo zostaw pole puste.";
 "settingsProjectsWorkspace" = "Przestrzeń robocza";
 "settingsProjectsWorkspaceDescription" = "Buduje bezpośrednio w folderze: bez kopii roboczej i bez pull requesta.";
+"settingsReadAloudAuto" = "Odtwarzaj karty automatycznie";
+"settingsReadAloudAutoDescription" = "Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafi na wierzch. Gdy wyłączone, karta jest czytana tylko po naciśnięciu jej przycisku odtwarzania. Nic nie opuszcza Twojego komputera.";
+"settingsReadAloudHeading" = "Czytanie na głos";
 "settingsReaderApprove" = "Infinitary będzie uruchamiać to polecenie co pięć minut:";
 "settingsReaderApproveSave" = "Uruchom i zapisz";
 "settingsReaderBack" = "Wstecz";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "Usuń styl %1$@";
 "settingsSoundPauseWhenAway" = "Pauzuj, gdy cię nie ma";
 "settingsSoundPauseWhenAwayDescription" = "Pauzuje muzykę, gdy ekran jest wyłączony lub zablokowany, aby nie utrzymywała komputera w stanie czuwania, i wznawia ją, gdy wrócisz.";
-"settingsSoundReadAloud" = "Czytaj karty na głos";
-"settingsSoundReadAloudDescription" = "Czyta kartę na wierzchu głosem z tego komputera, a potem każdą kartę, która trafia na wierzch. Nic nie opuszcza Twojego komputera.";
 "settingsSoundReadSpeed" = "Tempo czytania";
 "settingsSoundReadSpeedDescription" = "Jak szybko czytana jest karta, od 0,75× do 2×.";
 "settingsSoundReadVoice" = "Głos czytania";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "Wstrzymaj czytanie";
 "shellReadAloudSpeed" = "Tempo czytania";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "Czytaj karty na głos";
-"shellReadAloudStop" = "Przestań czytać karty na głos";
 "shellReadAloudVoiceNamed" = "Głos: %1$@";
 "shellReadAloudVoices" = "Głosy na tym komputerze";
 "shellReducedMotionChangeLinux" = "Aby to zmienić, włącz ponownie animacje w ustawieniach dostępności swojego pulpitu.";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "Poprzednie pytanie";
 "uiCardPutEveryCardAside" = "Odłóż wszystkie karty na bok";
 "uiCardPutEveryCardAsideRest" = "Odłóż wszystkie karty na bok · każda czeka w Zadaniach i wróci, gdy się zmieni";
+"uiCardReadAloud" = "Przeczytaj tę kartę na głos";
 "uiCardRestore" = "Przywróć rozmiar karty";
 "uiCardStackMarkShownRead" = "Oznacz tę kartę jako przeczytaną";
 "uiCardStackNext" = "Następna karta";

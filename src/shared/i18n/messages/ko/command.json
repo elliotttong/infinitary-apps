@@ -206,7 +206,7 @@
   "commandReaderPreviousWords": "읽기, 이전, 뒤로, 다시",
   "commandReaderSlower": "더 느리게 읽기",
   "commandReaderSlowerWords": "읽기, 속도, 느리게",
-  "commandReaderToggle": "카드 소리 내어 읽기 켜기 또는 끄기",
+  "commandReaderToggle": "이 카드 소리 내어 읽기, 일시정지 또는 계속",
   "commandReaderToggleWords": "읽기, 소리, 음성, 듣기, 낭독",
   "commandReaderVoice": "읽기 음성 고르기",
   "commandReaderVoiceWords": "음성, 읽기, 소리, 고르기, 변경",

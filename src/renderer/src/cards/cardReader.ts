@@ -148,6 +148,8 @@ let beganReadable = false;
 let rereading = false;
 let litPart: Part | null = null;
 let voicesSettled = false;
+/** The card at the front is being read because its play button was pressed, with the automatic switch off; the reading ends with the card. */
+let manual = false;
 
 function refreshVoices(): void {
   const voices = localVoices().map((voice) => ({
@@ -269,6 +271,10 @@ function speak(at: number): void {
 
 /** The card is read to its end: the reader stays on and waits for the next card. */
 function finish(): void {
+  if (manual) {
+    stop();
+    return;
+  }
   generation += 1;
   clearLit();
   useReader.setState({ phase: "waiting", index: 0 });
@@ -284,6 +290,7 @@ function pause(reason: "other-sound" | null): void {
 
 /** Stops reading at once and forgets the card, as the switch going off does. */
 function stop(): void {
+  manual = false;
   generation += 1;
   synth()?.cancel();
   clearLit();
@@ -385,7 +392,7 @@ async function reread(entry: HTMLElement, id: string, swapped: FramePart[]): Pro
 }
 
 /** Starts the reading of the entry the stage shows, from its first sentence. */
-async function begin(entry: HTMLElement, id: string): Promise<void> {
+async function begin(entry: HTMLElement, id: string, pressed = false): Promise<void> {
   const mine = ++generation;
   synth()?.cancel();
   clearLit();
@@ -421,7 +428,8 @@ async function begin(entry: HTMLElement, id: string): Promise<void> {
   }
   useReader.setState({ count: units.length });
   // Nobody is here, or a voice or clip has the sound, now that the wait is over: hold the card, never speak into it.
-  if (usePresence.getState().away) {
+  // A press of the card's play button is someone being here, whatever the system last said.
+  if (!pressed && usePresence.getState().away) {
     entryId = null;
     entryNode = null;
     return;
@@ -447,6 +455,10 @@ function otherSound(): boolean {
 
 /** The card is gone from the main screen: stop, and read whatever comes to the front from its start. */
 function leave(): void {
+  if (manual) {
+    stop();
+    return;
+  }
   generation += 1;
   synth()?.cancel();
   clearLit();
@@ -461,8 +473,12 @@ function leave(): void {
 function follow(): void {
   const { readAloud } = useShellStore.getState();
   if (!readAloud) {
-    if (useReader.getState().phase !== "idle") stop();
-    return;
+    // A card played by its own button is read while it stays at the front; anything else ends it.
+    const front = shownStageEntry()?.getAttribute("data-stage-entry-id") ?? null;
+    if (!manual || front === null || front !== entryId) {
+      if (useReader.getState().phase !== "idle") stop();
+      return;
+    }
   }
   if (useReader.getState().phase === "idle") {
     useReader.setState({ phase: "waiting" });
@@ -497,6 +513,23 @@ function follow(): void {
     pausedFor = null;
     speak(index);
   }
+}
+
+/**
+ * The play button of the card at the front: starts it from its first
+ * sentence, whether or not the automatic switch is on; while it reads, pauses;
+ * while paused, carries on. False when nothing can be read or this computer has no voice.
+ */
+export function playShownCard(): boolean {
+  const { phase } = useReader.getState();
+  if (phase === "reading" || phase === "paused") return toggleReaderPause();
+  const entry = shownStageEntry();
+  const id = entry?.getAttribute("data-stage-entry-id") ?? null;
+  if (!entry || !id || !synth() || !chosenVoice()) return false;
+  if (!useShellStore.getState().readAloud) manual = true;
+  refreshVoices();
+  void begin(entry, id, true);
+  return true;
 }
 
 /** Pause, or carry on from the sentence it stopped at. */

@@ -19,16 +19,17 @@ import { MAC_ONLY_TAG } from "./tags";
 import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * Reading a card aloud from the top bar (docs/read-aloud.md; the captain's
- * "great, lets get this built" on the native card reader spec). The voice is a
- * stand-in speech service that records each sentence and ends it when the
- * journey says, so the journey reads what the person reaches: the button, its
- * pill, the Settings rows and the sentences handed to the voice, never how
- * the speech sounds.
+ * Reading a card aloud (docs/read-aloud.md; the captain's "each card needs a
+ * play button. we want the option to play cards automatically, but this
+ * should be off by default ... we need ability to pause once its playing ...
+ * and we need settings"). The voice is a stand-in speech service that records
+ * each sentence and ends it when the journey says, so the journey reads what
+ * the person reaches: the card's play button, its pill, the Settings rows and
+ * the sentences handed to the voice, never how the speech sounds.
  */
 
-const control = (page: Page) => page.locator("[data-reader-control]");
-const button = (page: Page) => page.locator("[data-reader-control] > button");
+const control = (page: Page) => page.locator("[data-stage-entry='shown'] [data-reader-control]");
+const button = (page: Page) => control(page).locator("> button");
 const music = (page: Page) => page.evaluate(() => document.documentElement.dataset.ambientMusic);
 
 /** Replaces the window's speech service with one local voice that waits for the journey to end each sentence. */
@@ -101,12 +102,14 @@ function savedRead(userDataDir: string) {
   });
 }
 
-test("the top bar button reads the card at the front, keeps the voice and speed, and a Settings switch turns it off", async () => {
+test("a card's play button reads that card with automatic playing off, pauses and resumes it, and keeps the voice and speed", async () => {
   test.setTimeout(90_000);
   let launched = await launchApp({ withMockProvider: true, scenarios: [readAloudCards] });
   const { userDataDir, homeDir } = launched;
   try {
     const { page } = launched;
+    // The top bar no longer carries a reader button; the reader lives on each card.
+    await expect(page.locator("[data-reader-control]")).toHaveCount(0);
     const input = promptInput(page);
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${READ_PROMPT_MARKER}`);
@@ -114,8 +117,9 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await showCard(page, READ_FIRST.title);
     await standInVoice(page);
 
-    // Off until the person turns it on: nothing is read, the button offers to start.
-    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
+    // Automatic playing is off on a fresh install: the card is not read until its button is pressed.
+    await expect(button(page)).toHaveAccessibleName(m.uiCardReadAloud());
+    await new Promise((resolve) => setTimeout(resolve, 1_500));
     expect(await spoken(page)).toEqual([]);
 
     // Pause needs a reading: with nothing read, command search shows it off with its reason.
@@ -131,11 +135,9 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     // The music plays until the reader speaks.
     await page.locator("[data-ambient-control] > button").click();
     await expect.poll(() => music(page)).toBe("playing");
-    // The music's open volume pill covers the reader's button while the pointer stays on it.
-    await page.mouse.move(640, 500);
 
     await button(page).click();
-    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudPause());
     await expect.poll(() => spoken(page)).toEqual([READ_FIRST.title]);
     await expect.poll(() => music(page)).toBe("hushed");
     // The sentence being said is lit in the card, its first word the current one.
@@ -144,9 +146,22 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
         page.evaluate(() => [...(CSS.highlights.get("inf-read-current") ?? [])].map(String)),
       )
       .toEqual([READ_FIRST.title.split(" ")[0]]);
+
+    // The same button pauses, the speech stops and the music carries on; the next press resumes at that sentence.
+    const cancelsBefore = await cancelCount(page);
+    await button(page).click();
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudCarryOn());
+    await expect.poll(() => cancelCount(page)).toBeGreaterThan(cancelsBefore);
+    await expect.poll(() => music(page)).toBe("playing");
+    const heldAt = (await spoken(page)).length;
+    await button(page).click();
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudPause());
+    await expect.poll(async () => (await spoken(page)).length).toBe(heldAt + 1);
+    expect((await spoken(page)).at(-1)).toBe(READ_FIRST.title);
+
     for (const [at, sentence] of READ_FIRST.sentences.entries()) {
       await endSentence(page);
-      await expect.poll(() => spoken(page)).toHaveLength(at + 2);
+      await expect.poll(() => spoken(page)).toHaveLength(heldAt + 2 + at);
       expect((await spoken(page)).at(-1)).toBe(sentence);
     }
 
@@ -160,31 +175,22 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     await pressKey(speed, "ArrowRight");
     await expect
       .poll(() => savedRead(userDataDir))
-      .toMatchObject({
-        on: true,
-        voice: "stand-in-1",
-        speed: DEFAULT_READ_SPEED + 0.25,
-      });
+      .toMatchObject({ voice: "stand-in-1", speed: DEFAULT_READ_SPEED + 0.25 });
 
-    // The next card is read from its title, at the speed just chosen.
+    // The card read to its end stops: the button offers to read it again, and a new card is not read on its own.
+    const rest = (await spoken(page)).length;
     await showCard(page, READ_SECOND.title);
-    await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.title);
-    await endSentence(page);
-    await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.sentences[0]);
-    expect((await spokenRates(page)).at(-1)).toBe(DEFAULT_READ_SPEED + 0.25);
+    await new Promise((resolve) => setTimeout(resolve, 1_500));
+    expect((await spoken(page)).length).toBe(rest);
+    await expect(button(page)).toHaveAccessibleName(m.uiCardReadAloud());
 
-    // Its key turns it off at once: the voice is not asked for another sentence and the marks go.
-    const before = (await spoken(page)).length;
-    const cancelsBefore = await cancelCount(page);
+    // Its key plays the shown card at the speed just chosen, and pauses it.
     await pressWindowKey(launched.app, "r", ["meta", "alt"]);
-    // The key stops speech that is under way, not only the lighting.
-    await expect.poll(() => cancelCount(page)).toBeGreaterThan(cancelsBefore);
-    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStart());
-    await expect.poll(() => page.evaluate(() => CSS.highlights.get("inf-read")?.size ?? 0)).toBe(0);
-    await expect.poll(() => music(page)).toBe("playing");
-    expect((await spoken(page)).length).toBe(before);
+    await expect.poll(async () => (await spoken(page)).at(-1)).toBe(READ_SECOND.title);
+    expect((await spokenRates(page)).at(-1)).toBe(DEFAULT_READ_SPEED + 0.25);
     await pressWindowKey(launched.app, "r", ["meta", "alt"]);
-    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
+    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudCarryOn());
+    await expect.poll(() => page.evaluate(() => CSS.highlights.get("inf-read")?.size ?? 0)).toBe(1);
 
     await launched.close();
     launched = await launchApp({
@@ -195,24 +201,34 @@ test("the top bar button reads the card at the front, keeps the voice and speed,
     });
     const again = launched.page;
     await standInVoice(again);
+    // Settings holds a Read aloud section: automatic playing is still off, and the speed is the one last played.
     await again.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
     await again.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+    await expect(again.getByText(m.settingsReadAloudHeading(), { exact: true })).toBeVisible();
     const row = settingRow(again, "read-aloud").getByRole("switch");
-    await expect(row).toHaveAttribute("aria-checked", "true");
+    await expect(row).toHaveAttribute("aria-checked", "false");
     await expect(settingRow(again, "read-speed").getByRole("slider")).toHaveValue(
       String(DEFAULT_READ_SPEED + 0.25),
     );
     await row.click();
-    await pressKey(
-      again.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }),
-      "Escape",
-    );
-    await expect(button(again)).toHaveAccessibleName(m.shellReadAloudStart());
+    await expect.poll(() => savedRead(userDataDir)).toMatchObject({ on: true });
+    await row.click();
     await expect.poll(() => savedRead(userDataDir)).toMatchObject({ on: false });
   } finally {
     await launched.close();
   }
 });
+
+/** Turns Settings' Play cards automatically switch on, then returns to the card. */
+async function playAutomatically(page: Page) {
+  await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
+  await page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+  await settingRow(page, "read-aloud").getByRole("switch").click();
+  await pressKey(
+    page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }),
+    "Escape",
+  );
+}
 
 /** The system's idle time as the app reads it: untouched for ten minutes, or someone back at the computer. */
 function idleTime(app: ElectronApplication, someoneBack: boolean) {
@@ -261,8 +277,7 @@ test("a card that arrives while nobody is at the computer is not read", {
     await expect.poll(() => music(page)).toBe("away");
     await page.mouse.move(640, 500);
 
-    await button(page).click();
-    await expect(button(page)).toHaveAccessibleName(m.shellReadAloudStop());
+    await playAutomatically(page);
     await showCard(page, READ_SECOND.title);
     await new Promise((resolve) => setTimeout(resolve, 3_000));
     expect(await spoken(page)).toEqual([]);
@@ -270,26 +285,6 @@ test("a card that arrives while nobody is at the computer is not read", {
     // Someone is back: the front card is read.
     await idleTime(app, true);
     await expect.poll(() => spoken(page)).toEqual([READ_SECOND.title]);
-  } finally {
-    await close();
-  }
-});
-
-// The top bar drags the window, and the open pill must not take the strip over.
-test("the open pill leaves the top bar's drag strip to the window", async () => {
-  const { page, close } = await launchApp({ withMockProvider: true });
-  try {
-    await page.mouse.move(12, 100);
-    await button(page).hover();
-    const name = control(page).locator("[data-reader-voice-name]");
-    await expect(control(page).locator("[data-open]")).toHaveCount(1);
-    await atRest(name);
-    const start = await button(page).boundingBox();
-    const pill = await name.boundingBox();
-    if (!start || !pill) throw new Error("The reader pill is not drawn");
-    const centre = { x: start.x + start.width / 2, y: start.y + start.height / 2 };
-    const way = pointsAlong(centre, { x: pill.x + 1, y: centre.y }, 11);
-    expect(await windowDragAt(page, way)).toEqual(way.map(() => false));
   } finally {
     await close();
   }

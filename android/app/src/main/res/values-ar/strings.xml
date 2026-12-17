@@ -1850,7 +1850,7 @@
     <string name="commandReaderPreviousWords">قراءة, بصوت عالٍ, السابق, رجوع, مرة أخرى</string>
     <string name="commandReaderSlower">قراءة أبطأ</string>
     <string name="commandReaderSlowerWords">قراءة, بصوت عالٍ, سرعة, أبطأ</string>
-    <string name="commandReaderToggle">قراءة البطاقات بصوت عالٍ، تشغيل أو إيقاف</string>
+    <string name="commandReaderToggle">قراءة هذه البطاقة بصوت عالٍ، إيقاف مؤقت أو متابعة</string>
     <string name="commandReaderToggleWords">قراءة, بصوت عالٍ, تحدث, صوت, استماع, سرد</string>
     <string name="commandReaderVoice">اختيار صوت القراءة</string>
     <string name="commandReaderVoiceWords">صوت, قراءة, بصوت عالٍ, اختيار, تغيير</string>
@@ -7914,6 +7914,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">أدخل اسم فرع، مثل staging، أو اتركه فارغًا.</string>
     <string name="settingsProjectsWorkspace">مساحة العمل</string>
     <string name="settingsProjectsWorkspaceDescription">يُبنى في مكانه: لا نسخة عمل ولا طلب سحب.</string>
+    <string name="settingsReadAloudAuto">تشغيل البطاقات تلقائيًا</string>
+    <string name="settingsReadAloudAutoDescription">تقرأ البطاقة في المقدمة بصوت على هذا الكمبيوتر، ثم كل بطاقة تأتي إلى المقدمة. عند الإيقاف، لا تُقرأ البطاقة إلا عند الضغط على زر التشغيل فيها. لا شيء يغادر جهازك.</string>
+    <string name="settingsReadAloudHeading">القراءة بصوت عالٍ</string>
     <string name="settingsReaderApprove">سيشغّل Infinitary هذا الأمر كل خمس دقائق:</string>
     <string name="settingsReaderApproveSave">شغّله واحفظ</string>
     <string name="settingsReaderBack">رجوع</string>
@@ -8182,8 +8185,6 @@
     <string name="settingsSoundOwnRemoveNamed">إزالة %1$s</string>
     <string name="settingsSoundPauseWhenAway">إيقاف مؤقت عند ابتعادك</string>
     <string name="settingsSoundPauseWhenAwayDescription">تتوقف الموسيقى مؤقتًا ما دامت شاشتك مطفأة أو مقفلة، حتى لا تُبقي حاسوبك مستيقظًا، ثم تعود عند رجوعك.</string>
-    <string name="settingsSoundReadAloud">قراءة البطاقات بصوت عالٍ</string>
-    <string name="settingsSoundReadAloudDescription">يقرأ البطاقة الأمامية بصوت من هذا الكمبيوتر، ثم كل بطاقة تصبح في الأمام. لا شيء يغادر كمبيوترك.</string>
     <string name="settingsSoundReadSpeed">سرعة القراءة</string>
     <string name="settingsSoundReadSpeedDescription">مدى سرعة قراءة البطاقة، من 0.75× إلى 2×.</string>
     <string name="settingsSoundReadVoice">صوت القراءة</string>
@@ -8997,8 +8998,6 @@
     <string name="shellReadAloudPause">إيقاف القراءة مؤقتًا</string>
     <string name="shellReadAloudSpeed">سرعة القراءة</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">قراءة البطاقات بصوت عالٍ</string>
-    <string name="shellReadAloudStop">إيقاف قراءة البطاقات بصوت عالٍ</string>
     <string name="shellReadAloudVoiceNamed">الصوت: %1$s</string>
     <string name="shellReadAloudVoices">الأصوات على هذا الكمبيوتر</string>
     <string name="shellReducedMotionChangeLinux">لتغيير ذلك، أعِد تشغيل الحركات في إعدادات تسهيلات الاستخدام لسطح المكتب.</string>
@@ -9282,6 +9281,7 @@
     <string name="uiCardPreviousQuestion">السؤال السابق</string>
     <string name="uiCardPutEveryCardAside">وضع كل البطاقات جانبًا</string>
     <string name="uiCardPutEveryCardAsideRest">وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر</string>
+    <string name="uiCardReadAloud">قراءة هذه البطاقة بصوت عالٍ</string>
     <string name="uiCardRestore">استعادة البطاقة</string>
     <string name="uiCardStackMarkShownRead">وضع علامة مقروءة على هذه البطاقة</string>
     <plurals name="uiCardStackNew">

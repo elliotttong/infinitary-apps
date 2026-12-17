@@ -138,8 +138,6 @@
   "shellReadAloudPause": "読み上げを一時停止",
   "shellReadAloudSpeed": "読み上げの速さ",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "カードを読み上げる",
-  "shellReadAloudStop": "カードの読み上げを止める",
   "shellReadAloudVoiceNamed": "音声：{name}",
   "shellReadAloudVoices": "このコンピュータの音声",
   "shellReducedMotionChangeLinux": "変更するには、デスクトップのアクセシビリティ設定でアニメーションをオンに戻してください。",

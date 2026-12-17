@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "朗读, 出声, 上一句, 返回, 重读";
 "commandReaderSlower" = "朗读更慢";
 "commandReaderSlowerWords" = "朗读, 速度, 更慢";
-"commandReaderToggle" = "朗读卡片，开或关";
+"commandReaderToggle" = "朗读此卡片、暂停或继续";
 "commandReaderToggleWords" = "朗读, 出声, 说话, 声音, 听, 旁白";
 "commandReaderVoice" = "选择朗读声音";
 "commandReaderVoiceWords" = "声音, 朗读, 出声, 选择, 更改";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "输入分支名称，例如 staging，或留空。";
 "settingsProjectsWorkspace" = "工作区";
 "settingsProjectsWorkspaceDescription" = "就地构建：没有工作副本，也没有拉取请求。";
+"settingsReadAloudAuto" = "自动播放卡片";
+"settingsReadAloudAutoDescription" = "用这台电脑上的语音朗读最前面的卡片，之后每张来到最前面的卡片也会朗读。关闭时，只有按下卡片上的播放按钮才会朗读。任何内容都不会离开你的电脑。";
+"settingsReadAloudHeading" = "朗读";
 "settingsReaderApprove" = "Infinitary 将每五分钟运行一次此命令：";
 "settingsReaderApproveSave" = "运行并保存";
 "settingsReaderBack" = "返回";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "移除 %1$@";
 "settingsSoundPauseWhenAway" = "离开时暂停";
 "settingsSoundPauseWhenAwayDescription" = "屏幕关闭或锁定时暂停，以免音乐让你的电脑无法睡眠；你回来后继续播放。";
-"settingsSoundReadAloud" = "朗读卡片";
-"settingsSoundReadAloudDescription" = "用这台电脑上的声音朗读最前面的卡片，之后朗读每张来到最前面的卡片。内容不会离开你的电脑。";
 "settingsSoundReadSpeed" = "朗读速度";
 "settingsSoundReadSpeedDescription" = "卡片朗读的快慢，从 0.75× 到 2×。";
 "settingsSoundReadVoice" = "朗读声音";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "暂停朗读";
 "shellReadAloudSpeed" = "朗读速度";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "朗读卡片";
-"shellReadAloudStop" = "停止朗读卡片";
 "shellReadAloudVoiceNamed" = "声音：%1$@";
 "shellReadAloudVoices" = "这台电脑上的声音";
 "shellReducedMotionChangeLinux" = "要更改，请在桌面的辅助功能设置中重新开启动画。";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "上一个问题";
 "uiCardPutEveryCardAside" = "把所有卡片放到一边";
 "uiCardPutEveryCardAsideRest" = "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来";
+"uiCardReadAloud" = "朗读此卡片";
 "uiCardRestore" = "还原卡片";
 "uiCardStackMarkShownRead" = "将此卡片标为已读";
 "uiCardStackNext" = "下一张卡片";

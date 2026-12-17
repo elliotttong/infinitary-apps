@@ -144,8 +144,6 @@
   "shellReadAloudPause": "Поставить чтение на паузу",
   "shellReadAloudSpeed": "Скорость чтения",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Читать карточки вслух",
-  "shellReadAloudStop": "Остановить чтение карточек вслух",
   "shellReadAloudVoiceNamed": "Голос: {name}",
   "shellReadAloudVoices": "Голоса этого компьютера",
   "shellReducedMotionChangeLinux": "Чтобы изменить это, снова включите анимацию в настройках специальных возможностей вашей среды рабочего стола.",

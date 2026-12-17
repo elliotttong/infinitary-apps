@@ -142,8 +142,6 @@
   "shellReadAloudPause": "Mettre la lecture en pause",
   "shellReadAloudSpeed": "Vitesse de lecture",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Lire les cartes à voix haute",
-  "shellReadAloudStop": "Arrêter la lecture des cartes",
   "shellReadAloudVoiceNamed": "Voix : {name}",
   "shellReadAloudVoices": "Voix de cet ordinateur",
   "shellReducedMotionChangeLinux": "Pour modifier ce réglage, réactivez les animations dans les réglages d’accessibilité de votre bureau.",

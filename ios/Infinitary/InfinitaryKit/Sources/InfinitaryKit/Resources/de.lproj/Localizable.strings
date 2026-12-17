@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "vorlesen, laut, vorheriger, zurück, nochmal";
 "commandReaderSlower" = "Langsamer lesen";
 "commandReaderSlowerWords" = "vorlesen, laut, tempo, langsamer";
-"commandReaderToggle" = "Karten vorlesen, ein oder aus";
+"commandReaderToggle" = "Diese Karte vorlesen, pausieren oder fortsetzen";
 "commandReaderToggleWords" = "vorlesen, laut, sprechen, stimme, zuhören, sprache";
 "commandReaderVoice" = "Stimme zum Vorlesen wählen";
 "commandReaderVoiceWords" = "stimme, vorlesen, laut, sprache, wählen, ändern";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "Geben Sie einen Branchnamen ein, zum Beispiel staging, oder lassen Sie das Feld leer.";
 "settingsProjectsWorkspace" = "Arbeitsbereich";
 "settingsProjectsWorkspaceDescription" = "Baut direkt im Ordner: keine Arbeitskopie und kein Pull Request.";
+"settingsReadAloudAuto" = "Karten automatisch abspielen";
+"settingsReadAloudAutoDescription" = "Liest die vorderste Karte mit einer Stimme dieses Computers vor, danach jede Karte, die nach vorn kommt. Ausgeschaltet wird eine Karte nur vorgelesen, wenn du ihre Wiedergabetaste drückst. Nichts verlässt deinen Computer.";
+"settingsReadAloudHeading" = "Vorlesen";
 "settingsReaderApprove" = "Infinitary führt diesen Befehl alle fünf Minuten aus:";
 "settingsReaderApproveSave" = "Ausführen und sichern";
 "settingsReaderBack" = "Zurück";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "%1$@ entfernen";
 "settingsSoundPauseWhenAway" = "Pausieren, wenn du weg bist";
 "settingsSoundPauseWhenAwayDescription" = "Pausiert, solange dein Bildschirm aus oder gesperrt ist, damit die Musik deinen Computer nicht wach hält, und spielt weiter, sobald du zurück bist.";
-"settingsSoundReadAloud" = "Karten vorlesen";
-"settingsSoundReadAloudDescription" = "Liest die vorderste Karte mit einer Stimme dieses Computers vor, dann jede Karte, die nach vorn kommt. Nichts verlässt deinen Computer.";
 "settingsSoundReadSpeed" = "Lesegeschwindigkeit";
 "settingsSoundReadSpeedDescription" = "Wie schnell eine Karte vorgelesen wird, von 0,75× bis 2×.";
 "settingsSoundReadVoice" = "Stimme zum Vorlesen";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "Vorlesen pausieren";
 "shellReadAloudSpeed" = "Lesegeschwindigkeit";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "Karten vorlesen";
-"shellReadAloudStop" = "Vorlesen der Karten beenden";
 "shellReadAloudVoiceNamed" = "Stimme: %1$@";
 "shellReadAloudVoices" = "Stimmen auf diesem Computer";
 "shellReducedMotionChangeLinux" = "Zum Ändern schalte die Animationen in den Bedienungshilfen deines Desktops wieder ein.";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "Vorherige Frage";
 "uiCardPutEveryCardAside" = "Alle Karten beiseitelegen";
 "uiCardPutEveryCardAsideRest" = "Alle Karten beiseitelegen · jede wartet in Aufgaben, kommt zurück, sobald sich etwas ändert";
+"uiCardReadAloud" = "Diese Karte vorlesen";
 "uiCardRestore" = "Karte wiederherstellen";
 "uiCardStackMarkShownRead" = "Diese Karte als gelesen markieren";
 "uiCardStackNext" = "Nächste Karte";

@@ -1311,7 +1311,7 @@
 "commandReaderPreviousWords" = "читать, вслух, предыдущее, назад, снова";
 "commandReaderSlower" = "Читать медленнее";
 "commandReaderSlowerWords" = "читать, вслух, скорость, медленнее";
-"commandReaderToggle" = "Читать карточки вслух: включить или выключить";
+"commandReaderToggle" = "Прочитать эту карточку вслух, пауза или продолжить";
 "commandReaderToggleWords" = "читать, вслух, говорить, голос, слушать, озвучить";
 "commandReaderVoice" = "Выбрать голос чтения";
 "commandReaderVoiceWords" = "голос, читать, вслух, выбрать, сменить";
@@ -6039,6 +6039,9 @@
 "settingsProjectsWorkingBranchInvalid" = "Введите имя ветки, например staging, или оставьте поле пустым.";
 "settingsProjectsWorkspace" = "Рабочее пространство";
 "settingsProjectsWorkspaceDescription" = "Собирается прямо в папке: без рабочей копии и без пул-реквеста.";
+"settingsReadAloudAuto" = "Читать карточки автоматически";
+"settingsReadAloudAutoDescription" = "Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит на первый план. Если выключено, карточка читается, только когда вы нажмёте её кнопку воспроизведения. Ничто не покидает ваш компьютер.";
+"settingsReadAloudHeading" = "Чтение вслух";
 "settingsReaderApprove" = "Infinitary будет выполнять эту команду каждые пять минут:";
 "settingsReaderApproveSave" = "Выполнить и сохранить";
 "settingsReaderBack" = "Назад";
@@ -6299,8 +6302,6 @@
 "settingsSoundOwnRemoveNamed" = "Удалить стиль %1$@";
 "settingsSoundPauseWhenAway" = "Пауза, когда вас нет рядом";
 "settingsSoundPauseWhenAwayDescription" = "Музыка встаёт на паузу, пока экран выключен или заблокирован, чтобы не мешать компьютеру уйти в сон, и снова играет, когда вы вернётесь.";
-"settingsSoundReadAloud" = "Читать карточки вслух";
-"settingsSoundReadAloudDescription" = "Читает верхнюю карточку голосом этого компьютера, затем каждую карточку, которая выходит вперёд. Ничто не покидает ваш компьютер.";
 "settingsSoundReadSpeed" = "Скорость чтения";
 "settingsSoundReadSpeedDescription" = "Как быстро читается карточка, от 0,75× до 2×.";
 "settingsSoundReadVoice" = "Голос чтения";
@@ -6994,8 +6995,6 @@
 "shellReadAloudPause" = "Поставить чтение на паузу";
 "shellReadAloudSpeed" = "Скорость чтения";
 "shellReadAloudSpeedValue" = "%1$@×";
-"shellReadAloudStart" = "Читать карточки вслух";
-"shellReadAloudStop" = "Остановить чтение карточек вслух";
 "shellReadAloudVoiceNamed" = "Голос: %1$@";
 "shellReadAloudVoices" = "Голоса этого компьютера";
 "shellReducedMotionChangeLinux" = "Чтобы изменить это, снова включите анимацию в настройках специальных возможностей вашей среды рабочего стола.";
@@ -7247,6 +7246,7 @@
 "uiCardPreviousQuestion" = "Предыдущий вопрос";
 "uiCardPutEveryCardAside" = "Убрать все карточки в сторону";
 "uiCardPutEveryCardAsideRest" = "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится";
+"uiCardReadAloud" = "Прочитать эту карточку вслух";
 "uiCardRestore" = "Восстановить размер карточки";
 "uiCardStackMarkShownRead" = "Отметить эту карточку как прочитанную";
 "uiCardStackNext" = "Следующая карточка";

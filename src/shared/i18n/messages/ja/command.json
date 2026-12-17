@@ -206,7 +206,7 @@
   "commandReaderPreviousWords": "読み上げ, 前, 戻る, もう一度",
   "commandReaderSlower": "もっとゆっくり読む",
   "commandReaderSlowerWords": "読み上げ, 速度, ゆっくり",
-  "commandReaderToggle": "カードの読み上げをオンまたはオフ",
+  "commandReaderToggle": "このカードを読み上げる、一時停止、再開",
   "commandReaderToggleWords": "読み上げ, 音読, 音声, 聞く, ナレーション",
   "commandReaderVoice": "読み上げの音声を選ぶ",
   "commandReaderVoiceWords": "音声, 読み上げ, 選ぶ, 変更",

@@ -2,9 +2,11 @@ import type { Theme } from "@shared/preferences";
 import type { CSSProperties } from "react";
 import { ExpandPartContext } from "../../cards/expandPart";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
+import { ReadAloudControl } from "../../cards/ReadAloudControl";
 import { StageEntry } from "../../cards/SurfaceReveal";
 import { type StageSlots, slotRoles } from "../../cards/stageSlots";
 import { type CardFind, CardFindContext } from "../../design/cards/CardFind";
+import { CardReadContext } from "../../design/cards/CardRead";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import { CardPeeks } from "../../design/cards/CardStack";
 import type { StackEntry } from "../stack";
@@ -188,28 +190,36 @@ export function drawStageSlots({
           <CardFindContext.Provider
             value={isShown ? cardFind : role === "outgoing" ? (held?.corner?.find ?? null) : null}
           >
-            {/* Offered to every entry, so a prepared entry promoted in place
+            <CardReadContext.Provider
+              value={
+                (isShown ? cardFind : role === "outgoing" ? held?.corner?.find : null) ? (
+                  <ReadAloudControl />
+                ) : null
+              }
+            >
+              {/* Offered to every entry, so a prepared entry promoted in place
             offers full screen from birth; only a shown card opens it. */}
-            <ExpandPartContext.Provider value={isShown ? openPart : noop}>
-              <EntrySurface
-                entry={entry}
-                view={at}
-                role={role}
-                active={isShown}
-                theme={theme}
-                slot={key}
-                drawKey={drawKey(entry, at)}
-                onDrawn={markDrawn}
-                onHeld={markHeld}
-                onBorn={markBorn}
-                onInteraction={isShown ? cancelGeometry : undefined}
-                onClose={isShown ? closeRecord : noop}
-                onAction={isShown ? onCardAction : noAction}
-                onPicture={isShown ? openPictures : undefined}
-                onThread={isShown ? showThread : undefined}
-                working={working(entry)}
-              />
-            </ExpandPartContext.Provider>
+              <ExpandPartContext.Provider value={isShown ? openPart : noop}>
+                <EntrySurface
+                  entry={entry}
+                  view={at}
+                  role={role}
+                  active={isShown}
+                  theme={theme}
+                  slot={key}
+                  drawKey={drawKey(entry, at)}
+                  onDrawn={markDrawn}
+                  onHeld={markHeld}
+                  onBorn={markBorn}
+                  onInteraction={isShown ? cancelGeometry : undefined}
+                  onClose={isShown ? closeRecord : noop}
+                  onAction={isShown ? onCardAction : noAction}
+                  onPicture={isShown ? openPictures : undefined}
+                  onThread={isShown ? showThread : undefined}
+                  working={working(entry)}
+                />
+              </ExpandPartContext.Provider>
+            </CardReadContext.Provider>
           </CardFindContext.Provider>
         </CardSizeContext.Provider>
       </StageEntry>

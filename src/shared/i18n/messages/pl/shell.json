@@ -144,8 +144,6 @@
   "shellReadAloudPause": "Wstrzymaj czytanie",
   "shellReadAloudSpeed": "Tempo czytania",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Czytaj karty na głos",
-  "shellReadAloudStop": "Przestań czytać karty na głos",
   "shellReadAloudVoiceNamed": "Głos: {name}",
   "shellReadAloudVoices": "Głosy na tym komputerze",
   "shellReducedMotionChangeLinux": "Aby to zmienić, włącz ponownie animacje w ustawieniach dostępności swojego pulpitu.",

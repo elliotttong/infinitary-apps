@@ -1582,7 +1582,7 @@
     <string name="commandReaderPreviousWords">read, aloud, previous, back, again</string>
     <string name="commandReaderSlower">Read slower</string>
     <string name="commandReaderSlowerWords">read, aloud, speed, slower, calmer</string>
-    <string name="commandReaderToggle">Read cards aloud, on or off</string>
+    <string name="commandReaderToggle">Read this card aloud, pause or carry on</string>
     <string name="commandReaderToggleWords">read, aloud, speak, voice, listen, narrate, speech</string>
     <string name="commandReaderVoice">Choose the reading voice</string>
     <string name="commandReaderVoiceWords">voice, read, aloud, speech, pick, change</string>
@@ -6978,6 +6978,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">Enter a branch name, such as staging, or leave it empty.</string>
     <string name="settingsProjectsWorkspace">Workspace</string>
     <string name="settingsProjectsWorkspaceDescription">Builds in place: no working copy and no pull request.</string>
+    <string name="settingsReadAloudAuto">Play cards automatically</string>
+    <string name="settingsReadAloudAutoDescription">Reads the card at the front with a voice on this computer, then each card that comes to the front. Off, a card is read only when you press its play button. Nothing leaves your computer.</string>
+    <string name="settingsReadAloudHeading">Read aloud</string>
     <string name="settingsReaderApprove">Infinitary will run this command every five minutes:</string>
     <string name="settingsReaderApproveSave">Run it and save</string>
     <string name="settingsReaderBack">Back</string>
@@ -7242,8 +7245,6 @@
     <string name="settingsSoundOwnRemoveNamed">Remove %1$s</string>
     <string name="settingsSoundPauseWhenAway">Pause when you’re away</string>
     <string name="settingsSoundPauseWhenAwayDescription">Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.</string>
-    <string name="settingsSoundReadAloud">Read cards aloud</string>
-    <string name="settingsSoundReadAloudDescription">Reads the card at the front with a voice on this computer, then each card that comes to the front. Nothing leaves your computer.</string>
     <string name="settingsSoundReadSpeed">Reading speed</string>
     <string name="settingsSoundReadSpeedDescription">How fast a card is read, from 0.75× to 2×.</string>
     <string name="settingsSoundReadVoice">Reading voice</string>
@@ -7997,8 +7998,6 @@
     <string name="shellReadAloudPause">Pause reading</string>
     <string name="shellReadAloudSpeed">Reading speed</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">Read cards aloud</string>
-    <string name="shellReadAloudStop">Stop reading cards aloud</string>
     <string name="shellReadAloudVoiceNamed">Voice: %1$s</string>
     <string name="shellReadAloudVoices">Voices on this computer</string>
     <string name="shellReducedMotionChangeLinux">To change it, turn animations back on in your desktop\'s accessibility settings.</string>
@@ -8266,6 +8265,7 @@
     <string name="uiCardPreviousQuestion">Previous question</string>
     <string name="uiCardPutEveryCardAside">Put every card aside</string>
     <string name="uiCardPutEveryCardAsideRest">Put every card aside · each waits in Tasks, back when it changes</string>
+    <string name="uiCardReadAloud">Read this card aloud</string>
     <string name="uiCardRestore">Restore card</string>
     <string name="uiCardStackMarkShownRead">Mark this card as read</string>
     <plurals name="uiCardStackNew">

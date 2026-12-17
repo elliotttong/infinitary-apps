@@ -82,10 +82,11 @@ export type AppearanceSlice = {
   /** The person's own styles, which the first mate writes (docs/ambient-music.md, "Your own styles"). */
   ambientOwnStyles: SavedOwnStyle[];
   /**
-   * Whether the window reads the card at the front aloud, the speed and the
-   * voice last played, as saved (docs/read-aloud.md): one on/off for the top
-   * bar's button, its key and Settings' switch. An empty voice is the best
-   * one this computer has.
+   * Whether each card that comes to the front is read aloud on its own, with
+   * the speed and voice last played, as saved (docs/read-aloud.md): Settings'
+   * Play cards automatically switch, off until turned on; a card's play button
+   * reads that card whatever it says. An empty voice is the best one this
+   * computer has.
    */
   readAloud: boolean;
   readSpeed: number;

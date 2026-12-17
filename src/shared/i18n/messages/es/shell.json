@@ -142,8 +142,6 @@
   "shellReadAloudPause": "Pausar la lectura",
   "shellReadAloudSpeed": "Velocidad de lectura",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Leer tarjetas en voz alta",
-  "shellReadAloudStop": "Dejar de leer tarjetas en voz alta",
   "shellReadAloudVoiceNamed": "Voz: {name}",
   "shellReadAloudVoices": "Voces de este ordenador",
   "shellReducedMotionChangeLinux": "Para cambiarlo, vuelve a activar las animaciones en la configuración de accesibilidad de tu escritorio.",

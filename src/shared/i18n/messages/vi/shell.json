@@ -138,8 +138,6 @@
   "shellReadAloudPause": "Tạm dừng đọc",
   "shellReadAloudSpeed": "Tốc độ đọc",
   "shellReadAloudSpeedValue": "{speed}×",
-  "shellReadAloudStart": "Đọc thẻ thành tiếng",
-  "shellReadAloudStop": "Dừng đọc thẻ thành tiếng",
   "shellReadAloudVoiceNamed": "Giọng: {name}",
   "shellReadAloudVoices": "Giọng đọc trên máy này",
   "shellReducedMotionChangeLinux": "Để thay đổi, hãy bật lại hiệu ứng chuyển động trong cài đặt trợ năng của máy tính.",

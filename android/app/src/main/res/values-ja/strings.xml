@@ -1515,7 +1515,7 @@
     <string name="commandReaderPreviousWords">読み上げ, 前, 戻る, もう一度</string>
     <string name="commandReaderSlower">もっとゆっくり読む</string>
     <string name="commandReaderSlowerWords">読み上げ, 速度, ゆっくり</string>
-    <string name="commandReaderToggle">カードの読み上げをオンまたはオフ</string>
+    <string name="commandReaderToggle">このカードを読み上げる、一時停止、再開</string>
     <string name="commandReaderToggleWords">読み上げ, 音読, 音声, 聞く, ナレーション</string>
     <string name="commandReaderVoice">読み上げの音声を選ぶ</string>
     <string name="commandReaderVoiceWords">音声, 読み上げ, 選ぶ, 変更</string>
@@ -6744,6 +6744,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">staging のようなブランチ名を入力するか、空のままにしてください。</string>
     <string name="settingsProjectsWorkspace">ワークスペース</string>
     <string name="settingsProjectsWorkspaceDescription">その場で作成：作業コピーもプルリクエストもありません。</string>
+    <string name="settingsReadAloudAuto">カードを自動で再生</string>
+    <string name="settingsReadAloudAutoDescription">手前のカードを、このコンピューターの音声で読み上げ、続けて手前に来たカードを順に読み上げます。オフのときは、カードの再生ボタンを押したときだけ読み上げます。内容がコンピューターの外に出ることはありません。</string>
+    <string name="settingsReadAloudHeading">読み上げ</string>
     <string name="settingsReaderApprove">Infinitary はこのコマンドを5分ごとに実行します:</string>
     <string name="settingsReaderApproveSave">実行して保存</string>
     <string name="settingsReaderBack">戻る</string>
@@ -7007,8 +7010,6 @@
     <string name="settingsSoundOwnRemoveNamed">%1$s を削除</string>
     <string name="settingsSoundPauseWhenAway">離席中は一時停止</string>
     <string name="settingsSoundPauseWhenAwayDescription">画面がオフまたはロックされている間は一時停止するので、音楽のせいでコンピューターがスリープできなくなることはありません。戻ると再び再生します。</string>
-    <string name="settingsSoundReadAloud">カードを読み上げる</string>
-    <string name="settingsSoundReadAloudDescription">いちばん手前のカードを、このコンピュータの音声で読み上げ、手前に来たカードを順に読みます。データはコンピュータの外に出ません。</string>
     <string name="settingsSoundReadSpeed">読み上げの速さ</string>
     <string name="settingsSoundReadSpeedDescription">カードを読む速さを0.75×から2×で選びます。</string>
     <string name="settingsSoundReadVoice">読み上げの音声</string>
@@ -7747,8 +7748,6 @@
     <string name="shellReadAloudPause">読み上げを一時停止</string>
     <string name="shellReadAloudSpeed">読み上げの速さ</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">カードを読み上げる</string>
-    <string name="shellReadAloudStop">カードの読み上げを止める</string>
     <string name="shellReadAloudVoiceNamed">音声：%1$s</string>
     <string name="shellReadAloudVoices">このコンピュータの音声</string>
     <string name="shellReducedMotionChangeLinux">変更するには、デスクトップのアクセシビリティ設定でアニメーションをオンに戻してください。</string>
@@ -8012,6 +8011,7 @@
     <string name="uiCardPreviousQuestion">前の質問</string>
     <string name="uiCardPutEveryCardAside">すべてのカードを脇に置く</string>
     <string name="uiCardPutEveryCardAsideRest">すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります</string>
+    <string name="uiCardReadAloud">このカードを読み上げる</string>
     <string name="uiCardRestore">カードを元に戻す</string>
     <string name="uiCardStackMarkShownRead">このカードを既読にする</string>
     <plurals name="uiCardStackNew">

@@ -206,7 +206,7 @@
   "commandReaderPreviousWords": "czytaj, na głos, poprzednie, wstecz, jeszcze raz",
   "commandReaderSlower": "Czytaj wolniej",
   "commandReaderSlowerWords": "czytaj, na głos, tempo, wolniej, spokojniej",
-  "commandReaderToggle": "Włącz lub wyłącz czytanie kart na głos",
+  "commandReaderToggle": "Przeczytaj tę kartę na głos, wstrzymaj lub wznów",
   "commandReaderToggleWords": "czytaj, na głos, mów, głos, słuchaj, lektor, mowa",
   "commandReaderVoice": "Wybierz głos czytania",
   "commandReaderVoiceWords": "głos, czytaj, na głos, mowa, wybierz, zmień",

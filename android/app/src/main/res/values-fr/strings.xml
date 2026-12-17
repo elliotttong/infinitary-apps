@@ -1649,7 +1649,7 @@
     <string name="commandReaderPreviousWords">lire, voix haute, précédente, retour, encore</string>
     <string name="commandReaderSlower">Lire plus lentement</string>
     <string name="commandReaderSlowerWords">lire, voix haute, vitesse, lent</string>
-    <string name="commandReaderToggle">Lire les cartes à voix haute, activer ou désactiver</string>
+    <string name="commandReaderToggle">Lire cette carte à voix haute, mettre en pause ou reprendre</string>
     <string name="commandReaderToggleWords">lire, voix haute, parler, voix, écouter, narrer</string>
     <string name="commandReaderVoice">Choisir la voix de lecture</string>
     <string name="commandReaderVoiceWords">voix, lire, haute, choisir, changer</string>
@@ -7212,6 +7212,9 @@
     <string name="settingsProjectsWorkingBranchInvalid">Saisissez un nom de branche, comme staging, ou laissez vide.</string>
     <string name="settingsProjectsWorkspace">Espace de travail</string>
     <string name="settingsProjectsWorkspaceDescription">Construit sur place : pas de copie de travail ni de demande de tirage.</string>
+    <string name="settingsReadAloudAuto">Lire les cartes automatiquement</string>
+    <string name="settingsReadAloudAutoDescription">Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Désactivée, une carte n’est lue que si vous appuyez sur son bouton de lecture. Rien ne quitte votre ordinateur.</string>
+    <string name="settingsReadAloudHeading">Lecture à voix haute</string>
     <string name="settingsReaderApprove">Infinitary exécutera cette commande toutes les cinq minutes :</string>
     <string name="settingsReaderApproveSave">L’exécuter et enregistrer</string>
     <string name="settingsReaderBack">Retour</string>
@@ -7477,8 +7480,6 @@
     <string name="settingsSoundOwnRemoveNamed">Supprimer %1$s</string>
     <string name="settingsSoundPauseWhenAway">Mettre en pause en votre absence</string>
     <string name="settingsSoundPauseWhenAwayDescription">Se met en pause tant que votre écran est éteint ou verrouillé, pour que la musique ne garde pas votre ordinateur éveillé, et reprend à votre retour.</string>
-    <string name="settingsSoundReadAloud">Lire les cartes à voix haute</string>
-    <string name="settingsSoundReadAloudDescription">Lit la carte au premier plan avec une voix de cet ordinateur, puis chaque carte qui passe au premier plan. Rien ne quitte votre ordinateur.</string>
     <string name="settingsSoundReadSpeed">Vitesse de lecture</string>
     <string name="settingsSoundReadSpeedDescription">La vitesse à laquelle une carte est lue, de 0,75× à 2×.</string>
     <string name="settingsSoundReadVoice">Voix de lecture</string>
@@ -8247,8 +8248,6 @@
     <string name="shellReadAloudPause">Mettre la lecture en pause</string>
     <string name="shellReadAloudSpeed">Vitesse de lecture</string>
     <string name="shellReadAloudSpeedValue">%1$s×</string>
-    <string name="shellReadAloudStart">Lire les cartes à voix haute</string>
-    <string name="shellReadAloudStop">Arrêter la lecture des cartes</string>
     <string name="shellReadAloudVoiceNamed">Voix : %1$s</string>
     <string name="shellReadAloudVoices">Voix de cet ordinateur</string>
     <string name="shellReducedMotionChangeLinux">Pour modifier ce réglage, réactivez les animations dans les réglages d’accessibilité de votre bureau.</string>
@@ -8520,6 +8519,7 @@
     <string name="uiCardPreviousQuestion">Question précédente</string>
     <string name="uiCardPutEveryCardAside">Mettre toutes les cartes de côté</string>
     <string name="uiCardPutEveryCardAsideRest">Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change</string>
+    <string name="uiCardReadAloud">Lire cette carte à voix haute</string>
     <string name="uiCardRestore">Restaurer la carte</string>
     <string name="uiCardStackMarkShownRead">Marquer cette carte comme lue</string>
     <plurals name="uiCardStackNew">
