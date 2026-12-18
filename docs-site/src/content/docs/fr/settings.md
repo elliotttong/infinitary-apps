@@ -171,7 +171,7 @@ La recherche de commandes propose aussi **Lire ou arrêter la musique d’ambian
 
 Chaque carte a un bouton de lecture juste avant **Rechercher**.
 Appuyez dessus pour entendre cette carte avec une voix de votre ordinateur ; appuyez de nouveau pour mettre en pause, puis encore pour reprendre.
-Laissez le pointeur dessus pour voir Précédent et Suivant par phrase, la voix et la vitesse.
+Pendant la lecture, Précédent et Suivant par phrase apparaissent à côté. Appuyez sur sa flèche, laissez le pointeur dessus ou allez-y avec Tab pour voir la voix et la vitesse.
 Rien ne quitte votre ordinateur.
 
 - **Lire les cartes automatiquement** lit chaque carte dès qu'elle passe au premier plan. Il est désactivé tant que vous ne l'activez pas.

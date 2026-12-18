@@ -117,6 +117,22 @@ test("the panel and a long voice list stay inside a 480 and a 544 px card, Back 
     await new Promise((resolve) => setTimeout(resolve, 800));
     expect(useReader.getState().phase).toBe("waiting");
     expect(stand.spoken.length).toBe(said);
+
+    // A card played by hand with the switch off, then the switch turned on while it reads:
+    // Escape keeps the card and waits, as when the switch was on from the start.
+    useShellStore.setState({ readAloud: false });
+    await expect.poll(() => useReader.getState().phase).toBe("idle");
+    await page.getByRole("button", { name: m.uiCardReadAloud(), exact: true }).click();
+    await expect.poll(() => useReader.getState().phase).toBe("reading");
+    useShellStore.setState({ readAloud: true });
+    await expect.poll(() => stand.spoken.length).toBeGreaterThan(said);
+    (document.activeElement as HTMLElement | null)?.blur();
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(() => useReader.getState().phase).toBe("waiting");
+    const saidAgain = stand.spoken.length;
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    expect(useReader.getState().phase).toBe("waiting");
+    expect(stand.spoken.length).toBe(saidAgain);
   } finally {
     stand.restore();
   }

@@ -171,7 +171,7 @@ La búsqueda de comandos también tiene **Reproducir o detener la música ambien
 
 Cada tarjeta tiene un botón de reproducir justo antes de **Buscar**.
 Púlsalo para oír esa tarjeta con una voz de tu ordenador; púlsalo otra vez para pausar y una vez más para continuar.
-Deja el puntero encima para ver Atrás y Siguiente por frase, la voz y la velocidad.
+Mientras lee, Atrás y Siguiente por frase aparecen a su lado. Pulsa su flecha, deja el puntero encima o llega con Tab para ver la voz y la velocidad.
 Nada sale de tu ordenador.
 
 - **Reproducir las tarjetas automáticamente** lee cada tarjeta cuando pasa al frente. Está desactivado hasta que lo actives.

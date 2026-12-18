@@ -270,9 +270,15 @@ function speak(at: number): void {
   }, 60);
 }
 
+/** A card played by its button ends fully, unless the switch has been turned on since: then the reader keeps it. */
+function handPlayed(): boolean {
+  if (manual && useShellStore.getState().readAloud) manual = false;
+  return manual;
+}
+
 /** The card is read to its end: the reader stays on and waits for the next card. */
 function finish(): void {
-  if (manual) {
+  if (handPlayed()) {
     stop();
     return;
   }
@@ -472,7 +478,7 @@ function otherSound(): boolean {
 
 /** The card is gone from the main screen: stop, and read whatever comes to the front from its start. */
 function leave(): void {
-  if (manual) {
+  if (handPlayed()) {
     stop();
     return;
   }

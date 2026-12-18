@@ -171,7 +171,7 @@ A busca de comandos também tem **Tocar ou parar a música ambiente** e **Escolh
 
 Cada cartão tem um botão de reproduzir logo antes de **Buscar**.
 Aperte-o para ouvir esse cartão com uma voz do seu computador; aperte de novo para pausar e mais uma vez para continuar.
-Deixe o ponteiro sobre ele para ver Voltar e Avançar por frase, a voz e a velocidade.
+Enquanto lê, Voltar e Avançar por frase aparecem ao lado. Aperte a seta, deixe o ponteiro sobre ele ou vá até ele com Tab para ver a voz e a velocidade.
 Nada sai do seu computador.
 
 - **Reproduzir cartões automaticamente** lê cada cartão quando ele vai para a frente. Fica desativado até você ativar.

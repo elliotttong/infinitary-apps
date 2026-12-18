@@ -171,7 +171,7 @@ Auch die Befehlssuche hat **Ambient-Musik abspielen oder stoppen** und **Ambient
 
 Jede Karte hat direkt vor **Suchen** eine Wiedergabetaste.
 Drück sie, um die Karte mit einer Stimme deines Computers vorgelesen zu bekommen; drück sie noch einmal zum Pausieren und ein weiteres Mal zum Fortsetzen.
-Lass den Zeiger darauf ruhen, um Zurück und Weiter nach Sätzen, die Stimme und die Geschwindigkeit zu sehen.
+Beim Vorlesen stehen Zurück und Weiter nach Sätzen neben der Taste. Drück ihren Pfeil, lass den Zeiger darauf ruhen oder geh mit Tab hin, um die Stimme und die Geschwindigkeit zu sehen.
 Nichts verlässt deinen Computer.
 
 - **Karten automatisch abspielen** liest jede Karte, sobald sie nach vorn kommt. Es ist aus, bis du es einschaltest.

@@ -169,7 +169,7 @@ Tìm kiếm lệnh cũng có **Phát hoặc dừng nhạc nền** và **Chọn n
 
 Mỗi thẻ có một nút phát ngay trước **Tìm**.
 Nhấn nút để nghe thẻ đó được đọc bằng một giọng nói trên máy tính của bạn; nhấn lần nữa để tạm dừng, và thêm một lần để tiếp tục.
-Đặt con trỏ lên nút để xem Quay lại và Tiếp theo từng câu, giọng nói và tốc độ.
+Khi đang đọc, Quay lại và Tiếp theo từng câu hiện bên cạnh nút. Nhấn mũi tên, đặt con trỏ lên nút hoặc dùng Tab để xem giọng nói và tốc độ.
 Không có gì rời khỏi máy tính của bạn.
 
 - **Tự động phát các thẻ** đọc từng thẻ khi nó lên phía trước. Tính năng này tắt cho đến khi bạn bật.

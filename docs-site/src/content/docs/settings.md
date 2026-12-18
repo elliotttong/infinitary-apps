@@ -150,7 +150,7 @@ Command search has **Play or stop ambient music** and **Choose ambient music** t
 
 Every card has a play button just before **Find**.
 Press it to hear that card read with a voice on your computer; press it again to pause, and once more to carry on.
-Rest the pointer on it to see Back and Next by sentence, the voice and the speed.
+While it reads, Back and Next by sentence sit beside it. Press its arrow, rest the pointer on it or Tab to it to see the voice and the speed.
 Nothing leaves your computer.
 
 - **Play cards automatically** reads each card as it comes to the front. It is off until you turn it on.
