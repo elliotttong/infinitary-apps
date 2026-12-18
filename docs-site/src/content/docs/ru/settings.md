@@ -15,7 +15,7 @@ source:
   "#sound":
     "ce8c318fad843683"
   "#read-aloud":
-    "dfdf35114bc318c8"
+    "4a3150ad0679cd61"
   "#runbooks":
     "c087bb55ce4698c1"
 title: Настройки
