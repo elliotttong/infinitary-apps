@@ -103,6 +103,20 @@ test("the panel and a long voice list stay inside a 480 and a 544 px card, Back 
     await userEvent.keyboard("{Escape}");
     await expect.poll(() => useReader.getState().phase).toBe("idle");
     expect(control.querySelector(`[aria-label="${m.shellReadAloudBack()}"]`)).toBeNull();
+
+    // With Play cards automatically on, Escape ends the reading but the reader keeps the
+    // card and waits for the next one: the card is not read again from its first sentence.
+    const { useShellStore } = await import("../../src/renderer/src/app/store");
+    useShellStore.setState({ readAloud: true });
+    await expect.poll(() => useReader.getState().phase).toBe("reading");
+    await expect.poll(() => stand.spoken.length).toBeGreaterThan(0);
+    (document.activeElement as HTMLElement | null)?.blur();
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(() => useReader.getState().phase).toBe("waiting");
+    const said = stand.spoken.length;
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    expect(useReader.getState().phase).toBe("waiting");
+    expect(stand.spoken.length).toBe(said);
   } finally {
     stand.restore();
   }

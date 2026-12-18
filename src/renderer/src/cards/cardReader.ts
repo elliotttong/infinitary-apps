@@ -304,13 +304,18 @@ function stop(): void {
 }
 
 /**
- * Escape while a card is read: it stops the reading and forgets the card. False
- * when nothing is being read, so the Escape goes on to what else it closes.
+ * Escape while a card is read: it ends the reading as the card's last sentence
+ * does, so with Play cards automatically on the reader keeps the card and waits
+ * for the next one instead of reading this one again. False when nothing is
+ * being read, so the Escape goes on to what else it closes.
  */
 export function stopReader(): boolean {
   const phase = useReader.getState().phase;
   if (phase !== "reading" && phase !== "paused") return false;
-  stop();
+  generation += 1;
+  synth()?.cancel();
+  pausedFor = null;
+  finish();
   return true;
 }
 

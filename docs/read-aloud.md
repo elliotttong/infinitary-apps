@@ -52,7 +52,7 @@ A change of speed or voice takes effect at once: the reader says the current sen
 
 Resting the pointer on the card's button for half a second, Tab to it, or a press on the small arrow beside it opens a panel under the card's corner, inside the card (`src/renderer/src/cards/cardReader.css` restyles the sound button's pill, `soundControl.css`, for it): a count such as `3 of 37`, shown only while reading, then the voice's name, which opens the list of this computer's voices in the app's language, Premium and Enhanced first, then a speed slider with its value.
 Back and Next by sentence sit beside the button while it reads or is paused.
-Left and Right change the speed by 0.25 from the button and the slider; Esc closes the list, then the panel, and Esc with the panel shut stops a reading.
+Left and Right change the speed by 0.25 from the button and the slider; Esc closes the list, then the panel, and Esc with the panel shut ends a reading: a card played by hand is forgotten, and with Play cards automatically on the reader keeps the card and waits for the next one, so it is not read again.
 
 ## Keys
 

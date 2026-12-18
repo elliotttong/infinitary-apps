@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Have any card read to you",
-      "body": "Every card has a play button next to Find that reads that card aloud, sentence by sentence, with a voice on your computer, lighting the words as it goes. The same button pauses and carries on; rest on it to go back or skip a sentence and to pick the voice and speed. Settings has a Read aloud section where Play cards automatically, off until you turn it on, reads each card as it comes to the front. Infinitary keeps your last voice and speed, and the music goes quiet while it speaks.",
+      "body": "Every card has a play button next to Find that reads that card aloud, sentence by sentence, with a voice on your computer, lighting the words as it goes. The same button pauses and carries on; Back and Next sit beside it while it reads, and the small arrow next to it picks the voice and speed. Settings has a Read aloud section where Play cards automatically, off until you turn it on, reads each card as it comes to the front. Infinitary keeps your last voice and speed, and the music goes quiet while it speaks.",
       "picture": {
         "dark": "read-cards-aloud-dark.webp",
         "light": "read-cards-aloud-light.webp",
