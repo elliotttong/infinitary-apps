@@ -57,7 +57,7 @@ const REGIONS = [
 const SKIP = "script,style,textarea,select,option,input,noscript,template,[data-card-find]";
 /** A change of block between two runs of words: a match never runs from one into the next. */
 const BLOCK =
-  "p,li,dt,dd,td,th,pre,h1,h2,h3,h4,h5,h6,summary,figcaption,blockquote,legend,label,caption,div,section,article,aside,header,footer,nav,main,figure,details,fieldset,table,tr,ul,ol,dl,button";
+  "p,li,dt,dd,td,th,pre,h1,h2,h3,h4,h5,h6,summary,figcaption,blockquote,legend,label,caption,text,foreignObject,div,section,article,aside,header,footer,nav,main,figure,details,fieldset,table,tr,ul,ol,dl,button";
 const BETWEEN_BLOCKS = "\u0000";
 
 type WindowPart = { kind: "window"; ranges: Range[] };

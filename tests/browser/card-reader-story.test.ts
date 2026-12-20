@@ -43,6 +43,9 @@ test("a merge-story note card carries the play button and is read from its title
     }
     expect(said).toContain(WHY);
     expect(said).toContain(CHANGED);
+    // Each label of the risk chart is its own sentence: none runs two labels together.
+    expect(said.filter((sentence) => sentence.includes(m.riskBlast()) && sentence.includes(m.riskBehavior()))).toEqual([]);
+    expect(said).toContain(m.riskBlast());
   } finally {
     stand.restore();
   }
